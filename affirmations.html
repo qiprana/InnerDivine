@@ -543,7 +543,6 @@ body .site-nav .brand{margin-right:auto;border:0}
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
 <a href="affirmations.html#today" class="active" aria-current="page">Daily Practice</a>
-<a href="affirmations.html#my">My Affirmations</a>
 <a href="why-affirmations.html">Why Affirmations?</a>
 <a href="about.html">About</a>
 <a href="acknowledgements.html">Gratitude</a>
@@ -1361,6 +1360,7 @@ function renderToday(){
  $('todayComplete').textContent=completed?'Practiced ✓ (undo)':'Mark as Practiced';
  $('todayFeedback').textContent=completed?'Your practice is recorded.':'';
  $('journeyStart').hidden=Boolean(state.active);
+ $('journeyStart').textContent=Object.keys(state.completed).length?'Continue your journey':'Start the journey';
  $('journeyToggle').hidden=!state.active;
  $('journeyToggle').textContent=trackerOpen?'Hide my 21 days':'View my 21 days';
  $('journeyToggle').setAttribute('aria-expanded',String(state.active&&trackerOpen));
@@ -1451,6 +1451,11 @@ function resetJourney(reshuffle){
 $('journeyShuffle').addEventListener('click',()=>resetJourney(true));
 $('journeyReset').addEventListener('click',()=>resetJourney(false));
 window.addEventListener('hashchange',()=>mode(location.hash.slice(1),false));
+// When returning another day, continue at the next unpracticed day automatically.
+if(state.active && state.completed[day] && state.completed[day]!==todayDateKey(new Date()) && day<JOURNEY_DAYS){
+ const next=journeys.findIndex((item,index)=>index>=day && !state.completed[index+1]);
+ if(next>=0)day=next+1;
+}
 render();mode(location.hash.slice(1),false);
 
 })();
