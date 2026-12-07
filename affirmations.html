@@ -505,7 +505,17 @@ body .site-nav .brand{margin-right:auto;border:0}
 #personalizedExamples .template-card>.core-meaning .core-meaning-plain{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #personalizedExamples .template-card>.core-meaning summary{padding:11px 2px 8px}
 #personalizedExamples .template-card>.core-meaning dl{margin-bottom:5px}
-</style></head><body>
+</style><link rel="stylesheet" href="about-collaboration.css?v=20261206-preview">
+<style id="innerdivine-self-practice-style">
+/* Preserve the original self-care text as a standalone Daily Practice panel. */
+#selfSection[hidden]{display:none!important}
+#selfSection{width:100%;box-sizing:border-box;max-width:1110px;margin:0 auto 22px}
+#selfSection .story-panel{margin:0 auto;padding:clamp(22px,3.5vw,42px)}
+#selfSection .story-details>summary{font-size:clamp(1.02rem,1.5vw,1.13rem)}
+#selfSection .story-details li{padding-left:2px;margin-bottom:12px}
+@media(max-width:700px){#selfSection .story-panel{padding:22px 18px}}
+</style>
+</head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
@@ -517,7 +527,30 @@ body .site-nav .brand{margin-right:auto;border:0}
 <a href="connect.html">Connect</a>
 </nav>
 <header class="hero affirmations-hero"><p class="eyebrow">Inner Divine</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A space to nurture awareness, gratitude, loving thoughts, and purposeful actions through reflection and daily practice.</p></header>
-<main><div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice"><button id="coreMode" type="button" role="tab" aria-selected="true" aria-controls="coreSection">Universal Affirmations</button><button id="journeyMode" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey</button><button id="customMode" type="button" role="tab" aria-selected="false" aria-controls="customSection">Custom Affirmations</button><button id="personalizeMode" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection">Personalize Affirmations</button></div><section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div id="journeyMeaning" aria-label="Explanation of today's affirmation"></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
+<main><div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice"><button id="coreMode" type="button" role="tab" aria-selected="true" aria-controls="coreSection">Universal Affirmations</button><button id="selfMode" type="button" role="tab" aria-selected="false" aria-controls="selfSection">Self-Affirmations</button><button id="journeyMode" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey</button><button id="customMode" type="button" role="tab" aria-selected="false" aria-controls="customSection">Custom Affirmations</button><button id="personalizeMode" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection">Personalize Affirmations</button></div>
+<section id="selfSection" class="story-wrap" role="tabpanel" aria-labelledby="selfMode" hidden>
+<section class="section story-panel story-panel--soft" id="self-affirmation" aria-labelledby="self-heading">
+<p class="story-eyebrow">Self-care, inside and outside</p>
+<h2 id="self-heading">Care for the self as you care for the world</h2>
+<p>Inner care may begin with acceptance, gratitude, and a gentle inner voice. Outer care gives those intentions form through rest, nourishing routines, healthy boundaries, meaningful relationships, and seeking support when needed.</p>
+<p>Both directions matter. As we learn to honor our own journey—including our limitations and imperfections—we can also approach others with greater understanding, patience, and respect.</p>
+<details class="story-details">
+<summary>Seven self-affirmations for reflection</summary>
+<ol>
+<li>I am a reflection of the cosmic divine, and I honor the divine within me.</li>
+<li>I recognize, honor, and invoke the healer within me.</li>
+<li>I honor my body, mind, and soul as sacred expressions of universal consciousness.</li>
+<li>I embrace myself with love, compassion, gratitude, and acceptance.</li>
+<li>I honor my journey, my imperfections, and my continuous evolution.</li>
+<li>I trust the deeper intelligence and healing wisdom within me.</li>
+<li>I bow to the divine within me, just as I bow to the divine in all beings.</li>
+</ol>
+</details>
+<p>These reflections offer another dimension to explore as Inner Divine continues to grow. The aim is a practice that feels meaningful and welcoming, whether we are beginning with a single sentence or returning to it every day.</p>
+
+</section>
+</section>
+<section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div id="journeyMeaning" aria-label="Explanation of today's affirmation"></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
 <section id="personalizeSection" class="section" role="tabpanel" aria-labelledby="personalizeMode" hidden>
 <div class="document-boundary personalized-key-idea">
 <div class="document-om" aria-hidden="true">ॐ</div>
@@ -1021,17 +1054,18 @@ function render(){
  journeys.forEach((x,i)=>{const button=document.createElement('button');button.type='button';button.className=state.completed[i+1]?'done':'';button.setAttribute('aria-current',String(day===i+1));const number=document.createElement('span');number.className='day-no';number.textContent=String(i+1);const title=document.createElement('span');title.textContent=x.title;button.append(number,title);button.onclick=()=>{day=i+1;render();};grid.append(button);});
 
 }
-function mode(name,replaceHash=true){const current=['core','journey','custom','personalize'].includes(name)?name:'core';core.reset();['core','journey','custom','personalize'].forEach(key=>{$(key+'Section').hidden=current!==key;$(key+'Mode').setAttribute('aria-selected',String(current===key));});if(replaceHash){history.replaceState(null,'',location.pathname+'#'+current);}}
+function mode(name,replaceHash=true){const tabs=['core','self','journey','custom','personalize'];const current=tabs.includes(name)?name:'core';core.reset();tabs.forEach(key=>{$(key+'Section').hidden=current!==key;$(key+'Mode').setAttribute('aria-selected',String(current===key));});if(replaceHash){history.replaceState(null,'',location.pathname+'#'+current);}}
 $('journeyMode').addEventListener('click',()=>mode('journey'));
 $('coreMode').addEventListener('click',()=>mode('core'));
+$('selfMode').addEventListener('click',()=>mode('self'));
 $('customMode').addEventListener('click',()=>mode('custom'));
 $('personalizeMode').addEventListener('click',()=>mode('personalize'));
 $('journeyNext').addEventListener('click',()=>{if(day<30){day++;render();}});
 $('journeyComplete').addEventListener('click',()=>{if(state.completed[day])delete state.completed[day];else{const dt=new Date();state.completed[day]=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}save();render();});
 $('journeyReset').addEventListener('click',()=>{if(confirm('Reset your 30-day journey and completion progress?')){state={completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
 $('journeyShuffle').addEventListener('click',()=>{if(confirm('Reshuffle your 30 days? Existing completion and reflection history will be reset.')){state={completed:{},reflections:{},selectedDay:1,sequence:shuffle()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
-window.addEventListener('hashchange',()=>mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'custom':location.hash==='#personalize'?'personalize':'core',false));
-render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'custom':location.hash==='#personalize'?'personalize':'core',false);
+window.addEventListener('hashchange',()=>mode(location.hash.slice(1),false));
+render();mode(location.hash.slice(1),false);
 })();
 </script><script id="innerdivine-player-fullscreen">
 (function(){
