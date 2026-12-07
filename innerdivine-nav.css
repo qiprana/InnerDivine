@@ -132,7 +132,7 @@ body .site-nav>a:focus-visible{
     text-align:center;
   }
 }
-/* Six-link navigation: retain branding and show all links at every width. */
+/* Seven-link navigation: retain branding and show all links at every width. */
 @media(min-width:1041px){
  body .site-nav{gap:clamp(8px,1vw,15px);padding-inline:clamp(14px,1.8vw,32px)}
  body .site-nav>a.brand{margin-right:auto;min-width:240px}
