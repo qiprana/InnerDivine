@@ -536,6 +536,7 @@ body .site-nav .brand{margin-right:auto;border:0}
  #selfSection .self-theme-card h3{font-size:1.26rem}
 }
 </style>
+<link rel="stylesheet" href="practice-redesign.css?v=20261207">
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -547,7 +548,26 @@ body .site-nav .brand{margin-right:auto;border:0}
 <a href="acknowledgements.html">Gratitude</a>
 </nav>
 <header class="hero affirmations-hero"><p class="eyebrow">Inner Divine</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A space to nurture awareness, gratitude, loving thoughts, and purposeful actions through reflection and daily practice.</p></header>
-<main><div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice"><button id="coreMode" type="button" role="tab" aria-selected="true" aria-controls="coreSection">Universal Affirmations</button><button id="selfMode" type="button" role="tab" aria-selected="false" aria-controls="selfSection">Self-Affirmations</button><button id="journeyMode" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey</button><button id="customMode" type="button" role="tab" aria-selected="false" aria-controls="customSection">Custom Affirmations</button><button id="personalizeMode" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection">Personalize Affirmations</button></div>
+<main>
+<section class="practice-choice-panel" aria-labelledby="practice-choice-heading">
+<p class="practice-choice-eyebrow">Choose your practice</p>
+<h2 id="practice-choice-heading">Connect with the Divine</h2>
+<p class="practice-choice-intro">Choose the affirmations that speak to you today.</p>
+<div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice">
+<button id="coreMode" class="practice-choice" type="button" role="tab" aria-selected="true" aria-controls="coreSection customSection">
+<span class="practice-choice-icon" aria-hidden="true">☀</span>
+<span class="practice-choice-name">Around Me</span>
+<span class="practice-choice-description">Gratitude, divine grace, relationships, kindness, and service.</span>
+</button>
+<button id="selfMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="selfSection">
+<span class="practice-choice-icon" aria-hidden="true">✿</span>
+<span class="practice-choice-name">Within Me</span>
+<span class="practice-choice-description">Self-awareness, healing, inner wisdom, acceptance, and growth.</span>
+</button>
+<button id="journeyMode" class="practice-utility" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey <span aria-hidden="true">→</span></button>
+<button id="personalizeMode" class="practice-utility" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection">Personalize Your Affirmation <span aria-hidden="true">→</span></button>
+</div>
+</section>
 <section id="selfSection" role="tabpanel" aria-labelledby="selfMode" hidden>
 <section class="section self-affirmations-section" aria-labelledby="self-heading">
 <div class="document-om" aria-hidden="true">ॐ</div>
@@ -1078,13 +1098,13 @@ body .site-nav .brand{margin-right:auto;border:0}
 </dl>
 </div>
 </details></article></div>
-</section><section class="section foundation core-afterword"><div><h2>Continue Your Practice</h2><p class="intro">These seven affirmations form the regular foundation. Create custom affirmations for particular needs, relationships, qualities, or actions.</p></div><div class="journey-actions"><a class="secondary-btn" href="custom-affirmations.html">Custom Affirmations</a></div></section></div>
-<div id="customSection" role="tabpanel" aria-labelledby="customMode" hidden>
+</section><section class="section foundation core-afterword"><div><h2>Continue Exploring</h2><p class="intro">Explore additional affirmations about relationships, gratitude, and everyday life.</p></div><div class="journey-actions"><a class="secondary-btn" href="#more-around-heading">Explore More Affirmations ↓</a></div></section></div>
+<div id="customSection" role="region" aria-labelledby="more-around-heading" hidden>
 <section class="section">
 <div class="document-om" aria-hidden="true">ॐ</div>
-<p class="page-kicker">Shared custom set</p>
-<h2>Custom Affirmation Library</h2>
-<p class="intro">These ten custom affirmations complement the seven Universal Affirmations. Explore the words below for specific situations, relationships, or qualities you wish to nurture.</p>
+<p class="page-kicker">Connect with the Divine Around Me</p>
+<h2 id="more-around-heading">More Affirmations for Everyday Life</h2>
+<p class="intro">Explore affirmations about gratitude, divine connection, loving relationships, kindness, and the way we relate to others.</p>
 
 <div class="grid-2"><article class="card"><span class="core-number">8</span><h3>Connected to the Divine</h3><p>With your love and grace, I am aware that I am a pure, loving, calm, peaceful, powerful soul always connected to the divine.</p><details class="core-meaning" data-meaning-index="7">
 <summary>Understand this affirmation</summary>
@@ -1211,7 +1231,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 </details></article></div>
 </section>
 </div>
-</main><footer class="footer">Inner Divine • Universal Affirmations</footer>
+</main><footer class="footer">Inner Divine • Daily Practice</footer>
 <script>
 const AFFIRMATION_POOL=[{"title":"Divine Alignment","affirmation":"I am grateful to you for the divine grace and conscious awareness that align my daily choices, words, and actions with my highest spiritual purpose.","sourceTitle":"Universal Affirmations · Divine Alignment","start":0,"end":18.944,"phrases":["I am grateful to you","for the divine grace","and conscious awareness","that align my daily choices,","words, and actions","with my highest","spiritual purpose."],"times":[[0,2.093],[2.093,4.29],[4.29,6.844],[6.844,10.679],[10.679,12.24],[12.24,13.913],[13.913,17.5]],"audio":"morning-affirmations.m4a","video":"videos/core_01_final.mp4","coreIndex":1,"clipDuration":17.5},{"title":"An Instrument of Love","affirmation":"I am grateful to you for making me an instrument of your love and grace to all the kind, caring, and loving souls you have surrounded me with.","sourceTitle":"Universal Affirmations · An Instrument of Love","start":22.694,"end":37.069,"phrases":["I am grateful to you","for making me an instrument","of your love and grace","to all the kind, caring,","and loving souls","you have surrounded me with."],"times":[[0,2.031],[2.031,4.563],[4.563,7.704],[7.704,10.058],[10.058,12.609],[12.609,15.215]],"audio":"morning-affirmations.m4a","video":"videos/core_02_final.mp4","coreIndex":2,"clipDuration":15.215},{"title":"A Channel of Grace","affirmation":"I am grateful to you for making me your channel to stream your love and blessings to everyone around me.","sourceTitle":"Universal Affirmations · A Channel of Grace","start":40.58,"end":55.734,"phrases":["I am grateful to you","for making me your channel","to stream your love","and blessings","to everyone around me."],"times":[[0,3.158],[3.158,4.686],[4.686,6.826],[6.826,12.887],[12.887,15.95]],"audio":"morning-affirmations.m4a","video":"videos/core_03_final.mp4","coreIndex":3,"clipDuration":15.95},{"title":"Healthy Body, Loving Mind","affirmation":"I am grateful to you for the gift of this healthy resilient body; a pure loving mind always aware that we are all connected; and an eye that sees the divinity and serenity in everyone around me.","sourceTitle":"Universal Affirmations · Healthy Body, Loving Mind","start":59.982,"end":82.975,"phrases":["I am grateful to you","for the gift of this","healthy resilient body;","a pure loving mind","always aware that we are all connected;","and an eye that sees","the divinity and serenity","in everyone around me."],"times":[[0,3.824],[3.824,7.835],[7.835,10.498],[10.498,12.631],[12.631,15.268],[15.268,19.167],[19.167,21.113],[21.113,23.815]],"audio":"morning-affirmations.m4a","video":"videos/core_04_final.mp4","coreIndex":4,"clipDuration":23.815},{"title":"Pure Thoughts, Sweet Words, Selfless Deeds","affirmation":"I am grateful to you for shaping me such that my thoughts are always pure and loving; my words are always sweet, polite and respectful; and my deeds are always selfless and noble.","sourceTitle":"Universal Affirmations · Pure Thoughts, Sweet Words, Selfless Deeds","start":85.942,"end":106.438,"phrases":["I am grateful to you","for shaping me such that","my thoughts are always pure and loving;","my words are always sweet,","polite and respectful;","and my deeds are always","selfless and noble."],"times":[[0,1.978],[1.978,3.955],[3.955,8.385],[8.385,10.31],[10.31,12.458],[12.458,15.434],[15.434,19.245]],"audio":"morning-affirmations.m4a","video":"videos/core_05_final.mp4","coreIndex":5,"clipDuration":19.245},{"title":"Love, Dignity & Respect","affirmation":"I am grateful to you for shaping me such that I respond to everyone with love, dignity, and respect.","sourceTitle":"Universal Affirmations · Love, Dignity & Respect","start":109.51,"end":120.425,"phrases":["I am grateful to you","for shaping me such that","I respond to everyone","with love, dignity,","and respect."],"times":[[0,2.229],[2.229,4.291],[4.291,7.172],[7.172,8.805],[8.805,11.69]],"audio":"morning-affirmations.m4a","video":"videos/core_06_final.mp4","coreIndex":6,"clipDuration":11.69},{"title":"Radiating Love & Blessings","affirmation":"I am grateful to you for bestowing upon me the ability to radiate love and blessings to everyone I think about and/or interact with.","sourceTitle":"Universal Affirmations · Radiating Love & Blessings","start":121.992,"end":145.453,"phrases":["I am grateful to you","for bestowing upon me","the ability to radiate","love and blessings","to everyone I think about","and/or interact with."],"times":[[0,4.603],[4.603,10.007],[10.007,14.629],[14.629,16.338],[16.338,17.798],[17.798,22.91]],"audio":"morning-affirmations.m4a","video":"videos/core_07_final.mp4","coreIndex":7,"clipDuration":22.91},{"title":"Connected to the Divine","affirmation":"With your love and grace, I am aware that I am a pure, loving, calm, peaceful, powerful soul always connected to the divine.","sourceTitle":"Custom Affirmations · Connected to the Divine","video":null},{"title":"Surrounded by Loving Souls","affirmation":"I am grateful to you for surrounding me with very kind, caring, and loving souls.","sourceTitle":"Custom Affirmations · Surrounded by Loving Souls","video":null},{"title":"Inner Connection & Serenity","affirmation":"As I engage more with God loving people, I feel more connected with my inner self, and more aware of the serenity and divinity of those around me.","sourceTitle":"Custom Affirmations · Inner Connection & Serenity","video":null},{"title":"Love, Dignity & Respect","affirmation":"I am grateful to you for making me respond to everyone with love, dignity, and respect.","sourceTitle":"Custom Affirmations · Love, Dignity & Respect","video":null},{"title":"Healthy Relationships","affirmation":"I am grateful to you for making me physically and mentally healthy and all my relations are mutually loving and respectful.","sourceTitle":"Custom Affirmations · Healthy Relationships","video":null},{"title":"Radiating Love","affirmation":"I radiate love and blessings to everyone I think of or interact with.","sourceTitle":"Custom Affirmations · Radiating Love","video":null},{"title":"Recognising Virtues & Joy","affirmation":"I am grateful for your giving me the insight to recognise the virtues in those around me, and share with them how I think of them; I feel very joyful.","sourceTitle":"Custom Affirmations · Recognising Virtues & Joy","video":null},{"title":"Joy Through Connection","affirmation":"Connecting with people and learning something from each other also enhances my happiness.","sourceTitle":"Custom Affirmations · Joy Through Connection","video":null},{"title":"Healthy Body, Creative Mind","affirmation":"I am grateful to you for bestowing upon me the gift of a healthy resilient human body, a constructive creative loving mind.","sourceTitle":"Custom Affirmations · Healthy Body, Creative Mind","video":null},{"title":"Restful Sleep","affirmation":"I am grateful to you for bestowing upon me the gift of restful, rejuvenating sleep every night so that I can wake up well rested, calm, and vibrant every morning to enjoy the experiences of your magnificent creation.","sourceTitle":"Custom Affirmations · Restful Sleep","video":null}];
 (function(){
@@ -1263,11 +1283,27 @@ function render(){
  journeys.forEach((x,i)=>{const button=document.createElement('button');button.type='button';button.className=state.completed[i+1]?'done':'';button.setAttribute('aria-current',String(day===i+1));const number=document.createElement('span');number.className='day-no';number.textContent=String(i+1);const title=document.createElement('span');title.textContent=x.title;button.append(number,title);button.onclick=()=>{day=i+1;render();};grid.append(button);});
 
 }
-function mode(name,replaceHash=true){const tabs=['core','self','journey','custom','personalize'];const current=tabs.includes(name)?name:'core';core.reset();tabs.forEach(key=>{$(key+'Section').hidden=current!==key;$(key+'Mode').setAttribute('aria-selected',String(current===key));});if(replaceHash){history.replaceState(null,'',location.pathname+'#'+current);}}
+function mode(name,replaceHash=true){
+ const alias={around:'core',within:'self',custom:'core','more-around-heading':'core','customSection':'core'};
+ const possible=alias[name]||name;
+ const current=['core','self','journey','personalize'].includes(possible)?possible:'core';
+ core.reset();
+ ['core','self','journey','personalize'].forEach(key=>{
+   $(key+'Section').hidden=current!==key;
+   $(key+'Mode').setAttribute('aria-selected',String(current===key));
+ });
+ $('customSection').hidden=current!=='core';
+ if(replaceHash){
+   const canonical=current==='core'?'around':current==='self'?'within':current;
+   history.replaceState(null,'',location.pathname+'#'+canonical);
+ }
+ if(name==='custom'||name==='more-around-heading'||name==='customSection'){
+   requestAnimationFrame(()=>$('customSection').scrollIntoView({block:'start'}));
+ }
+}
 $('journeyMode').addEventListener('click',()=>mode('journey'));
 $('coreMode').addEventListener('click',()=>mode('core'));
 $('selfMode').addEventListener('click',()=>mode('self'));
-$('customMode').addEventListener('click',()=>mode('custom'));
 $('personalizeMode').addEventListener('click',()=>mode('personalize'));
 $('journeyNext').addEventListener('click',()=>{if(day<30){day++;render();}});
 $('journeyComplete').addEventListener('click',()=>{if(state.completed[day])delete state.completed[day];else{const dt=new Date();state.completed[day]=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}save();render();});
@@ -1414,4 +1450,5 @@ render();mode(location.hash.slice(1),false);
     }
   });
 })();
-</script></body></html>
+</script><script src="practice-redesign.js?v=20261207" defer></script>
+</body></html>

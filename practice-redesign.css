@@ -1,0 +1,60 @@
+
+/* InnerDivine collection-first design. Presentation only: original media and controls remain unchanged. */
+.practice-choice-panel{max-width:1110px;margin:0 auto 28px;padding:25px clamp(16px,3vw,30px);border:1px solid #e5d5c9;border-radius:22px;background:#fffaf5;color:#5d4056}
+.practice-choice-panel h2{margin:4px 0 8px;text-align:center;color:#5b4056;font:italic 500 clamp(1.75rem,3vw,2.4rem)/1.25 Georgia,"Times New Roman",serif}
+.practice-choice-eyebrow{margin:0;text-align:center;color:#a47b38;font:600 .8rem Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
+.practice-choice-intro{margin:0 0 20px;text-align:center;color:#75616e;font:400 1.05rem/1.6 Georgia,"Times New Roman",serif}
+#affirmationTabs.mode-switch{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important;position:static!important;top:auto!important;z-index:auto!important;overflow:visible!important;isolation:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+#affirmationTabs.mode-switch>button.practice-choice{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:205px;padding:22px 18px!important;border:1px solid #e6d8ce!important;border-radius:18px!important;background:#fffdf9!important;color:#60465b!important;box-shadow:none!important;white-space:normal!important;text-align:center;cursor:pointer}
+#affirmationTabs.mode-switch>button.practice-choice:nth-child(2){background:#fbf4f7!important}
+#affirmationTabs.mode-switch>button.practice-choice[aria-selected="true"]{border:2px solid #b99554!important;background:#fff9ef!important;box-shadow:0 0 0 3px rgba(185,149,84,.12)!important}
+#affirmationTabs.mode-switch>button.practice-choice:nth-child(2)[aria-selected="true"]{background:#fcf1f6!important}
+.practice-choice-icon{display:grid;place-items:center;width:51px;height:51px;border-radius:50%;background:#f7eedd;color:#a47b38;font:400 1.8rem/1 Georgia,"Times New Roman",serif}
+.practice-choice-name{color:#5d4056;font:italic 500 clamp(1.4rem,2.3vw,1.8rem)/1.25 Georgia,"Times New Roman",serif}
+.practice-choice-description{max-width:350px;color:#75616c;font:400 1rem/1.55 Georgia,"Times New Roman",serif}
+#affirmationTabs.mode-switch>button.practice-utility{min-height:50px;padding:12px 17px!important;border:1px solid #dac8cf!important;border-radius:99px!important;background:#fffdf9!important;color:#674c60!important;font:600 1.01rem/1.3 Georgia,"Times New Roman",serif!important;white-space:normal!important;text-align:center;cursor:pointer}
+#affirmationTabs.mode-switch>button.practice-utility[aria-selected="true"]{background:#76536d!important;color:#fff!important;border-color:#76536d!important}
+#affirmationTabs.mode-switch>button.practice-choice:hover,#affirmationTabs.mode-switch>button.practice-utility:hover{border-color:#ba9a60!important}
+#coreSection,#customSection,#selfSection,#journeySection,#personalizeSection{scroll-margin-top:140px}
+#coreSection .core-overall-section,#selfSection .self-affirmations-section,#customSection>.section{max-width:1220px;margin:0 auto 24px}
+#customSection>.section>h2{font-size:clamp(1.8rem,3.3vw,2.5rem)}
+#selfSection .within-health-card{padding:28px;background:#fffdf9;border:1px solid #e7d8cb;border-radius:18px}
+#selfSection .within-health-card h3{font:italic 500 clamp(1.55rem,2.5vw,1.85rem)/1.3 Georgia,"Times New Roman",serif}
+#selfSection .within-health-card>p:not(.card-topic){font:400 1.08rem/1.65 Georgia,"Times New Roman",serif;color:#5a4054}
+#selfSection .card-topic{margin:0 0 8px;color:#a27d3b;font:600 .78rem/1.3 Georgia,"Times New Roman",serif;text-transform:uppercase;letter-spacing:.08em}
+.focus-library-grid{display:block!important;max-width:830px;margin:0 auto!important}
+.focus-library-grid>.card[hidden]{display:none!important}
+.focus-library-grid>.card:not([hidden]){display:block!important;width:100%;min-height:0!important;padding:clamp(22px,4vw,34px)!important;background:#fffdf9!important;border:1px solid #e3d3c7!important;border-radius:20px}
+.focus-library-grid>.card .core-number{display:none!important}
+.focus-library-grid>.card h3{margin:0 0 12px;color:#5c4056;font:italic 500 clamp(1.5rem,2.65vw,1.95rem)/1.3 Georgia,"Times New Roman",serif}
+.focus-library-grid>.card>p:not(.card-topic),#selfSection .focus-library-grid>.card>.self-affirmation-text{font:400 1.12rem/1.7 Georgia,"Times New Roman",serif;color:#594459}
+.focus-library-grid>.card details{margin-top:16px}
+.focus-library-grid>.card details summary{cursor:pointer;color:#76536d;font:600 1.01rem/1.45 Georgia,"Times New Roman",serif}
+.focus-library-grid>.card details:focus-visible{outline:2px solid #bf9648}
+.within-reflection-details{padding:15px 0;border-top:1px solid #e9ddd3}
+.within-reflection-details[open]>.self-reflection-block{margin-top:15px!important}
+.within-reflection-details .self-reflection-label{display:none!important}
+.focus-library-grid .self-reflection-block p{font-size:1.05rem!important;line-height:1.65!important}
+.library-jump{display:flex;align-items:center;justify-content:flex-end;gap:12px;max-width:830px;margin:14px auto 14px;color:#715a69}
+.library-jump label{font:600 .93rem/1.4 Georgia,"Times New Roman",serif}
+.library-jump select{max-width:100%;min-height:42px;padding:9px 12px;background:#fffdf9;color:#5a4055;border:1px solid #d9c7cf;border-radius:10px;font:400 .96rem Georgia,"Times New Roman",serif}
+.affirmation-pager{display:flex;align-items:center;justify-content:flex-end;gap:13px;flex-wrap:wrap;max-width:830px;margin:15px auto 26px;padding-top:12px;border-top:1px solid #eaded5}
+.affirmation-page-count{margin-right:auto;color:#806b77;font:400 .95rem/1.4 Georgia,"Times New Roman",serif}
+.affirmation-pager button{min-height:42px;padding:9px 17px;border-radius:99px;border:1px solid #c9b1bf;background:#fffaf5;color:#67475f;cursor:pointer;font:600 .95rem/1.25 Georgia,"Times New Roman",serif}
+.affirmation-pager button:last-child:not(:disabled){background:#76536d;color:#fff;border-color:#76536d}
+.affirmation-pager button:disabled{opacity:.45;cursor:default}
+@media(max-width:700px){
+.practice-choice-panel{padding:18px 12px;margin-bottom:18px}
+#affirmationTabs.mode-switch{gap:10px!important}
+#affirmationTabs.mode-switch>button.practice-choice{min-height:175px;padding:14px 10px!important;gap:7px}
+.practice-choice-icon{width:40px;height:40px;font-size:1.35rem}
+.practice-choice-name{font-size:1.37rem}
+.practice-choice-description{font-size:.91rem}
+#affirmationTabs.mode-switch>button.practice-utility{font-size:.9rem!important;padding:10px 8px!important}
+.focus-library-grid>.card:not([hidden]){padding:21px 18px!important}
+.library-jump{flex-direction:column;align-items:stretch;gap:7px}
+.library-jump select{width:100%}
+.affirmation-pager{gap:7px}
+.affirmation-pager button{padding:8px 12px;font-size:.87rem}
+}
+@media(max-width:400px){.practice-choice-name{font-size:1.22rem}.practice-choice-description{font-size:.84rem}}
