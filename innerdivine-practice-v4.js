@@ -430,8 +430,8 @@ function decorateLibraryCards(){
  const cards=[...document.querySelectorAll('#coreSection article.card,#customSection article.card,#selfSection article.self-theme-card,#selfSection article.card')];
  cards.forEach(card=>{
   const raw=card.querySelector(':scope > .self-affirmation-text')?.textContent||card.querySelector(':scope > p:not(.card-topic)')?.textContent||'';
-  const normalized=raw.trim().replace(/\\s+/g,' ');
-  const item=pool.find(x=>x.affirmation.replace(/\\s+/g,' ')===normalized)
+  const normalized=raw.trim().replace(/\s+/g,' ');
+  const item=pool.find(x=>x.affirmation.replace(/\s+/g,' ')===normalized)
    ||pool.find(x=>x.title===card.querySelector('h3')?.textContent?.trim());
   if(!item)return;
   let buttons=card.querySelector('.innerdivine-card-actions');
