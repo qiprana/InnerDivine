@@ -1142,6 +1142,10 @@ function mode(name,replaceHash=true){
  $('coreMode').setAttribute('aria-pressed',String(!inner));
  $('selfMode').setAttribute('aria-pressed',String(inner));
  if(replaceHash)history.replaceState(null,'',location.pathname+'#'+(current==='collection'?(inner?'within':'around'):current));
+ if(replaceHash&&name!=='custom'&&name!=='more-around-heading'&&name!=='customSection'){
+   const section=current==='collection'?(inner?$('selfSection'):$('coreSection')):$(current+'Section');
+   requestAnimationFrame(()=>section?.scrollIntoView({behavior:'smooth',block:'start'}));
+ }
  if(['custom','more-around-heading','customSection'].includes(name))requestAnimationFrame(()=>$('customSection').scrollIntoView({block:'start'}));
 }
 $('todayMode').addEventListener('click',()=>mode('today'));
