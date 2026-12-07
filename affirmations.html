@@ -571,7 +571,8 @@ body .site-nav .brand{margin-right:auto;border:0}
   <div class="journey-progress-track" role="progressbar" aria-label="21-day journey progress"><div id="journeyProgress"></div></div>
  </div>
  <div class="journey-workspace">
-  <aside class="journey-sidebar" aria-label="Choose a day from your journey">
+  <button class="journey-mobile-toggle" id="journeySidebarToggle" type="button" aria-controls="journeySidebar" aria-expanded="false">View all 21 days <span aria-hidden="true">⌄</span></button>
+  <aside class="journey-sidebar" id="journeySidebar" aria-label="Choose a day from your journey">
    <div class="journey-sidebar-head"><strong>Your 21 Days</strong><span>Choose any day</span></div>
    <div id="journeyDayList" class="journey-day-list"></div>
    <div class="journey-sidebar-tools">
@@ -629,6 +630,7 @@ body .site-nav .brand{margin-right:auto;border:0}
     <button id="exploreFavorite" type="button" aria-pressed="false">♡ Favorite</button>
     <button id="exploreLists" type="button">+ List</button>
     <button id="exploreReflect" type="button">✎ Reflect</button>
+    <button id="exploreComplete" class="primary-practice-action" type="button">✓ Mark Practiced</button>
    </div>
    <div id="exploreFavoritePanel" class="favorite-editor" hidden></div>
    <div id="exploreNotesPanel" class="reflection-panel" hidden></div>
