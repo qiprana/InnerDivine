@@ -536,51 +536,37 @@ body .site-nav .brand{margin-right:auto;border:0}
  #selfSection .self-theme-card h3{font-size:1.26rem}
 }
 </style>
-<link rel="stylesheet" href="personalization-hub.css?v=20261207a">
-<link rel="stylesheet" href="practice-redesign.css?v=20261207d">
+<link rel="stylesheet" href="practice-redesign.css?v=20261207">
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
-<a href="affirmations.html#today" class="active" aria-current="page">Daily Practice</a>
+<a href="affirmations.html#around" class="active" aria-current="page">Daily Practice</a>
+<a href="custom-affirmations.html">Personalize Affirmations</a>
 <a href="why-affirmations.html">Why Affirmations?</a>
 <a href="about.html">About</a>
 <a href="acknowledgements.html">Gratitude</a>
 </nav>
 <header class="hero affirmations-hero"><p class="eyebrow">Inner Divine</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A space to nurture awareness, gratitude, loving thoughts, and purposeful actions through reflection and daily practice.</p></header>
 <main>
-<nav class="practice-choice-panel" aria-label="Daily Practice sections">
-  <div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Daily Practice sections">
-    <button id="todayMode" type="button" role="tab" aria-controls="todaySection" aria-selected="true">Today</button>
-    <button id="collectionMode" type="button" role="tab" aria-controls="coreSection selfSection" aria-selected="false">Explore Affirmations</button>
-    <button id="personalizeMode" type="button" role="tab" aria-controls="personalizeSection" aria-selected="false">My Affirmations</button>
-  </div>
-</nav>
-<div id="collectionChooser" class="collection-chooser" role="group" aria-label="Explore affirmation themes" hidden>
-<button id="coreMode" type="button" aria-pressed="true">Around Me</button>
-<button id="selfMode" type="button" aria-pressed="false">Within Me</button>
+<section class="practice-choice-panel" aria-labelledby="practice-choice-heading">
+<p class="practice-choice-eyebrow">Choose your practice</p>
+<h2 id="practice-choice-heading">Connect with the Divine</h2>
+<p class="practice-choice-intro">Choose the affirmations that speak to you today.</p>
+<div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice">
+<button id="coreMode" class="practice-choice" type="button" role="tab" aria-selected="true" aria-controls="coreSection customSection">
+<span class="practice-choice-icon" aria-hidden="true">☀</span>
+<span class="practice-choice-name">Around Me</span>
+<span class="practice-choice-description">Gratitude, divine grace, relationships, kindness, and service.</span>
+</button>
+<button id="selfMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="selfSection">
+<span class="practice-choice-icon" aria-hidden="true">✿</span>
+<span class="practice-choice-name">Within Me</span>
+<span class="practice-choice-description">Self-awareness, healing, inner wisdom, acceptance, and growth.</span>
+</button>
+<button id="journeyMode" class="practice-utility" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey <span aria-hidden="true">→</span></button>
+<button id="personalizeMode" class="practice-utility" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection">Personalize Your Affirmation <span aria-hidden="true">→</span></button>
 </div>
-<section id="todaySection" class="today-affirmation" role="tabpanel" aria-labelledby="todayMode">
-<div class="today-spotlight">
- <div class="today-topline"><span id="todayDate"></span><span id="todayTheme" class="today-theme"></span></div>
- <p class="today-eyebrow">A moment for today</p>
- <h2 id="todayTitle"></h2>
- <p id="todayWords" class="today-words"></p>
- <div id="todayMeaning" class="today-meaning" hidden></div>
- <div class="today-actions"><button id="todayComplete" type="button">Mark as Practiced</button><span id="todayFeedback" role="status" aria-live="polite"></span></div>
-</div>
-<div class="journey-invitation" aria-label="Build a daily affirmation habit">
- <div class="journey-intro"><p class="journey-invitation-label">Make it a gentle habit</p><h3>21 Days of Conscious Living</h3><p id="journeyMiniStatus">One affirmation a day, chosen from a balanced mix of the collection.</p></div>
- <div class="journey-invitation-actions"><button id="journeyStart" type="button">Start the journey</button><button id="journeyToggle" type="button" aria-expanded="false" aria-controls="journeySection" hidden>View my 21 days</button></div>
-</div>
-<section id="journeySection" class="journey-tracker" aria-label="21-day habit tracker" hidden>
- <div class="journey-tracker-heading"><div><h3>Your 21-Day Journey</h3><p>A varied mix of Within Me and Around Me. Each affirmation appears once.</p></div><span id="journeyCount" class="day-count"></span></div>
- <div class="day-progress"><div id="journeyProgress"></div></div>
- <div id="journeyDayGrid" class="day-grid" role="group" aria-label="Choose a journey day"></div>
- <div class="day-rail-controls">
- <button id="journeyNext" type="button">Next day</button><button id="journeyShuffle" type="button">Reshuffle journey</button><button id="journeyReset" type="button">Start over</button><button id="journeyPause" type="button">Pause journey</button>
- </div>
-</section>
 </section>
 <section id="selfSection" role="tabpanel" aria-labelledby="selfMode" hidden>
 <section class="section self-affirmations-section" aria-labelledby="self-heading">
@@ -793,61 +779,15 @@ body .site-nav .brand{margin-right:auto;border:0}
 
 </section>
 </section>
-<section id="personalizeSection" class="personalize-section" role="tabpanel" aria-labelledby="personalizeMode" hidden>
- <header class="personalize-page-heading"><p class="page-kicker">Your words, your intentions</p><h2>My Affirmations</h2><p>Create an affirmation that speaks to your life, then return to it whenever you need.</p></header>
- <nav class="personalize-shortcuts" aria-label="My Affirmations sections">
- <a href="#create">Create your own</a><a href="#personalized-library">My saved affirmations</a><a href="#custom-examples">Examples</a><a href="custom-affirmations.html#custom-how">Writing guide</a>
- </nav>
- <section id="personalizeHub" class="personalize-hub" aria-label="Create and manage personalized affirmations">
-<section class="pa-writing-helper" id="create" aria-labelledby="pa-writing-title">
-<p class="page-kicker">Make it your own</p>
-<h2 id="pa-writing-title">Create your own affirmation</h2>
-<p class="pa-helper-intro">Begin with your situation, name a quality you would like to nurture, and consider a small action that could support it. This is a starting point, not a prescribed affirmation.</p>
-<div class="pa-helper-grid">
-<label for="pa-helper-situation"><strong>1 · My situation</strong><small>What am I experiencing? This stays in your writing space.</small><textarea id="pa-helper-situation" rows="2" placeholder="Something I am working through…"></textarea></label>
-<label for="pa-helper-quality"><strong>2 · My intention</strong><small>What quality would I like to develop?</small><input id="pa-helper-quality" type="text" maxlength="220" placeholder="e.g. patience, confidence, understanding"></label>
-<label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
+<section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div id="journeyMeaning" aria-label="Explanation of today's affirmation"></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
+<section id="personalizeSection" class="section" role="tabpanel" aria-labelledby="personalizeMode" hidden>
+<div class="document-boundary personalized-key-idea">
+<div class="document-om" aria-hidden="true">ॐ</div>
+<h2>Personalize Affirmations</h2>
+<p class="key-idea-label">The key idea</p>
+<p class="key-idea-text">Start with your situation, identify the inner quality or helpful action you want to nurture, and express that intention through gratitude.</p>
+<a class="personalized-guide-link" href="custom-affirmations.html#custom-how">Read the how-to guide →</a>
 </div>
-<div class="pa-context-next">
-<p>These three notes are optional. You can include them with an affirmation you save below.</p>
-<button type="button" id="pa-helper-continue" class="pa-helper-btn">Continue to my affirmation</button>
-<p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
-</div>
-</section>
-
-
-
-
-<section class="personalized-library" id="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
-<h2 id="personalized-library-title">My Personalized Affirmations</h2>
-<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
-<form class="personalized-entry-form" data-pa-form>
-<label for="personalized-title">Title (optional)</label>
-<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
-<label for="personalized-text">Your affirmation</label>
-<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
-<details class="pa-context-details" data-pa-context>
-<summary>Optional notes to save with this affirmation</summary>
-<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
-<div class="pa-context-inputs">
-<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
-<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
-<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
-</div>
-</details>
-<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
-</form>
-<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
-<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
-<div class="personalized-items" data-pa-items></div>
-<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
-</details>
-</section>
-
-
 <div class="custom-page personalized-examples" id="personalizedExamples" aria-label="Personalized affirmation examples">
 <section class="section" id="custom-examples">
 <p class="page-kicker">Examples</p>
@@ -996,8 +936,53 @@ body .site-nav .brand{margin-right:auto;border:0}
 
 </div>
 
-
+<section class="pa-writing-helper" id="paWritingHelper" aria-labelledby="pa-writing-title">
+<p class="page-kicker">Make it your own</p>
+<h2 id="pa-writing-title">Create your own affirmation</h2>
+<p class="pa-helper-intro">Use the examples above for inspiration, then name a quality you would like to nurture and a small action that could support it. This is a starting point, not a prescribed affirmation.</p>
+<div class="pa-helper-grid">
+<label for="pa-helper-situation"><strong>1 · My situation</strong><small>What am I experiencing? This stays in your writing space.</small><textarea id="pa-helper-situation" rows="2" placeholder="Something I am working through…"></textarea></label>
+<label for="pa-helper-quality"><strong>2 · My intention</strong><small>What quality would I like to develop?</small><input id="pa-helper-quality" type="text" maxlength="220" placeholder="e.g. patience, confidence, understanding"></label>
+<label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
+</div>
+<div class="pa-context-next">
+<p>These three notes are optional. You can include them with an affirmation you save below.</p>
+<button type="button" id="pa-helper-continue" class="pa-helper-btn">Continue to my affirmation</button>
+<p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
+</div>
 </section>
+
+
+
+<section class="personalized-library" id="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
+<h2 id="personalized-library-title">My Personalized Affirmations</h2>
+<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
+<form class="personalized-entry-form" data-pa-form>
+<label for="personalized-title">Title (optional)</label>
+<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
+<label for="personalized-text">Your affirmation</label>
+<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
+<details class="pa-context-details" data-pa-context>
+<summary>Optional notes to save with this affirmation</summary>
+<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
+<div class="pa-context-inputs">
+<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
+<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
+<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
+</div>
+</details>
+<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
+</form>
+<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
+<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
+<div class="personalized-items" data-pa-items></div>
+<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
+<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
+<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
+<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
+</details>
+</section>
+
 </section>
 <div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
 <section class="section core-overall-section"><div class="document-boundary"><div class="document-om">ॐ</div><h2>Universal Affirmations</h2>
@@ -1023,7 +1008,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <p class="player-note">Background music is already part of the original video. Separate soundscape choices require separate audio recordings.</p>
 </div></details><p class="play-status" id="coreStatus" role="status" aria-live="polite">Ready for your morning practice.</p>
 </aside></div></div></section>
-<section class="section core-cards-section"><p class="page-kicker">SEVEN FOUNDATIONAL AFFIRMATIONS</p><h2>Universal Affirmations</h2><div class="grid-2"><article class="card"><span class="core-number">1</span><h3>Divine Alignment</h3><p>I am grateful to you for the divine grace and conscious awareness that align my daily choices, words, and actions with my highest spiritual purpose.</p><details class="core-meaning" data-meaning-index="0">
+<section class="section core-cards-section"><p class="page-kicker">Core 1–7</p><h2>Universal Affirmations 1–7</h2><div class="grid-2"><article class="card"><span class="core-number">1</span><h3>Divine Alignment</h3><p>I am grateful to you for the divine grace and conscious awareness that align my daily choices, words, and actions with my highest spiritual purpose.</p><details class="core-meaning" data-meaning-index="0">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
 <p class="core-meaning-plain"><strong>In simple words:</strong> Thank you for helping me stay aware, make thoughtful choices, speak kindly, and act with love.</p>
@@ -1252,57 +1237,12 @@ const AFFIRMATION_POOL=[{"title":"Divine Alignment","affirmation":"I am grateful
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-// Keep the original storage key so earlier completion records are not discarded.
 const KEY='innerDivine30DayJourneyV2';
-const JOURNEY_DAYS=21;
-const withinCards=[...document.querySelectorAll('#selfSection .self-theme-card')];
-withinCards.forEach((card)=>{
- const title=card.querySelector('h3')?.textContent?.trim();
- const affirmation=card.querySelector('.self-affirmation-text')?.textContent?.trim();
- if(title&&affirmation&&!AFFIRMATION_POOL.some(x=>x.affirmation===affirmation))
- AFFIRMATION_POOL.push({title,affirmation,sourceTitle:'Within Me · '+title,within:true});
-});
-// These two wellness affirmations appear under Within Me in the Collection.
-AFFIRMATION_POOL.forEach(item=>{if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}});
-const isWithin=i=>Boolean(AFFIRMATION_POOL[i]?.within);
-const mix=()=>{
- const shuffleIndices=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
- const inner=shuffleIndices(AFFIRMATION_POOL.map((_,i)=>i).filter(isWithin));
- const outer=shuffleIndices(AFFIRMATION_POOL.map((_,i)=>i).filter(i=>!isWithin(i)));
- if(inner.length+outer.length<JOURNEY_DAYS)throw Error('Not enough distinct affirmations for the journey');
- const seq=[];
- for(let i=0;i<JOURNEY_DAYS;i++){
-   const preferred=i%2===0?inner:outer,alternative=i%2===0?outer:inner;
-   seq.push((preferred.length?preferred:alternative).shift());
- }
- return seq;
-};
-const validSequence=a=>Array.isArray(a)&&a.length===JOURNEY_DAYS&&new Set(a).size===JOURNEY_DAYS&&a.every(i=>Number.isInteger(i)&&i>=0&&i<AFFIRMATION_POOL.length);
-const sequenceDefault=mix;
-const shuffle=mix;
-function load(){
- const fallback={completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault(),active:false};
- try{
-  const d=JSON.parse(localStorage.getItem(KEY)||'{}');
-  if(!validSequence(d.sequence)){
-    // Save the legacy 30-day progress unchanged instead of claiming it belongs to new affirmations.
-    if(Array.isArray(d.sequence)&&d.sequence.length===30&&Object.keys(d.completed||{}).length){
-      try{
-        const historyKey='innerDivineJourneyHistoryV1';
-        const previous=JSON.parse(localStorage.getItem(historyKey)||'[]');
-        previous.push({...d,legacyDays:30,archivedAt:new Date().toISOString()});
-        localStorage.setItem(historyKey,JSON.stringify(previous.slice(-20)));
-      }catch(error){}
-    }
-    return fallback;
-  }
-  return {completed:Object.fromEntries(Object.entries(d.completed||{}).filter(([k])=>Number(k)<=JOURNEY_DAYS)),reflections:d.reflections||{},selectedDay:Math.min(JOURNEY_DAYS,Math.max(1,Number(d.selectedDay)||1)),sequence:d.sequence,active:d.active===true||Object.keys(d.completed||{}).length>0};
- }catch(e){return fallback;}
-}
-let state=load();
-let day=Math.max(1,Math.min(JOURNEY_DAYS,Number(state.selectedDay)||1));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
-const journeys=Array.from({length:JOURNEY_DAYS},(_,i)=>({day:i+1,...AFFIRMATION_POOL[state.sequence[i]]}));
+const sequenceDefault=()=>Array.from({length:30},(_,i)=>i%AFFIRMATION_POOL.length);
+const shuffle=()=>{const out=[];while(out.length<30){const v=AFFIRMATION_POOL.map((_,i)=>i);for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}out.push(...v);}return out.slice(0,30);};
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return {completed:d.completed||{},reflections:d.reflections||{},selectedDay:d.selectedDay||1,sequence:Array.isArray(d.sequence)&&d.sequence.length===30?d.sequence:sequenceDefault()};}catch(e){return {completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault()};}}
+let state=load();let day=Math.max(1,Math.min(30,Number(state.selectedDay)||1));const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+const journeys=Array.from({length:30},(_,i)=>({day:i+1,...AFFIRMATION_POOL[state.sequence[i]]}));
 function player(prefix){const video=$(prefix==='core'?'coreAllVideo':'journeyVideo'),play=$(prefix==='core'?'coreAllPlay':'journeyPlay'),stop=$(prefix==='core'?'coreAllStop':'journeyStop'),repeat=$(prefix==='core'?'coreAllRepeat':'journeyRepeat'),full=$(prefix==='core'?'coreFullScreen':'journeyFull'),silence=$(prefix==='core'?'coreSilence':'journeySilence'),volume=$(prefix==='core'?'coreVolume':'journeyVolume'),status=$(prefix==='core'?'coreStatus':'journeyStatus');
 let active=false,remaining=1,waiting=null;
 const say=t=>status.textContent=t;
@@ -1320,150 +1260,57 @@ full.addEventListener('click',()=>{if(document.fullscreenElement){document.exitF
 return {reset,video};
 }
 const core=player('core');
-
-let trackerOpen=false;
-const DAILY_KEY='innerDivineTodayPracticeV1';
-function getDailyChoice(now){
- const ordinal=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,1))/86400000);
- const inside=AFFIRMATION_POOL.filter(item=>item.within),outside=AFFIRMATION_POOL.filter(item=>!item.within);
- const group=ordinal%2===0?inside:outside;
- return group[Math.floor(ordinal/2)%group.length]||AFFIRMATION_POOL[ordinal%AFFIRMATION_POOL.length];
-}
-function getDailyRecord(){
- try{const raw=JSON.parse(localStorage.getItem(DAILY_KEY)||'{}');return raw&&typeof raw==='object'?raw:{};}catch(error){return {};}
-}
-function todayDateKey(now){
- return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-}
-function getMeaning(item){
- const within=[...document.querySelectorAll('#selfSection .self-theme-card')].find(card=>card.querySelector('.self-affirmation-text')?.textContent.trim()===item.affirmation);
- if(within){
-  const details=within.querySelector('.core-meaning')||within.querySelector('.within-reflection-details');
-  if(details)return details.cloneNode(true);
- }
- const index=AFFIRMATION_POOL.findIndex(x=>x.affirmation===item.affirmation);
- const around=document.querySelector('#coreSection .core-meaning[data-meaning-index="'+index+'"],#customSection .core-meaning[data-meaning-index="'+index+'"]');
- return around?around.cloneNode(true):null;
-}
-function renderToday(){
- const now=new Date(),record=getDailyRecord(),key=todayDateKey(now);
- const item=state.active?journeys[day-1]:getDailyChoice(now);
- $('todayDate').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
- $('todayTheme').textContent=state.active?'Day '+day+' of 21 · '+(item.within?'Within Me':'Around Me'):(item.within?'Within Me':'Around Me');
- $('todayTitle').textContent=item.title;
- $('todayWords').textContent=item.affirmation;
- const meaning=$('todayMeaning');meaning.replaceChildren();
- const explanation=getMeaning(item);
- if(explanation){if('open' in explanation)explanation.open=false;meaning.appendChild(explanation);}
- meaning.hidden=!explanation;
- const completed=state.active?Boolean(state.completed[day]):Boolean(record[key]);
- $('todayComplete').textContent=completed?'Practiced ✓ (undo)':'Mark as Practiced';
- $('todayFeedback').textContent=completed?'Your practice is recorded.':'';
- $('journeyStart').hidden=Boolean(state.active);
- $('journeyStart').textContent=Object.keys(state.completed).length?'Continue your journey':'Start the journey';
- $('journeyToggle').hidden=!state.active;
- $('journeyToggle').textContent=trackerOpen?'Hide my 21 days':'View my 21 days';
- $('journeyToggle').setAttribute('aria-expanded',String(state.active&&trackerOpen));
- $('journeySection').hidden=!(state.active&&trackerOpen);
- const count=Object.keys(state.completed).filter(k=>Number(k)<=JOURNEY_DAYS).length;
- $('journeyMiniStatus').textContent=state.active
-  ?count+' of 21 complete · You are on day '+day
-  :'A balanced mix of Within Me and Around Me, with no repeats in the journey.';
-}
 function render(){
- state.selectedDay=day;save();
- const count=Object.keys(state.completed).filter(k=>Number(k)<=JOURNEY_DAYS).length;
- $('journeyCount').textContent=count+' of 21 complete';
- $('journeyProgress').style.width=(count/JOURNEY_DAYS*100)+'%';
- $('journeyNext').disabled=day===JOURNEY_DAYS;
+ const d=journeys[day-1];state.selectedDay=day;save();
+ $('journeyDayLabel').textContent='Day '+day+' of 30 · '+d.sourceTitle;
+ $('journeyDayTitle').textContent=d.title;$('journeyWords').textContent=d.affirmation;
+ const meaningIndex=AFFIRMATION_POOL.findIndex(item=>item.sourceTitle===d.sourceTitle);
+ const originalMeaning=document.querySelector('.core-meaning[data-meaning-index="'+meaningIndex+'"]');
+ const meaningContainer=$('journeyMeaning');
+ meaningContainer.replaceChildren();
+ if(originalMeaning){
+  const copy=originalMeaning.cloneNode(true);
+  copy.open=false;
+  meaningContainer.appendChild(copy);
+ }
+ meaningContainer.hidden=!originalMeaning;
+ $('journeyComplete').textContent=state.completed[day]?'Completed ✓ (click to undo)':'Mark today complete';
+ $('journeyNext').disabled=day===30;
+ const count=Object.keys(state.completed).length;
+ $('journeyCount').textContent=count+' of 30 days complete';
+ $('journeyProgress').style.width=(count/30*100)+'%';
  const grid=$('journeyDayGrid');grid.replaceChildren();
- journeys.forEach((item,index)=>{
-  const number=index+1,button=document.createElement('button');
-  button.type='button';button.className=state.completed[number]?'done':'';
-  button.setAttribute('aria-current',String(day===number));
-  button.setAttribute('aria-label','Day '+number+': '+item.title+(state.completed[number]?', practiced':''));
-  button.title=item.title;
-  const numeral=document.createElement('span');numeral.className='day-no';numeral.textContent=String(number);
-  const mark=document.createElement('span');mark.className='day-status';mark.textContent=state.completed[number]?'✓':'';
-  button.append(numeral,mark);
-  button.addEventListener('click',()=>{day=number;render();$('todaySection').scrollIntoView({behavior:'smooth',block:'start'});});
-  grid.appendChild(button);
- });
- renderToday();
+ journeys.forEach((x,i)=>{const button=document.createElement('button');button.type='button';button.className=state.completed[i+1]?'done':'';button.setAttribute('aria-current',String(day===i+1));const number=document.createElement('span');number.className='day-no';number.textContent=String(i+1);const title=document.createElement('span');title.textContent=x.title;button.append(number,title);button.onclick=()=>{day=i+1;render();};grid.append(button);});
+
 }
 function mode(name,replaceHash=true){
- const aliases={around:'collection',within:'collection',core:'collection',self:'collection',custom:'collection','more-around-heading':'collection','customSection':'collection',journey:'today',
- my:'personalize',create:'personalize','custom-examples':'personalize','personalized-library':'personalize'};
- const current=['today','collection','personalize'].includes(name)?name:aliases[name]||'today';
- const inner=name==='within'||name==='self';
+ const alias={around:'core',within:'self',custom:'core','more-around-heading':'core','customSection':'core'};
+ const possible=alias[name]||name;
+ const current=['core','self','journey','personalize'].includes(possible)?possible:'core';
  core.reset();
- $('todaySection').hidden=current!=='today';
- $('personalizeSection').hidden=current!=='personalize';
- ['today','collection','personalize'].forEach(key=>$(key+'Mode').setAttribute('aria-selected',String(current===key)));
- $('collectionChooser').hidden=current!=='collection';
- $('coreSection').hidden=current!=='collection'||inner;
- $('customSection').hidden=current!=='collection'||inner;
- $('selfSection').hidden=current!=='collection'||!inner;
- $('coreMode').setAttribute('aria-pressed',String(!inner));
- $('selfMode').setAttribute('aria-pressed',String(inner));
- const canonical=current==='collection'?(inner?'within':'around'):current==='personalize'?'my':'today';
- if(replaceHash)history.replaceState(null,'',location.pathname+'#'+canonical);
- const target=current==='collection'?(inner?$('selfSection'):$('coreSection')):$(current+'Section');
- const anchorTarget=['create','custom-examples','personalized-library','more-around-heading','customSection'].includes(name)
-  ? $(name==='customSection'?'customSection':name):null;
- if(replaceHash||anchorTarget)requestAnimationFrame(()=>(anchorTarget||target)?.scrollIntoView({behavior:replaceHash?'smooth':'instant',block:'start'}));
-}
-$('todayMode').addEventListener('click',()=>mode('today'));
-$('collectionMode').addEventListener('click',()=>mode('collection'));
-$('coreMode').addEventListener('click',()=>mode('around'));
-$('selfMode').addEventListener('click',()=>mode('within'));
-$('personalizeMode').addEventListener('click',()=>mode('personalize'));
-$('todayComplete').addEventListener('click',()=>{
- if(state.active){
-  if(state.completed[day])delete state.completed[day];
-  else state.completed[day]=todayDateKey(new Date());
-  save();
- }else{
-  const record=getDailyRecord(),key=todayDateKey(new Date());
-  if(record[key])delete record[key];
-  else record[key]=getDailyChoice(new Date()).title;
-  try{localStorage.setItem(DAILY_KEY,JSON.stringify(record));}catch(error){}
+ ['core','self','journey','personalize'].forEach(key=>{
+   $(key+'Section').hidden=current!==key;
+   $(key+'Mode').setAttribute('aria-selected',String(current===key));
+ });
+ $('customSection').hidden=current!=='core';
+ if(replaceHash){
+   const canonical=current==='core'?'around':current==='self'?'within':current;
+   history.replaceState(null,'',location.pathname+'#'+canonical);
  }
- render();
-});
-$('journeyStart').addEventListener('click',()=>{
- state.active=true;trackerOpen=false;save();render();
- requestAnimationFrame(()=>$('todaySection').scrollIntoView({behavior:'smooth',block:'start'}));
-});
-$('journeyToggle').addEventListener('click',()=>{
- trackerOpen=!trackerOpen;renderToday();
- if(trackerOpen)requestAnimationFrame(()=>$('journeySection').scrollIntoView({behavior:'smooth',block:'start'}));
-});
-$('journeyPause').addEventListener('click',()=>{state.active=false;trackerOpen=false;save();render();});
-$('journeyNext').addEventListener('click',()=>{if(day<JOURNEY_DAYS){day++;render();requestAnimationFrame(()=>$('todaySection').scrollIntoView({behavior:'smooth',block:'start'}));}});
-function resetJourney(reshuffle){
- if(!confirm((reshuffle?'Shuffle a fresh 21-day mix?':'Start this journey again?')+' Your completion history will be archived in this browser.'))return;
- try{
-  const historyKey='innerDivineJourneyHistoryV1',history=JSON.parse(localStorage.getItem(historyKey)||'[]');
-  history.push({...state,archivedAt:new Date().toISOString()});
-  localStorage.setItem(historyKey,JSON.stringify(history.slice(-20)));
- }catch(error){}
- const sequence=reshuffle?shuffle():state.sequence.slice();
- state={completed:{},reflections:{},selectedDay:1,sequence,active:true};
- day=1;trackerOpen=true;
- journeys.splice(0,JOURNEY_DAYS,...sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));
- render();
+ if(name==='custom'||name==='more-around-heading'||name==='customSection'){
+   requestAnimationFrame(()=>$('customSection').scrollIntoView({block:'start'}));
+ }
 }
-$('journeyShuffle').addEventListener('click',()=>resetJourney(true));
-$('journeyReset').addEventListener('click',()=>resetJourney(false));
+$('journeyMode').addEventListener('click',()=>mode('journey'));
+$('coreMode').addEventListener('click',()=>mode('core'));
+$('selfMode').addEventListener('click',()=>mode('self'));
+$('personalizeMode').addEventListener('click',()=>mode('personalize'));
+$('journeyNext').addEventListener('click',()=>{if(day<30){day++;render();}});
+$('journeyComplete').addEventListener('click',()=>{if(state.completed[day])delete state.completed[day];else{const dt=new Date();state.completed[day]=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}save();render();});
+$('journeyReset').addEventListener('click',()=>{if(confirm('Reset your 30-day journey and completion progress?')){state={completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
+$('journeyShuffle').addEventListener('click',()=>{if(confirm('Reshuffle your 30 days? Existing completion and reflection history will be reset.')){state={completed:{},reflections:{},selectedDay:1,sequence:shuffle()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
 window.addEventListener('hashchange',()=>mode(location.hash.slice(1),false));
-// When returning another day, continue at the next unpracticed day automatically.
-if(state.active && state.completed[day] && state.completed[day]!==todayDateKey(new Date()) && day<JOURNEY_DAYS){
- const next=journeys.findIndex((item,index)=>index>=day && !state.completed[index+1]);
- if(next>=0)day=next+1;
-}
 render();mode(location.hash.slice(1),false);
-
 })();
 </script><script id="innerdivine-player-fullscreen">
 (function(){
@@ -1498,45 +1345,7 @@ render();mode(location.hash.slice(1),false);
   document.addEventListener('fullscreenchange',sync);
   document.addEventListener('webkitfullscreenchange',sync);
 })();
-</script><script id="affirmation-meaning-scroll-restore">
-/* Keep the same reading position on open, and return to the previous place on collapse.
-   Works with click, Enter, and Space because all activate the native summary element. */
-(function(){
-  'use strict';
-  const positions=new WeakMap();
-  const frame=window.requestAnimationFrame.bind(window);
-  const moveTo=function(y){
-    window.scrollTo({top:Math.max(0,y),behavior:'instant'});
-  };
-  document.addEventListener('click',function(event){
-    const target=event.target;
-    if(!(target instanceof Element))return;
-    const summary=target.closest('.core-meaning > summary');
-    if(!summary)return;
-    const details=summary.parentElement;
-    if(!details)return;
-    if(!details.open){
-      const firstTop=summary.getBoundingClientRect().top;
-      positions.set(details,window.scrollY);
-      frame(function(){frame(function(){
-        if(!details.open||!details.isConnected)return;
-        const shift=summary.getBoundingClientRect().top-firstTop;
-        if(Math.abs(shift)>2)moveTo(window.scrollY+shift);
-      });});
-    }else{
-      const beforeOpen=positions.get(details);
-      frame(function(){frame(function(){
-        if(details.open||!details.isConnected)return;
-        if(typeof beforeOpen==='number')moveTo(beforeOpen);
-        else summary.scrollIntoView({behavior:'instant',block:'start'});
-      });});
-    }
-  });
-})();
-</script><script src="practice-redesign.js?v=20261207d" defer></script>
-<script id="innerdivine-practice-sticky-offset">(function(){const nav=document.querySelector('.site-nav');if(!nav)return;const set=()=>document.documentElement.style.setProperty('--innerdivine-header-height',Math.ceil(nav.getBoundingClientRect().height)+'px');set();window.addEventListener('resize',set,{passive:true});if('ResizeObserver' in window)new ResizeObserver(set).observe(nav);})();</script><script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
-<script src="personalized-affirmations-library.js?v=20261202b" defer></script>
-<script id="innerdivine-pa-helper-js">
+</script><script src="personalized-affirmations-pdf.js?v=20261202b" defer></script><script src="personalized-affirmations-library.js?v=20261202b" defer></script><script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
  const root=document.getElementById('personalizeSection');
@@ -1595,7 +1404,7 @@ render();mode(location.hash.slice(1),false);
    card.appendChild(button);
  });
  function restoreTransferredDraft(){
-   if(!['#create','#my','#personalize'].includes(location.hash))return;
+   if(location.hash!=='#personalize')return;
    try{
      const raw=sessionStorage.getItem(draftKey);
      if(!raw)return;
@@ -1606,5 +1415,40 @@ render();mode(location.hash.slice(1),false);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreTransferredDraft);
  else restoreTransferredDraft();
 })();
-</script>
+</script><script id="affirmation-meaning-scroll-restore">
+/* Keep the same reading position on open, and return to the previous place on collapse.
+   Works with click, Enter, and Space because all activate the native summary element. */
+(function(){
+  'use strict';
+  const positions=new WeakMap();
+  const frame=window.requestAnimationFrame.bind(window);
+  const moveTo=function(y){
+    window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+  };
+  document.addEventListener('click',function(event){
+    const target=event.target;
+    if(!(target instanceof Element))return;
+    const summary=target.closest('.core-meaning > summary');
+    if(!summary)return;
+    const details=summary.parentElement;
+    if(!details)return;
+    if(!details.open){
+      const firstTop=summary.getBoundingClientRect().top;
+      positions.set(details,window.scrollY);
+      frame(function(){frame(function(){
+        if(!details.open||!details.isConnected)return;
+        const shift=summary.getBoundingClientRect().top-firstTop;
+        if(Math.abs(shift)>2)moveTo(window.scrollY+shift);
+      });});
+    }else{
+      const beforeOpen=positions.get(details);
+      frame(function(){frame(function(){
+        if(details.open||!details.isConnected)return;
+        if(typeof beforeOpen==='number')moveTo(beforeOpen);
+        else summary.scrollIntoView({behavior:'instant',block:'start'});
+      });});
+    }
+  });
+})();
+</script><script src="practice-redesign.js?v=20261207" defer></script>
 </body></html>
