@@ -552,7 +552,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <section class="practice-choice-panel" aria-labelledby="practice-choice-heading">
 <p class="practice-choice-eyebrow">Choose your practice</p>
 <h2 id="practice-choice-heading">Connect with the Divine</h2>
-<p class="practice-choice-intro">Choose the affirmations that speak to you today.</p>
+<p class="practice-choice-intro">Begin with one affirmation, follow a guided journey, or explore the collection at your own pace.</p>
 <div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
 <button id="todayMode" class="practice-choice" type="button" role="tab" aria-selected="true" aria-controls="todaySection"><span class="practice-choice-icon" aria-hidden="true">☀</span><span class="practice-choice-name">Today's Affirmation</span><span class="practice-choice-description">A meaningful reflection for each new day.</span></button>
 <button id="journeyMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="journeySection"><span class="practice-choice-icon" aria-hidden="true">✿</span><span class="practice-choice-name">21-Day Journey</span><span class="practice-choice-description">A gentle path toward a lasting daily practice.</span></button>
@@ -1359,6 +1359,16 @@ const resetJourney=(reshuffle)=>{
 };
 $('journeyReset').addEventListener('click',()=>resetJourney(false));
 $('journeyShuffle').addEventListener('click',()=>resetJourney(true));
+// Keep creating and managing personal affirmations first; the examples follow below.
+(function arrangePersonalize(){
+ const section=$('personalizeSection'),library=$('personalized-library');
+ if(!section||!library)return;
+ const heading=document.createElement('div');
+ heading.className='personalize-quick-links';
+ heading.innerHTML='<h2>Create Your Affirmation</h2><p>Write your own affirmation first, then explore examples and guidance when you need them.</p><a href="#custom-examples">Browse examples</a><a href="custom-affirmations.html#custom-how">How to personalize</a>';
+ section.insertBefore(heading,section.firstElementChild);
+ section.insertBefore(library,heading.nextSibling);
+})();
 function renderToday(){
  const now=new Date(),dateKey=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
  const start=new Date(now.getFullYear(),0,1),ordinal=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000);
