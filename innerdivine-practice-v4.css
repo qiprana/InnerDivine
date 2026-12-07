@@ -1,0 +1,239 @@
+/* InnerDivine Daily Practice: one cohesive layout for journey, exploration and writing. */
+:root{--id-ink:#4f3d4d;--id-plum:#61455b;--id-gold:#b38b4d;--id-border:#e7ddd7;--id-muted:#867482;--id-paper:#fffdf9;--id-cream:#faf6f1;--id-nav-top:var(--id-global-nav-height,76px)}
+body{overflow-x:hidden}
+body .affirmations-hero{padding:30px 22px 29px!important;margin-bottom:0!important;background:transparent!important;min-height:auto!important}
+body .affirmations-hero .eyebrow{color:var(--id-gold);letter-spacing:.16em;margin-bottom:7px}
+body .affirmations-hero h1{font-size:clamp(2rem,3.1vw,2.75rem)!important;line-height:1.15;margin:0 0 6px;color:var(--id-plum)}
+body .affirmations-hero .theme-line{font-size:clamp(.96rem,1.5vw,1.13rem)!important;margin:3px auto}
+body .affirmations-hero .subtitle{max-width:700px;font-size:1rem!important;margin:9px auto 0!important}
+.daily-shell{max-width:1280px;margin:0 auto 58px!important;padding:0 clamp(14px,2.7vw,36px)!important;box-sizing:border-box}
+.daily-shell *{box-sizing:border-box}
+.daily-shell [hidden],#personalWorkspace[hidden],#journeyNotesPanel[hidden],#journeyFavoritePanel[hidden],#exploreNotesPanel[hidden],#exploreFavoritePanel[hidden]{display:none!important}
+.daily-shell button,.daily-shell input,.daily-shell select,.daily-shell textarea{font-family:inherit}
+.daily-shell button:focus-visible,.daily-shell a:focus-visible,.daily-shell input:focus-visible,.daily-shell summary:focus-visible{outline:2px solid var(--id-gold);outline-offset:3px}
+body .practice-choice-panel,nav.practice-choice-panel{position:sticky!important;z-index:50!important;top:var(--id-nav-top)!important;
+ max-width:none!important;width:100%!important;margin:0 auto 31px!important;padding:0 12px!important;background:rgba(255,252,249,.985)!important;
+ border:0!important;border-bottom:1px solid var(--id-border)!important;box-shadow:0 8px 18px rgba(72,47,65,.04)!important;
+ border-radius:0!important;backdrop-filter:blur(12px)}
+#affirmationTabs.practice-choice-inner{display:flex!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:0!important;gap:clamp(17px,4vw,54px)!important;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;
+ border:0!important;background:transparent!important;min-height:65px!important}
+#affirmationTabs.practice-choice-inner>button{flex:0 0 auto!important;display:inline-flex;align-items:center;justify-content:center;
+ min-height:65px!important;padding:14px 1px 11px!important;margin:0!important;
+ border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;
+ color:#705b6e!important;background:transparent!important;font:500 clamp(.93rem,1.25vw,1.04rem)/1.28 Georgia,"Times New Roman",serif!important;
+ cursor:pointer;transition:border-color .18s,color .18s}
+#affirmationTabs.practice-choice-inner>button:hover{color:#49354a!important;border-bottom-color:#dcc6a7!important}
+#affirmationTabs.practice-choice-inner>button[aria-selected="true"]{color:var(--id-plum)!important;border-bottom-color:var(--id-gold)!important;font-weight:700!important}
+#affirmationTabs.practice-choice-inner>button.practice-create-button{min-height:37px!important;padding:9px 19px!important;margin-left:auto!important;
+ border:1px solid #d5bdce!important;border-radius:100px!important;color:var(--id-plum)!important;background:#fff8f4!important;
+ font:600 .94rem/1.3 Georgia,serif!important;gap:7px}
+#affirmationTabs.practice-choice-inner>button.practice-create-button[aria-selected="true"]{background:#f5e7ed!important;border-color:#b995ab!important}
+#affirmationTabs.practice-choice-inner>button.practice-create-button span{font:400 1.3rem/.7 Georgia,serif}
+.practice-section-head{text-align:center;margin:14px auto 28px;max-width:950px}
+.practice-section-head .practice-eyebrow{font:600 .79rem/1.5 Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:var(--id-gold);margin:0 0 9px}
+.practice-section-head h2{font:italic 500 clamp(1.8rem,3vw,2.55rem)/1.2 Georgia,serif;color:var(--id-plum);margin:0 0 9px}
+.practice-section-head>p:last-child{font:400 1.04rem/1.6 Georgia,serif;color:var(--id-muted);margin:0}
+#journeySection.id-journey,#exploreSection.id-explore,#personalWorkspace{width:100%;margin:0 auto;padding:0}
+.journey-progress{max-width:1100px;margin:0 auto 17px;display:flex;align-items:center;gap:18px;padding:0 4px}
+#journeyCount{flex:none;color:#775e6e;font:600 .91rem/1.4 Georgia,serif}
+.journey-progress-track{flex:1;max-width:440px;height:6px;border-radius:100px;background:#eadfe4;overflow:hidden}
+#journeyProgress{height:100%;width:0;background:linear-gradient(90deg,#b58d54,#9f7ba0);border-radius:100px;transition:width .2s}
+.journey-workspace{display:grid;grid-template-columns:minmax(238px,28%) minmax(0,1fr);gap:23px;align-items:stretch;max-width:1190px;margin:0 auto}
+.journey-sidebar{background:#fffcf9;border:1px solid var(--id-border);border-radius:17px;overflow:hidden;box-shadow:0 7px 24px rgba(88,66,77,.035);align-self:start}
+.journey-sidebar-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:19px 18px 11px}
+.journey-sidebar-head strong{font:600 1.03rem/1.3 Georgia,serif;color:var(--id-plum)}
+.journey-sidebar-head span{font:400 .77rem/1.3 Georgia,serif;color:#998993}
+.journey-day-list{max-height:615px;overflow:auto;scrollbar-color:#d6c0cb transparent;padding:0 9px 12px}
+.journey-day-button{display:grid;grid-template-columns:26px minmax(0,1fr) 15px;gap:9px;align-items:center;
+ width:100%;min-width:0;min-height:43px;margin:2px 0;padding:9px 10px;border:1px solid transparent;border-radius:9px;
+ text-align:left;background:transparent;color:#6e5a68;cursor:pointer}
+.journey-day-button:hover{background:#f9f2f4}
+.journey-day-button[aria-current="true"]{background:#f6edf1;border-color:#e6d3dc;color:#5e4158}
+.journey-day-button .journey-index{color:#a38b98;font:500 .77rem/1.4 Georgia,serif}
+.journey-day-button .journey-list-title{font:400 .91rem/1.27 Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.journey-day-button[aria-current="true"] .journey-list-title{font-weight:700}
+.journey-day-button.is-complete .journey-list-done{color:#668e6b}
+.journey-sidebar-tools{border-top:1px solid var(--id-border);padding:12px 14px 15px;display:grid;gap:5px}
+.journey-sidebar-tools button{background:transparent;border:0;border-radius:8px;text-align:left;color:#775d70;
+ font:500 .82rem/1.35 Georgia,serif;padding:7px;cursor:pointer}
+.journey-sidebar-tools button:hover{background:#f7eff0}
+.journey-reader{background:var(--id-paper);border:1px solid var(--id-border);border-radius:19px;padding:clamp(25px,4vw,56px) clamp(22px,4.2vw,58px) 20px;
+ box-shadow:0 9px 27px rgba(85,61,73,.055);display:flex;flex-direction:column;min-width:0;scroll-margin-top:calc(var(--id-nav-top) + 86px)}
+.reader-eyebrow{font:600 .78rem/1.5 Georgia,serif;letter-spacing:.11em;text-transform:uppercase;color:#ad884b;margin:0 0 25px}
+.journey-reading{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:830px;margin:0 auto;width:100%;min-height:230px}
+.journey-reading h3,.explore-reader h3{font:italic 500 clamp(1.7rem,3.2vw,2.45rem)/1.25 Georgia,serif;color:var(--id-plum);margin:0 0 21px}
+#journeyWords,#exploreWords{font:400 clamp(1.2rem,2vw,1.53rem)/1.68 Georgia,"Times New Roman",serif;color:#4f3d4c;margin:0;overflow-wrap:anywhere}
+.reader-meaning{max-width:800px;width:100%;margin:12px auto 0}
+.reader-meaning>details{padding:0!important;margin:12px 0!important;border:0!important;background:transparent!important}
+.reader-meaning>details summary{font:500 .98rem/1.4 Georgia,serif!important;color:#7b5674!important;cursor:pointer}
+.reader-action-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-top:32px}
+.reader-action-row button{min-height:42px;background:#fffaf8;border:1px solid #e1d3d9;border-radius:100px;color:#775d70;
+ padding:10px 15px;font:600 .9rem/1.2 Georgia,serif;cursor:pointer}
+.reader-action-row button:hover{background:#f5ebef;border-color:#bea4b3}
+.reader-action-row button[aria-pressed="true"]{color:#9d5471;background:#fff1f5}
+.reader-action-row button.primary-practice-action{background:#71516c;border-color:#71516c;color:#fff;padding:11px 20px;margin-left:auto}
+.reader-action-row button.primary-practice-action[aria-pressed="true"]{background:#557b62;border-color:#557b62}
+.journey-reader-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:17px;border-top:1px solid var(--id-border)}
+.journey-reader-foot button{border:0;background:transparent;color:#74576c;font:600 .91rem/1.4 Georgia,serif;cursor:pointer;padding:7px}
+.journey-reader-foot button:disabled{opacity:.36;cursor:default}
+.journey-reader-foot span{font:italic .83rem/1.4 Georgia,serif;color:#a0929b}
+.practice-history{max-width:1190px;margin:23px auto 0;border:1px solid var(--id-border);border-radius:13px;background:#fffdfb}
+.practice-history>summary{padding:18px 23px;cursor:pointer;color:var(--id-plum);font:600 1rem/1.4 Georgia,serif}
+.practice-history>summary span{font:400 .89rem Georgia,serif;color:var(--id-muted);margin-left:13px}
+.practice-history-list{padding:0 20px 18px;max-height:300px;overflow:auto}
+.history-row{padding:12px 6px;border-bottom:1px solid #eee4e0;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.history-description{display:grid;gap:3px;color:var(--id-plum);font:400 .9rem/1.3 Georgia,serif}
+.history-description span,.history-notes{font:400 .79rem/1.3 Georgia,serif;color:var(--id-muted)}
+.history-empty{color:var(--id-muted)}
+/* Explore is intentionally theme-first, not an Around Me / Within Me toggle. */
+.explore-tools{max-width:1100px;margin:0 auto 16px;display:flex;gap:12px;align-items:center}
+.explore-search-label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#fffdfb;border:1px solid #e0d4d5;border-radius:13px;padding:0 15px}
+.explore-search-label span[aria-hidden]{font:400 1.65rem Georgia,serif;color:var(--id-muted)}
+#exploreSearch{flex:1;min-width:0;min-height:48px;background:transparent;border:0;outline:0;color:var(--id-plum);font:400 .99rem Georgia,serif}
+.favorite-filter-label{min-width:155px}
+.favorite-filter-label select{width:100%;height:48px;padding:0 12px;border-radius:13px;border:1px solid #e0d4d5;background:#fffdfb;color:#6e5366;font:500 .91rem Georgia,serif}
+.explore-topic-strip{max-width:1100px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:7px}
+.explore-topic{padding:9px 13px!important;border:1px solid #e4d8d7!important;border-radius:100px!important;background:#fffcfa!important;
+ color:#76606e!important;font:500 .85rem/1.25 Georgia,serif!important;cursor:pointer}
+.explore-topic[aria-pressed="true"]{background:#f3e8eb!important;border-color:#d4bbc6!important;color:#604258!important}
+.explore-count{max-width:1100px;margin:16px auto 10px;color:#978390;font:400 .83rem/1.3 Georgia,serif}
+.explore-workspace{max-width:1190px;margin:auto;display:grid;grid-template-columns:minmax(235px,34%) minmax(0,1fr);gap:20px;align-items:start}
+.explore-results{padding:8px;background:#fffcfa;border:1px solid var(--id-border);border-radius:15px;max-height:650px;overflow:auto;scrollbar-color:#d6c0cb transparent}
+.explore-result{width:100%;display:grid;gap:7px;text-align:left;padding:13px 14px;border:1px solid transparent;background:transparent;border-radius:10px;cursor:pointer}
+.explore-result[aria-current="true"]{background:#f5edf1;border-color:#e6d7e0}
+.explore-result:hover{background:#f8f1f3}
+.explore-result-top{display:flex;justify-content:space-between;gap:9px;align-items:start}
+.explore-result-name{color:var(--id-plum);font:600 .96rem/1.3 Georgia,serif}
+.explore-result-heart{color:#b26885}
+.explore-result-snippet{color:#8c7885;font:400 .83rem/1.35 Georgia,serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.explore-reader{background:var(--id-paper);border:1px solid var(--id-border);border-radius:17px;padding:clamp(25px,3.5vw,42px);scroll-margin-top:calc(var(--id-nav-top) + 90px);box-shadow:0 8px 22px rgba(85,61,73,.04)}
+.explore-reader h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.explore-player-link{margin:27px 0 0;padding:11px 0;border:0;border-bottom:1px solid #bfa58b;background:transparent;color:#725069;
+ font:600 .96rem/1.3 Georgia,serif;cursor:pointer}
+.explore-empty{padding:12px;color:var(--id-muted);line-height:1.5}
+.full-library-details{max-width:1190px;margin:30px auto 0;border:1px solid #e4d8d3;border-radius:15px;background:#fffcf9}
+.full-library-details>summary{padding:21px 25px;font:600 1.05rem/1.5 Georgia,serif;color:var(--id-plum);cursor:pointer}
+.full-library-details[open]>summary{border-bottom:1px solid var(--id-border)}
+#exploreLegacyMount{padding:12px 12px 16px}
+#exploreLegacyMount .section{scroll-margin-top:calc(var(--id-nav-top) + 90px)}
+#exploreLegacyMount #selfSection[hidden],#exploreLegacyMount #customSection[hidden],#exploreLegacyMount #coreSection[hidden]{display:block!important}
+/* Accessible inline favorite lists and dated notes, attached to every affirmation. */
+.favorite-editor,.reflection-panel{max-width:830px;padding:18px;margin:15px 0 0;border:1px solid #e6d9d8;border-radius:13px;background:#fffbf8}
+.favorite-editor-title{color:var(--id-plum);font:600 .98rem Georgia,serif;margin-bottom:8px}
+.favorite-check-row{display:flex;align-items:center;gap:9px;padding:7px 2px;color:#684d60;font:.94rem/1.4 Georgia,serif;cursor:pointer}
+.favorite-check-row input{accent-color:#825b78;width:16px;height:16px}
+.favorite-create-row{display:flex;gap:9px;margin-top:12px}
+.favorite-create-row input{min-width:0;flex:1;border:1px solid var(--id-border);border-radius:8px;padding:10px;background:white}
+.favorite-create-row button,.reflection-save{border:0;border-radius:8px;background:#76566d;color:white;padding:10px 16px;font:600 .9rem Georgia,serif;cursor:pointer}
+.reflection-heading{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.reflection-heading strong{color:var(--id-plum);font:600 1.02rem Georgia,serif}
+.reflection-subtitle{color:var(--id-muted);font:.83rem Georgia,serif}
+.reflection-textarea{display:block;width:100%;min-height:110px;padding:12px;border:1px solid #dbcbd3;border-radius:10px;background:white;resize:vertical;
+ font:400 1rem/1.5 Georgia,serif;color:var(--id-ink)}
+.reflection-editor-actions{display:flex;align-items:center;gap:10px;margin:10px 0}
+.reflection-cancel{border:1px solid #dcc9d0;border-radius:8px;background:white;padding:10px;color:var(--id-plum);cursor:pointer}
+.reflection-feedback{font:.84rem Georgia,serif;color:#58775f}
+.reflection-entry{border-top:1px solid var(--id-border);padding:12px 0}
+.reflection-entry-top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.reflection-entry time{color:#977e90;font:.82rem Georgia,serif}
+.reflection-entry-buttons{display:flex;gap:4px}
+.reflection-entry-buttons button{border:0;background:transparent;color:#79556d;font:500 .83rem Georgia,serif;padding:6px;cursor:pointer}
+.reflection-entry p{margin:8px 0 0;color:var(--id-ink);font:400 .95rem/1.6 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.reflection-empty{color:var(--id-muted);font:italic .92rem/1.4 Georgia,serif}
+.personal-notes-area{margin-top:12px}
+.personal-notes-area[hidden]{display:none}
+/* Personal writing is distinct from the saved-only My Affirmations section. */
+.personal-workspace{max-width:1130px!important;margin:0 auto}
+#personalWorkspace .practice-section-head{padding-top:9px}
+#personalWorkspace .pa-writing-helper{margin-top:0!important}
+#personalWorkspace .id-create-editor{margin:24px auto!important;padding:25px clamp(17px,3vw,34px)!important;background:var(--id-paper);border:1px solid var(--id-border);border-radius:15px}
+#personalWorkspace .id-create-editor h2{font:italic 500 1.7rem/1.3 Georgia,serif;color:var(--id-plum);margin:0 0 15px}
+#personalWorkspace .id-saved-list{margin:0 auto 25px!important;background:var(--id-paper);border:1px solid var(--id-border);border-radius:16px;padding:clamp(17px,3vw,35px)!important}
+#personalWorkspace .id-saved-list .personalized-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#personalWorkspace .saved-link-note{margin-top:13px;color:var(--id-muted)}
+#personalWorkspace .saved-link-note a,.writing-guide-link{color:#744c6a;text-decoration:underline;text-underline-offset:4px}
+#personalWorkspace .create-examples-disclosure{margin:22px auto;padding:0;border:1px solid var(--id-border);background:#fffcf8;border-radius:15px;overflow:hidden}
+#personalWorkspace .create-examples-disclosure>summary{padding:20px 24px;cursor:pointer;color:var(--id-plum);font:600 1.1rem Georgia,serif}
+#personalWorkspace .create-examples-disclosure>summary span{font:400 .88rem Georgia,serif;color:var(--id-muted);margin-left:10px}
+#personalWorkspace .create-examples-disclosure[open]>summary{border-bottom:1px solid var(--id-border)}
+#personalWorkspace .create-examples-disclosure>.custom-page{padding:14px!important;max-width:none!important}
+#personalWorkspace .writing-guide-link{display:inline-block;margin:13px 0 24px;font:600 .96rem Georgia,serif}
+#personalWorkspace .id-saved-list .personalized-empty{color:var(--id-muted)}
+.practice-backup{margin:0 auto 22px;padding:23px;border:1px solid var(--id-border);border-radius:14px;background:#fffcf8}
+.practice-backup h3{font:italic 500 1.4rem Georgia,serif;color:var(--id-plum);margin:0 0 7px}
+.practice-backup p{font:.93rem/1.6 Georgia,serif;color:var(--id-muted)}
+.practice-backup-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.practice-backup-buttons button,.practice-backup-buttons label{display:inline-flex;align-items:center;min-height:42px;padding:10px 15px;border:1px solid #d9c9cd;border-radius:9px;
+ background:white;color:var(--id-plum);font:600 .92rem Georgia,serif;cursor:pointer}
+.practice-backup-buttons label input{max-width:190px;margin-left:8px;font-size:.76rem}
+body:not(.id-ready) #coreSection,body:not(.id-ready) #selfSection,body:not(.id-ready) #customSection{display:none!important}
+#personalWorkspace .personalized-item-actions{flex-wrap:wrap}
+@media (max-width:960px){
+ .journey-workspace{grid-template-columns:minmax(190px,32%) minmax(0,1fr);gap:13px}
+ .journey-reader{padding:28px 23px 19px}
+ .explore-workspace{grid-template-columns:minmax(190px,34%) minmax(0,1fr);gap:13px}
+ .explore-reader{padding:28px 23px}
+}
+@media (max-width:700px){
+ body .affirmations-hero{padding:25px 15px 16px!important}
+ .daily-shell{padding:0 10px!important}
+ nav.practice-choice-panel{padding:0 5px!important;margin-bottom:20px!important}
+ #affirmationTabs.practice-choice-inner{min-height:53px!important;justify-content:flex-start!important;gap:19px!important;padding:0 7px!important}
+ #affirmationTabs.practice-choice-inner>button{min-height:51px!important;font-size:.92rem!important;white-space:nowrap}
+ #affirmationTabs.practice-choice-inner>button.practice-create-button{min-height:35px!important;padding:8px 14px!important}
+ .practice-section-head{margin:13px auto 19px}
+ .practice-section-head h2{font-size:1.7rem}
+ .journey-progress{display:block;margin:0 8px 17px}
+ .journey-progress-track{max-width:none;margin-top:9px}
+ .journey-workspace,.explore-workspace{display:flex;flex-direction:column;gap:12px}
+ .journey-sidebar{width:100%}
+ .journey-day-list{max-height:174px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .journey-day-button{grid-template-columns:24px 1fr;min-height:40px;margin:0;padding:5px}
+ .journey-day-button .journey-list-title{font-size:.78rem}
+ .journey-day-button .journey-list-done{display:none}
+ .journey-sidebar-head{padding:12px}
+ .journey-sidebar-tools{display:flex;flex-wrap:wrap;gap:10px}
+ .journey-reader{width:100%;padding:25px 19px 17px;min-height:350px}
+ .journey-reading{min-height:160px}
+ .reader-eyebrow{margin-bottom:18px}
+ #journeyWords,#exploreWords{font-size:1.18rem}
+ .reader-action-row{margin-top:21px}
+ .reader-action-row button{padding:9px 12px;font-size:.85rem}
+ .reader-action-row .primary-practice-action{margin-left:0!important}
+ .journey-reader-foot span{display:none}
+ .practice-history>summary span{display:block;margin:4px 0 0}
+ .explore-tools{display:grid;grid-template-columns:1fr}
+ .favorite-filter-label{min-width:0}
+ .explore-results{max-height:250px;width:100%}
+ .explore-reader{width:100%}
+ #personalWorkspace .id-saved-list .personalized-items{grid-template-columns:1fr}
+ #personalWorkspace .create-examples-disclosure>summary span{display:block;margin:5px 0 0}
+ .favorite-create-row{flex-wrap:wrap}
+ .favorite-create-row button{flex:1}
+}
+
+.journey-mobile-toggle{display:none}
+@media(max-width:700px){
+ .journey-mobile-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:45px;padding:10px 15px;border-radius:10px;border:1px solid var(--id-border);background:#fffdf9;color:var(--id-plum);font:600 .94rem Georgia,serif;cursor:pointer}
+ .journey-sidebar{display:none}
+ .journey-sidebar.is-open{display:block}
+ .journey-day-list{max-height:220px}
+}
+
+.favorites-manage-toggle{border:0;background:transparent;color:#76566e;cursor:pointer;padding:10px 8px;
+ font:500 .82rem/1.3 Georgia,serif;white-space:nowrap}
+.favorites-manage-panel{max-width:1100px;margin:0 auto 17px;border:1px solid var(--id-border);
+ border-radius:13px;background:#fffdf9;padding:14px 20px}
+.favorite-manager-title{font:600 .96rem Georgia,serif;color:var(--id-plum)}
+.favorite-manager-empty{color:var(--id-muted);font:.9rem/1.45 Georgia,serif}
+.favorite-manager-row{display:flex;align-items:center;gap:12px;border-top:1px solid var(--id-border);padding:11px 0;margin-top:8px}
+.favorite-manager-row span{flex:1;min-width:0;color:var(--id-plum);font:.93rem Georgia,serif}
+.favorite-manager-row button{border:1px solid var(--id-border);background:transparent;color:#79556e;
+ padding:6px 10px;border-radius:8px;cursor:pointer;font:.83rem Georgia,serif}
+.innerdivine-card-actions{display:flex;flex-wrap:wrap;gap:7px;padding-top:17px;margin-top:18px;border-top:1px solid #e9dcd9}
+.innerdivine-card-actions>button{padding:8px 11px;border:1px solid #e5d8de;border-radius:100px;
+ background:#fffaf8;color:#76576e;font:600 .83rem/1.25 Georgia,serif;cursor:pointer}
+.innerdivine-card-actions>button[aria-pressed="true"]{color:#99526e;background:#faeff3}
+.innerdivine-card-actions>.favorite-editor,.innerdivine-card-actions>.reflection-panel{width:100%;flex:0 0 100%;margin-top:5px}
+@media(max-width:700px){.favorites-manage-toggle{justify-self:start;padding-left:3px}.favorite-manager-row{gap:6px}}
