@@ -541,7 +541,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
-<a href="affirmations.html#around" class="active" aria-current="page">Daily Practice</a>
+<a href="affirmations.html#today" class="active" aria-current="page">Daily Practice</a>
 <a href="custom-affirmations.html">Personalize Affirmations</a>
 <a href="why-affirmations.html">Why Affirmations?</a>
 <a href="about.html">About</a>
@@ -803,7 +803,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <p class="player-note">Background music is already part of the original video. Separate soundscape choices require separate audio recordings.</p>
 </div></details><p class="play-status" id="coreStatus" role="status" aria-live="polite">Ready for your morning practice.</p>
 </aside></div></div></section>
-<section class="section core-cards-section"><p class="page-kicker">Core 1–7</p><h2>Universal Affirmations 1–7</h2><div class="grid-2"><article class="card"><span class="core-number">1</span><h3>Divine Alignment</h3><p>I am grateful to you for the divine grace and conscious awareness that align my daily choices, words, and actions with my highest spiritual purpose.</p><details class="core-meaning" data-meaning-index="0">
+<section class="section core-cards-section"><p class="page-kicker">SEVEN FOUNDATIONAL AFFIRMATIONS</p><h2>Universal Affirmations</h2><div class="grid-2"><article class="card"><span class="core-number">1</span><h3>Divine Alignment</h3><p>I am grateful to you for the divine grace and conscious awareness that align my daily choices, words, and actions with my highest spiritual purpose.</p><details class="core-meaning" data-meaning-index="0">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
 <p class="core-meaning-plain"><strong>In simple words:</strong> Thank you for helping me stay aware, make thoughtful choices, speak kindly, and act with love.</p>
@@ -1042,6 +1042,8 @@ withinCards.forEach((card)=>{
  if(title&&affirmation&&!AFFIRMATION_POOL.some(x=>x.affirmation===affirmation))
  AFFIRMATION_POOL.push({title,affirmation,sourceTitle:'Within Me · '+title,within:true});
 });
+// These two wellness affirmations appear under Within Me in the Collection.
+AFFIRMATION_POOL.forEach(item=>{if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}});
 const isWithin=i=>Boolean(AFFIRMATION_POOL[i]?.within);
 const mix=()=>{
  const shuffleIndices=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -1062,7 +1064,19 @@ function load(){
  const fallback={completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault()};
  try{
   const d=JSON.parse(localStorage.getItem(KEY)||'{}');
-  return {completed:Object.fromEntries(Object.entries(d.completed||{}).filter(([k])=>Number(k)<=JOURNEY_DAYS)),reflections:d.reflections||{},selectedDay:Math.min(JOURNEY_DAYS,Math.max(1,Number(d.selectedDay)||1)),sequence:validSequence(d.sequence)?d.sequence:sequenceDefault()};
+  if(!validSequence(d.sequence)){
+    // Save the legacy 30-day progress unchanged instead of claiming it belongs to new affirmations.
+    if(Array.isArray(d.sequence)&&d.sequence.length===30&&Object.keys(d.completed||{}).length){
+      try{
+        const historyKey='innerDivineJourneyHistoryV1';
+        const previous=JSON.parse(localStorage.getItem(historyKey)||'[]');
+        previous.push({...d,legacyDays:30,archivedAt:new Date().toISOString()});
+        localStorage.setItem(historyKey,JSON.stringify(previous.slice(-20)));
+      }catch(error){}
+    }
+    return fallback;
+  }
+  return {completed:Object.fromEntries(Object.entries(d.completed||{}).filter(([k])=>Number(k)<=JOURNEY_DAYS)),reflections:d.reflections||{},selectedDay:Math.min(JOURNEY_DAYS,Math.max(1,Number(d.selectedDay)||1)),sequence:d.sequence};
  }catch(e){return fallback;}
 }
 let state=load();
