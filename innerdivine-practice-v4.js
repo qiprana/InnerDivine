@@ -96,7 +96,7 @@ function toggleFavorite(itemId,listId){
  const set=new Set(favorites.items[itemId]||[]);
  if(set.has(listId))set.delete(listId);else set.add(listId);
  if(set.size)favorites.items[itemId]=[...set];else delete favorites.items[itemId];
- if(saveFavorites()){refreshAffirmationButtons();renderExploreList();decoratePersonalItems();}
+ if(saveFavorites()){refreshAffirmationButtons();renderExploreList();decoratePersonalItems();decorateLibraryCards();renderFavoriteManager();}
 }
 function renderFavoriteListPicker(container,item){
  if(!container||!item)return;
@@ -113,7 +113,7 @@ function renderFavoriteListPicker(container,item){
   const name=field.value.trim();if(!name)return;
   if(favorites.lists.some(l=>l.name.toLowerCase()===name.toLowerCase())){alert('That list already exists.');return;}
   const id='list-'+uid();favorites.lists.push({id,name});(favorites.items[item.id]||(favorites.items[item.id]=[])).push(id);
-  saveFavorites();renderFavoriteListPicker(container,item);renderFavoriteFilters();renderExploreList();refreshAffirmationButtons();
+  saveFavorites();renderFavoriteListPicker(container,item);renderFavoriteFilters();renderFavoriteManager();renderExploreList();refreshAffirmationButtons();decorateLibraryCards();
  };
  btn.type='button';btn.addEventListener('click',create);field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();create();}});
  add.append(field,btn);container.append(add);
@@ -290,6 +290,36 @@ function renderFavoriteFilters(){
  options.forEach(o=>{const option=$node('option','',o.name);option.value=o.id;select.append(option);});
  select.value=options.some(o=>o.id===previous)?previous:'all';favoriteFilter=select.value;
 }
+function renderFavoriteManager(){
+ const panel=$('favoritesManagePanel');if(!panel)return;
+ panel.replaceChildren();
+ panel.append($node('strong','favorite-manager-title','Your favorite lists'));
+ const editable=favorites.lists.filter(l=>l.id!=='default');
+ if(!editable.length)panel.append($node('p','favorite-manager-empty','Use + List on an affirmation to create your first named list.'));
+ editable.forEach(list=>{
+  const row=$node('div','favorite-manager-row'),name=$node('span','',list.name);
+  const rename=$node('button','','Rename'),remove=$node('button','','Delete');
+  rename.type='button';remove.type='button';
+  rename.addEventListener('click',()=>{
+   const input=prompt('Rename this list',list.name);if(input===null)return;
+   const newName=input.trim().slice(0,50);if(!newName)return;
+   if(favorites.lists.some(other=>other.id!==list.id&&other.name.toLowerCase()===newName.toLowerCase())){alert('That name is already in use.');return;}
+   list.name=newName;saveFavorites();renderFavoriteFilters();renderFavoriteManager();
+  });
+  remove.addEventListener('click',()=>{
+   if(!confirm('Delete the list "'+list.name+'"? The affirmations themselves and all reflection notes will be kept.'))return;
+   favorites.lists=favorites.lists.filter(x=>x.id!==list.id);
+   Object.keys(favorites.items).forEach(id=>{favorites.items[id]=favorites.items[id].filter(x=>x!==list.id);if(!favorites.items[id].length)delete favorites.items[id];});
+   favoriteFilter='all';saveFavorites();renderFavoriteFilters();renderFavoriteManager();renderExploreList();refreshAffirmationButtons();decoratePersonalItems();decorateLibraryCards();
+  });
+  row.append(name,rename,remove);panel.append(row);
+ });
+}
+$('favoritesManageToggle').addEventListener('click',()=>{
+ const panel=$('favoritesManagePanel');panel.hidden=!panel.hidden;
+ $('favoritesManageToggle').setAttribute('aria-expanded',String(!panel.hidden));
+ if(!panel.hidden)renderFavoriteManager();
+});
 function filteredItems(){
  let items=pool.slice();
  if(favoriteFilter!=='all'){
@@ -340,7 +370,7 @@ function markPracticeOutsideJourney(item){
   const index=practiceLog.findIndex(x=>x.affirmationId===item.id&&!x.day&&x.date===date);
   if(index>=0)practiceLog.splice(index,1);
  }else practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:null,date,recordedAt:new Date().toISOString()});
- saveLog();renderHistory();renderExploreReader();decoratePersonalItems();
+ saveLog();renderHistory();renderExploreReader();decoratePersonalItems();decorateLibraryCards();
 }
 $('exploreComplete').addEventListener('click',()=>markPracticeOutsideJourney(getItem(selectedExploreId)));
 function decoratePersonalItems(){
@@ -396,9 +426,38 @@ const nav=document.querySelector('.site-nav');
 const syncHeader=()=>{if(nav)document.documentElement.style.setProperty('--id-global-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');};
 syncHeader();addEventListener('resize',syncHeader,{passive:true});
 if(nav&&typeof ResizeObserver!=='undefined')new ResizeObserver(syncHeader).observe(nav);
+function decorateLibraryCards(){
+ const cards=[...document.querySelectorAll('#coreSection article.card,#customSection article.card,#selfSection article.self-theme-card,#selfSection article.card')];
+ cards.forEach(card=>{
+  const raw=card.querySelector(':scope > .self-affirmation-text')?.textContent||card.querySelector(':scope > p:not(.card-topic)')?.textContent||'';
+  const normalized=raw.trim().replace(/\\s+/g,' ');
+  const item=pool.find(x=>x.affirmation.replace(/\\s+/g,' ')===normalized)
+   ||pool.find(x=>x.title===card.querySelector('h3')?.textContent?.trim());
+  if(!item)return;
+  let buttons=card.querySelector('.innerdivine-card-actions');
+  if(!buttons){
+   buttons=$node('div','innerdivine-card-actions');
+   const fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),practiced=$node('button','','✓ Mark Practiced');
+   [fav,list,note,practiced].forEach(b=>b.type='button');
+   fav.dataset.cardFav='1';note.dataset.cardNote='1';practiced.dataset.cardPracticed='1';
+   const listBox=$node('div','favorite-editor'),noteBox=$node('div','reflection-panel');listBox.hidden=true;noteBox.hidden=true;
+   fav.addEventListener('click',()=>toggleFavorite(item.id,'default'));
+   list.addEventListener('click',()=>{listBox.hidden=!listBox.hidden;if(!listBox.hidden)renderFavoriteListPicker(listBox,item);});
+   note.addEventListener('click',()=>{noteBox.hidden=!noteBox.hidden;if(!noteBox.hidden)renderNotesPanel(noteBox,item);});
+   practiced.addEventListener('click',()=>markPracticeOutsideJourney(item));
+   buttons.append(fav,list,note,practiced,listBox,noteBox);
+   card.append(buttons);
+  }
+  const fav=buttons.querySelector('[data-card-fav]'),note=buttons.querySelector('[data-card-note]'),practiced=buttons.querySelector('[data-card-practiced]');
+  fav.textContent=(favoriteIn(item.id,'default')?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(favoriteIn(item.id,'default')));
+  note.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');
+  practiced.textContent=isPracticedOutsideJourney(item.id)?'✓ Practiced today':'✓ Mark Practiced';
+ });
+}
 const mount=$('exploreLegacyMount');
 ['coreSection','customSection','selfSection'].forEach(id=>{const section=$(id);if(section){section.hidden=false;mount.append(section);}});
 document.body.classList.add('id-ready');
+decorateLibraryCards();
 function exportEverything(){
  const data={format:'innerdivine-practice-backup',version:1,exportedAt:new Date().toISOString(),
   favorites,notes,practiceLog,journey,personalizedAffirmations:safeGet(STORE.personal,[])};
