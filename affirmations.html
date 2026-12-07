@@ -536,7 +536,7 @@ body .site-nav .brand{margin-right:auto;border:0}
  #selfSection .self-theme-card h3{font-size:1.26rem}
 }
 </style>
-<link rel="stylesheet" href="practice-redesign.css?v=20261207b">
+<link rel="stylesheet" href="practice-redesign.css?v=20261207c">
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -549,21 +549,17 @@ body .site-nav .brand{margin-right:auto;border:0}
 </nav>
 <header class="hero affirmations-hero"><p class="eyebrow">Inner Divine</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A space to nurture awareness, gratitude, loving thoughts, and purposeful actions through reflection and daily practice.</p></header>
 <main>
-<section class="practice-choice-panel" aria-labelledby="practice-choice-heading">
-<p class="practice-choice-eyebrow">Choose your practice</p>
-<h2 id="practice-choice-heading">Connect with the Divine</h2>
-<p class="practice-choice-intro">Begin with one affirmation, follow a guided journey, or explore the collection at your own pace.</p>
-<div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
-<button id="todayMode" class="practice-choice" type="button" role="tab" aria-selected="true" aria-controls="todaySection"><span class="practice-choice-icon" aria-hidden="true">☀</span><span class="practice-choice-name">Today's Affirmation</span><span class="practice-choice-description">A meaningful reflection for each new day.</span></button>
-<button id="journeyMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="journeySection"><span class="practice-choice-icon" aria-hidden="true">✿</span><span class="practice-choice-name">21-Day Journey</span><span class="practice-choice-description">A gentle path toward a lasting daily practice.</span></button>
-<button id="collectionMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="coreSection selfSection"><span class="practice-choice-icon" aria-hidden="true">❀</span><span class="practice-choice-name">Affirmation Collection</span><span class="practice-choice-description">Explore both Within Me and Around Me.</span></button>
-<button id="personalizeMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection"><span class="practice-choice-icon" aria-hidden="true">♡</span><span class="practice-choice-name">My Affirmations</span><span class="practice-choice-description">Create, revisit and personalize your own practice.</span></button>
-</div>
+<section class="practice-introduction" aria-labelledby="practice-choice-heading"><p class="practice-choice-eyebrow">A moment to connect</p><h2 id="practice-choice-heading">Choose Your Practice</h2><p class="practice-choice-intro">Begin with today's affirmation, continue a gentle journey, or explore what speaks to you.</p></section>
+<nav class="practice-choice-panel" aria-label="Daily Practice navigation"><div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
+<button id="todayMode" class="practice-choice" type="button" role="tab" aria-selected="true" aria-controls="todaySection"><span class="practice-choice-icon" aria-hidden="true">☀</span><span class="practice-choice-name">Today</span></button>
+<button id="journeyMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="journeySection"><span class="practice-choice-icon" aria-hidden="true">✿</span><span class="practice-choice-name">21-Day Journey</span></button>
+<button id="collectionMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="coreSection selfSection"><span class="practice-choice-icon" aria-hidden="true">❀</span><span class="practice-choice-name">Collection</span></button>
+<button id="personalizeMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection"><span class="practice-choice-icon" aria-hidden="true">♡</span><span class="practice-choice-name">Personalize</span></button>
+</div></nav>
 <div id="collectionChooser" class="collection-chooser" role="group" aria-label="Explore affirmation themes" hidden>
 <button id="coreMode" type="button" aria-pressed="true">Around Me</button>
 <button id="selfMode" type="button" aria-pressed="false">Within Me</button>
 </div>
-</section>
 <section id="todaySection" class="today-affirmation" role="tabpanel" aria-labelledby="todayMode" hidden>
 <div class="document-om" aria-hidden="true">ॐ</div><p class="page-kicker">A moment of awareness, every day</p>
 <h2>Affirmation for Today</h2><p id="todayDate" class="today-date"></p>
@@ -783,211 +779,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 </section>
 </section>
 <section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>21 Days of Conscious Living</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 21</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div id="journeyMeaning" aria-label="Explanation of today's affirmation"></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
-<section id="personalizeSection" class="section" role="tabpanel" aria-labelledby="personalizeMode" hidden>
-<div class="document-boundary personalized-key-idea">
-<div class="document-om" aria-hidden="true">ॐ</div>
-<h2>Personalize Affirmations</h2>
-<p class="key-idea-label">The key idea</p>
-<p class="key-idea-text">Start with your situation, identify the inner quality or helpful action you want to nurture, and express that intention through gratitude.</p>
-<a class="personalized-guide-link" href="custom-affirmations.html#custom-how">Read the how-to guide →</a>
-</div>
-<div class="custom-page personalized-examples" id="personalizedExamples" aria-label="Personalized affirmation examples">
-<section class="section" id="custom-examples">
-<p class="page-kicker">Examples</p>
-<h2>Ways to Apply and Customize</h2>
-<div class="template-grid">
-<article class="template-card"><h3>Healing to Health</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for healing me to perfect physical, emotional, and spiritual health.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="self">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I offer thanks for guidance and support as I move toward well-being in body, emotions, and spirit.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I express heartfelt thanks to the Divine.</dd></div>
-<div><dt>for healing me</dt><dd>For the support and care that help me heal and grow.</dd></div>
-<div><dt>to perfect physical, emotional, and spiritual health.</dt><dd>For the hope of wholeness and well-being in my body, feelings, and spiritual life.</dd></div>
-</dl>
-</div>
-</details>
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for healing dear XXX to perfect physical, emotional, and spiritual health.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="loved">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I offer gratitude and loving wishes for the well-being of someone dear to me.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I express heartfelt thanks to the Divine.</dd></div>
-<div><dt>for healing dear XXX</dt><dd>For supporting the healing of the loved one whose name I place here.</dd></div>
-<div><dt>to perfect physical, emotional, and spiritual health.</dt><dd>For my heartfelt wish that this person experiences well-being in body, emotions, and spirit.</dd></div>
-</dl>
-</div>
-</details></article>
-
-<article class="template-card"><h3>Relationships in General</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for all my relationships being mutually loving, respecting, and supportive.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="self">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I am thankful for relationships where care, respect, and support go both ways.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I thank the Divine for the people and connections in my life.</dd></div>
-<div><dt>for all my relationships</dt><dd>For my connections with family, friends, and others.</dd></div>
-<div><dt>being mutually loving,</dt><dd>For giving and receiving genuine care.</dd></div>
-<div><dt>respecting, and supportive.</dt><dd>For honoring one another and helping each other through life&#39;s experiences.</dd></div>
-</dl>
-</div>
-</details>
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for all of dear XXX’s relationships being mutually loving, respectful, and supportive.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="loved">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I wish for my loved one to share relationships marked by care, respect, and mutual support.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I express gratitude for the loving connections in another person&#39;s life.</dd></div>
-<div><dt>for all of dear XXX’s relationships</dt><dd>For the relationships of the loved one whose name I place here.</dd></div>
-<div><dt>being mutually loving,</dt><dd>For care that flows in both directions.</dd></div>
-<div><dt>respectful, and supportive.</dt><dd>For people treating each other with dignity and offering help when needed.</dd></div>
-</dl>
-</div>
-</details></article>
-
-<article class="template-card"><h3>Repairing a Specific Relationship</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for the gift of bringing my friend(s) back to me.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="self">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I am thankful for the possibility of rebuilding a valued friendship with openness and care.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I express thanks to the Divine.</dd></div>
-<div><dt>for the gift of</dt><dd>For the blessing or opportunity I am hoping to receive.</dd></div>
-<div><dt>bringing my friend(s) back to me.</dt><dd>For the hope of reconnecting and rebuilding a friendship, where both people wish to do so.</dd></div>
-</dl>
-</div>
-</details>
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for the gift of bringing dear XXX’s friend(s) back to him/her.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="loved">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I hold a loving wish that someone dear to me can reconnect with a valued friend when it is right for both.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I express thanks to the Divine.</dd></div>
-<div><dt>for the gift of</dt><dd>For the possibility of a meaningful reunion.</dd></div>
-<div><dt>bringing dear XXX’s friend(s) back to him/her.</dt><dd>For the hope that the person named here may renew a friendship with mutual care and willingness.</dd></div>
-</dl>
-</div>
-</details></article>
-
-<article class="template-card"><h3>Success in Studies</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for leading me to focus on and excel in studies.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="self">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I am thankful for guidance that helps me give my attention to learning and do my best.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I thank the Divine for guidance and encouragement.</dd></div>
-<div><dt>for leading me</dt><dd>For helping me find the direction and discipline to learn.</dd></div>
-<div><dt>to focus on</dt><dd>To give my attention to what I am studying.</dd></div>
-<div><dt>and excel in studies.</dt><dd>And to understand, practice, and steadily improve in my learning.</dd></div>
-</dl>
-</div>
-</details>
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for leading dear XXX to focus on and excel in studies.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="loved">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I wish for a loved one to receive the focus, encouragement, and steadiness needed to learn well.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I express thanks to the Divine.</dd></div>
-<div><dt>for leading dear XXX</dt><dd>For guiding and supporting the loved one whose name I place here.</dd></div>
-<div><dt>to focus on</dt><dd>To give attention to learning without unnecessary distraction.</dd></div>
-<div><dt>and excel in studies.</dt><dd>And to grow in understanding through effort, practice, and confidence.</dd></div>
-</dl>
-</div>
-</details></article>
-
-<article class="template-card"><h3>Happiness and Joy</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for shaping me to be happy and joyful in all situations.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="self">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I am thankful for learning to carry a sense of inner joy through the ups and downs of life.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I thank the Divine for helping me grow.</dd></div>
-<div><dt>for shaping me</dt><dd>For nurturing the qualities I am developing within myself.</dd></div>
-<div><dt>to be happy and joyful</dt><dd>To recognize and welcome moments of contentment and delight.</dd></div>
-<div><dt>in all situations.</dt><dd>To stay connected to hope and inner steadiness, even when circumstances are difficult.</dd></div>
-</dl>
-</div>
-</details>
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for shaping dear XXX to be happy and joyful in all situations.”</p>
-<details class="core-meaning personalized-example-meaning" data-example-for="loved">
-<summary>Understand this affirmation</summary>
-<div class="core-meaning-body">
-<p class="core-meaning-plain"><strong>In simple words:</strong> I wish for someone I love to develop a lasting capacity for joy and resilience.</p>
-<dl>
-<div><dt>I am grateful to you</dt><dd>I express thanks to the Divine.</dd></div>
-<div><dt>for shaping dear XXX</dt><dd>For helping the loved one named here grow in inner strength.</dd></div>
-<div><dt>to be happy and joyful</dt><dd>To experience contentment and welcome moments of delight.</dd></div>
-<div><dt>in all situations.</dt><dd>To find hope and steadiness even during life&#39;s challenging moments.</dd></div>
-</dl>
-</div>
-</details></article>
-
-
-</div>
-</section>
-
-
-</div>
-
-<section class="pa-writing-helper" id="paWritingHelper" aria-labelledby="pa-writing-title">
-<p class="page-kicker">Make it your own</p>
-<h2 id="pa-writing-title">Create your own affirmation</h2>
-<p class="pa-helper-intro">Use the examples above for inspiration, then name a quality you would like to nurture and a small action that could support it. This is a starting point, not a prescribed affirmation.</p>
-<div class="pa-helper-grid">
-<label for="pa-helper-situation"><strong>1 · My situation</strong><small>What am I experiencing? This stays in your writing space.</small><textarea id="pa-helper-situation" rows="2" placeholder="Something I am working through…"></textarea></label>
-<label for="pa-helper-quality"><strong>2 · My intention</strong><small>What quality would I like to develop?</small><input id="pa-helper-quality" type="text" maxlength="220" placeholder="e.g. patience, confidence, understanding"></label>
-<label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
-</div>
-<div class="pa-context-next">
-<p>These three notes are optional. You can include them with an affirmation you save below.</p>
-<button type="button" id="pa-helper-continue" class="pa-helper-btn">Continue to my affirmation</button>
-<p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
-</div>
-</section>
-
-
-
-<section class="personalized-library" id="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
-<h2 id="personalized-library-title">My Personalized Affirmations</h2>
-<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
-<form class="personalized-entry-form" data-pa-form>
-<label for="personalized-title">Title (optional)</label>
-<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
-<label for="personalized-text">Your affirmation</label>
-<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
-<details class="pa-context-details" data-pa-context>
-<summary>Optional notes to save with this affirmation</summary>
-<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
-<div class="pa-context-inputs">
-<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
-<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
-<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
-</div>
-</details>
-<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
-</form>
-<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
-<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
-<div class="personalized-items" data-pa-items></div>
-<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
-</details>
-</section>
-
-</section>
-<div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
+<section id="personalizeSection" class="personalize-bridge" role="tabpanel" aria-labelledby="personalizeMode" hidden><div class="document-om" aria-hidden="true">ॐ</div><h2>My Affirmations</h2><p>Create your own affirmation, return to the ones you have saved, and browse thoughtful examples in one place.</p><a href="custom-affirmations.html#create" class="personalize-go">Open Personalize Affirmations →</a></section><div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
 <section class="section core-overall-section"><div class="document-boundary"><div class="document-om">ॐ</div><h2>Universal Affirmations</h2>
 <div class="core-practice-row">
 <div class="core-practice-guide" id="corePracticeGuide" aria-label="How to use the Universal Affirmations player">
@@ -1343,7 +1135,7 @@ $('journeyMode').addEventListener('click',()=>mode('journey'));
 $('collectionMode').addEventListener('click',()=>mode('collection'));
 $('coreMode').addEventListener('click',()=>mode('around'));
 $('selfMode').addEventListener('click',()=>mode('within'));
-$('personalizeMode').addEventListener('click',()=>mode('personalize'));
+$('personalizeMode').addEventListener('click',()=>{window.location.href='custom-affirmations.html#create';});
 $('journeyNext').addEventListener('click',()=>{if(day<JOURNEY_DAYS){day++;render();}});
 $('journeyComplete').addEventListener('click',()=>{
  if(state.completed[day])delete state.completed[day];
@@ -1359,16 +1151,6 @@ const resetJourney=(reshuffle)=>{
 };
 $('journeyReset').addEventListener('click',()=>resetJourney(false));
 $('journeyShuffle').addEventListener('click',()=>resetJourney(true));
-// Keep creating and managing personal affirmations first; the examples follow below.
-(function arrangePersonalize(){
- const section=$('personalizeSection'),library=$('personalized-library');
- if(!section||!library)return;
- const heading=document.createElement('div');
- heading.className='personalize-quick-links';
- heading.innerHTML='<h2>Create Your Affirmation</h2><p>Write your own affirmation first, then explore examples and guidance when you need them.</p><a href="#custom-examples">Browse examples</a><a href="custom-affirmations.html#custom-how">How to personalize</a>';
- section.insertBefore(heading,section.firstElementChild);
- section.insertBefore(library,heading.nextSibling);
-})();
 function renderToday(){
  const now=new Date(),dateKey=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
  const start=new Date(now.getFullYear(),0,1),ordinal=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000);
@@ -1385,8 +1167,9 @@ function renderToday(){
  renderStatus();
 }
 renderToday();
-window.addEventListener('hashchange',()=>mode(location.hash.slice(1),false));
-render();mode(location.hash.slice(1),false);
+window.addEventListener('hashchange',()=>{if(location.hash==='#personalize')window.location.replace('custom-affirmations.html#create');else mode(location.hash.slice(1),false);});
+render();
+if(location.hash==='#personalize')window.location.replace('custom-affirmations.html#create');else mode(location.hash.slice(1),false);
 })();
 </script><script id="innerdivine-player-fullscreen">
 (function(){
@@ -1420,76 +1203,6 @@ render();mode(location.hash.slice(1),false);
   }
   document.addEventListener('fullscreenchange',sync);
   document.addEventListener('webkitfullscreenchange',sync);
-})();
-</script><script src="personalized-affirmations-pdf.js?v=20261202b" defer></script><script src="personalized-affirmations-library.js?v=20261202b" defer></script><script id="innerdivine-pa-helper-js">
-(function(){
- 'use strict';
- const root=document.getElementById('personalizeSection');
- if(!root)return;
- const input=id=>document.getElementById(id);
- const feedback=input('pa-helper-feedback');
- const library=root.querySelector('#personalized-library');
- const draftKey='innerdivine.personalizedDraft.v1';
- function fillEditor(data){
-   if(!library||!data||typeof data!=='object')return false;
-   const fields={
-     text:library.querySelector('[data-pa-text]'),
-     situation:library.querySelector('[data-pa-situation]'),
-     intention:library.querySelector('[data-pa-intention]'),
-     action:library.querySelector('[data-pa-action]')
-   };
-   if(!fields.text)return false;
-   const incoming={};
-   Object.keys(fields).forEach(function(name){
-     if(typeof data[name]==='string')incoming[name]=data[name].trim().slice(0,name==='text'?10000:3000);
-   });
-   if(!incoming.intention&&typeof data.quality==='string')incoming.intention=data.quality.trim().slice(0,3000);
-   const clash=Object.keys(incoming).some(function(name){
-     return incoming[name]&&fields[name].value.trim()&&fields[name].value.trim()!==incoming[name];
-   });
-   if(clash&&!window.confirm('Replace your current unsaved affirmation details with these notes?'))return false;
-   Object.keys(incoming).forEach(function(name){if(incoming[name])fields[name].value=incoming[name];});
-   const context=library.querySelector('[data-pa-context]');
-   if(context&&['situation','intention','action'].some(function(name){return !!incoming[name];}))context.open=true;
-   const status=library.querySelector('[data-pa-feedback]');
-   if(status)status.textContent='Your notes are ready. Write or review your affirmation, then choose Add affirmation to save it.';
-   library.scrollIntoView({behavior:'smooth',block:'start'});
-   fields.text.focus({preventScroll:true});
-   return true;
- }
- function forward(exampleText){
-   const data={
-     situation:input('pa-helper-situation').value.trim(),
-     intention:input('pa-helper-quality').value.trim(),
-     action:input('pa-helper-action').value.trim(),
-     text:(exampleText||'').trim()
-   };
-   if(fillEditor(data))feedback.textContent='Your notes are ready in My Personalized Affirmations below.';
- }
- input('pa-helper-continue').addEventListener('click',function(){forward('');});
- root.querySelectorAll('#personalizedExamples .template-card').forEach(function(card){
-   const paragraph=card.querySelector('p');
-   if(!paragraph)return;
-   const example=paragraph.textContent.replace(/^For Self\s*/i,'').replace(/^[“”"']+|[“”"']+$/g,'').trim();
-   if(!example)return;
-   const button=document.createElement('button');
-   button.type='button';
-   button.className='pa-template-use';
-   button.textContent='Use as a starting point';
-   button.addEventListener('click',function(){forward(example);});
-   card.appendChild(button);
- });
- function restoreTransferredDraft(){
-   if(location.hash!=='#personalize')return;
-   try{
-     const raw=sessionStorage.getItem(draftKey);
-     if(!raw)return;
-     const data=JSON.parse(raw);
-     if(fillEditor(data))sessionStorage.removeItem(draftKey);
-   }catch(error){}
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreTransferredDraft);
- else restoreTransferredDraft();
 })();
 </script><script id="affirmation-meaning-scroll-restore">
 /* Keep the same reading position on open, and return to the previous place on collapse.
@@ -1526,5 +1239,5 @@ render();mode(location.hash.slice(1),false);
     }
   });
 })();
-</script><script src="practice-redesign.js?v=20261207b" defer></script>
-</body></html>
+</script><script src="practice-redesign.js?v=20261207c" defer></script>
+<script id="innerdivine-practice-sticky-offset">(function(){const nav=document.querySelector('.site-nav');if(!nav)return;const set=()=>document.documentElement.style.setProperty('--innerdivine-header-height',Math.ceil(nav.getBoundingClientRect().height)+'px');set();window.addEventListener('resize',set,{passive:true});if('ResizeObserver' in window)new ResizeObserver(set).observe(nav);})();</script></body></html>
