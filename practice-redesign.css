@@ -142,3 +142,100 @@ nav.practice-choice-panel{box-sizing:border-box;position:sticky!important;top:va
  .core-library-toolbar{align-items:stretch;gap:16px}
  .core-library-toolbar .library-jump{width:100%;max-width:none}
 }
+
+/* 2026-12-07: Quiet three-part navigation. Affirmation, not navigation, is the focal point. */
+body .affirmations-hero{padding-top:clamp(30px,4vw,56px)!important;padding-bottom:clamp(20px,2.6vw,32px)!important}
+body .affirmations-hero .subtitle{max-width:730px;margin-inline:auto}
+nav.practice-choice-panel{position:sticky!important;top:var(--innerdivine-header-height,76px)!important;z-index:55!important;
+ box-sizing:border-box;width:100%!important;max-width:980px!important;margin:0 auto 26px!important;padding:0 clamp(8px,2.2vw,20px)!important;
+ border:0!important;border-bottom:1px solid #e2d5ce!important;border-radius:0!important;background:rgba(255,250,247,.97)!important;
+ box-shadow:none!important;backdrop-filter:blur(14px)}
+nav.practice-choice-panel #affirmationTabs.mode-switch{display:flex!important;justify-content:center!important;align-items:center!important;
+ width:100%!important;grid-template-columns:none!important;gap:clamp(16px,4.5vw,48px)!important;
+ margin:0!important;padding:0!important;background:transparent!important;border:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin}
+nav.practice-choice-panel #affirmationTabs.mode-switch>button[role="tab"]{flex:0 0 auto!important;min-height:54px!important;
+ padding:13px 3px 11px!important;box-sizing:border-box!important;border:0!important;border-bottom:3px solid transparent!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ font:500 clamp(.96rem,1.2vw,1.08rem)/1.25 Georgia,"Times New Roman",serif!important;
+ color:#715768!important;white-space:nowrap!important;cursor:pointer;transition:color .18s,border-color .18s}
+nav.practice-choice-panel #affirmationTabs.mode-switch>button[role="tab"]:hover{background:transparent!important;color:#4f3549!important;border-bottom-color:#dbc6a4!important}
+nav.practice-choice-panel #affirmationTabs.mode-switch>button[role="tab"][aria-selected="true"]{background:transparent!important;border:0!important;border-bottom:3px solid #b99351!important;
+ box-shadow:none!important;color:#533950!important;font-weight:700!important}
+nav.practice-choice-panel #affirmationTabs.mode-switch>button[role="tab"]:focus-visible{outline:2px solid #bb9354!important;outline-offset:-2px!important}
+.collection-chooser{max-width:620px;margin:0 auto 20px;padding:0 12px 9px!important}
+.collection-chooser button{min-width:124px;min-height:41px;font-size:.96rem}
+/* Make one day's reading the first, most welcoming experience. */
+#todaySection.today-affirmation{max-width:1060px;margin:0 auto 37px;padding:0 clamp(10px,2vw,23px) 16px!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;text-align:left!important}
+#todaySection[hidden],#journeySection[hidden],#personalizeSection[hidden],#collectionChooser[hidden]{display:none!important}
+#todaySection .today-spotlight{padding:clamp(27px,4.3vw,52px);border:1px solid #e4d7cb;border-left:4px solid #bb995d;
+ border-radius:22px;background:linear-gradient(135deg,#fffdf9 0%,#fff9f5 70%,#fbf3f8 100%);box-shadow:0 8px 28px rgba(72,48,62,.045)}
+#todaySection .today-topline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 29px;
+ font:600 .86rem/1.4 Georgia,serif;color:#876c7e}
+#todaySection .today-theme{margin:0;color:#a37c39;font:600 .86rem/1.4 Georgia,serif}
+#todaySection .today-eyebrow{margin:0 0 10px;font:600 .81rem/1.4 Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:#ac843f}
+#todaySection #todayTitle{margin:0 0 18px;text-align:left;font:italic 500 clamp(1.8rem,3.5vw,2.7rem)/1.22 Georgia,serif;color:#583d52}
+#todaySection .today-words{margin:0;max-width:880px;font:400 clamp(1.28rem,2.05vw,1.64rem)/1.7 Georgia,serif;color:#4f3d4a}
+#todaySection .today-meaning{max-width:830px;margin-top:20px;padding-top:2px}
+#todaySection .today-meaning .core-meaning{margin-top:13px}
+#todaySection .today-actions{display:flex;justify-content:flex-start;align-items:center;gap:15px;flex-wrap:wrap;margin:26px 0 0}
+#todaySection .today-actions button{min-height:46px;padding:11px 22px;background:#76536d;color:#fff;border:1px solid #76536d;border-radius:100px;
+ font:600 .99rem/1.35 Georgia,serif;cursor:pointer}
+#todaySection #todayFeedback{color:#58785f;font:.93rem/1.4 Georgia,serif}
+#todaySection .journey-invitation{margin:18px 0 0;padding:22px clamp(18px,3.4vw,29px);
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+ border:1px solid #e5d7cc;border-radius:17px;background:rgba(255,252,248,.9);text-align:left}
+#todaySection .journey-invitation-label{margin:0 0 5px;color:#ad823a;letter-spacing:.09em;text-transform:uppercase;font:600 .73rem/1.4 Georgia,serif}
+#todaySection .journey-invitation h3{margin:0 0 5px;font:italic 500 1.42rem/1.25 Georgia,serif;color:#60455c}
+#todaySection #journeyMiniStatus{margin:0;color:#806b78;font:400 .96rem/1.5 Georgia,serif}
+#todaySection .journey-invitation-actions{display:flex;gap:9px;align-items:center}
+#todaySection .journey-invitation-actions button{padding:11px 19px;border:1px solid #bda5b6;border-radius:100px;background:#fffaf5;
+ color:#60455c;font:600 .94rem/1.35 Georgia,serif;cursor:pointer;white-space:nowrap}
+#todaySection .journey-invitation-actions button:hover{background:#f7efeb;border-color:#b99351}
+#todaySection .journey-invitation-actions button[hidden]{display:none!important}
+#journeySection.journey-tracker{margin:10px auto 0;padding:23px clamp(15px,3vw,32px) 27px;border:1px solid #e6d8cf;
+ border-radius:18px;background:#fffaf5;scroll-margin-top:calc(var(--innerdivine-header-height,76px) + 75px)}
+#journeySection .journey-tracker-heading{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}
+#journeySection .journey-tracker-heading h3{margin:0 0 5px;color:#62475d;font:italic 500 1.45rem/1.3 Georgia,serif}
+#journeySection .journey-tracker-heading p{margin:0;color:#826c78;font:.93rem/1.45 Georgia,serif}
+#journeySection .day-count{flex:none;color:#715368;font:600 .91rem/1.4 Georgia,serif}
+#journeySection .day-progress{height:7px;margin:0 0 18px;border-radius:10px;background:#eadfe3;overflow:hidden}
+#journeySection .day-progress>div{height:100%;background:#b69561;width:0}
+#journeySection .day-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:9px!important}
+#journeySection .day-grid button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:1px!important;min-width:0!important;min-height:60px!important;padding:7px 4px!important;border:1px solid #e6d6cf!important;
+ border-radius:11px!important;background:#fffdfa!important;color:#684f62!important;font:600 1rem/1.2 Georgia,serif!important;cursor:pointer}
+#journeySection .day-grid button.done{background:#ecf4ec!important;color:#3b6a4c!important;border-color:#b9d0ba!important}
+#journeySection .day-grid button[aria-current="true"]{border:2px solid #b28b4b!important;background:#fff6e9!important;outline:0!important}
+#journeySection .day-grid .day-status{font-size:.73rem;line-height:1;color:#58835e;min-height:10px}
+#journeySection .day-rail-controls{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 0}
+#journeySection .day-rail-controls button{border:1px solid #cbb9c2;border-radius:100px;background:#fffdf9;color:#684e63;padding:10px 16px;
+ font:600 .91rem/1.3 Georgia,serif;cursor:pointer}
+#journeySection .day-rail-controls button:first-child{background:#76536d;border-color:#76536d;color:#fff}
+#journeySection .day-rail-controls button:disabled{opacity:.4;cursor:not-allowed}
+#personalizeSection.personalize-section{box-sizing:border-box;max-width:1180px;margin:0 auto 40px;padding:0 clamp(10px,2vw,24px)}
+#personalizeSection .personalize-page-heading{text-align:center;margin:10px auto 21px}
+#personalizeSection .personalize-page-heading .page-kicker{color:#a47c3a;letter-spacing:.11em}
+#personalizeSection .personalize-page-heading h2{font:italic 500 clamp(1.7rem,3vw,2.35rem)/1.3 Georgia,serif;color:#604259;margin:6px 0}
+#personalizeSection .personalize-page-heading p:last-child{font:400 1.02rem/1.5 Georgia,serif;color:#735f70}
+#personalizeSection .personalize-shortcuts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 14px}
+#personalizeSection .personalize-shortcuts a{min-height:38px;display:inline-flex;align-items:center;padding:7px 14px;text-decoration:none;
+ border:1px solid #e0d1ca;border-radius:100px;background:#fffdfa;color:#694b60;font:600 .89rem/1.3 Georgia,serif}
+#personalizeSection .personalize-shortcuts a:hover{border-color:#b99351}
+#personalizeSection .personalize-hub{max-width:100%}
+#personalizeSection .pa-writing-helper{margin-top:8px!important}
+#personalizeSection .personalized-library{margin:20px auto 30px;scroll-margin-top:calc(var(--innerdivine-header-height,76px) + 83px)}
+#personalizeSection #create,#personalizeSection #custom-examples{scroll-margin-top:calc(var(--innerdivine-header-height,76px) + 83px)}
+@media(max-width:700px){
+ nav.practice-choice-panel #affirmationTabs.mode-switch{gap:clamp(11px,3vw,22px)!important;justify-content:flex-start!important}
+ nav.practice-choice-panel #affirmationTabs.mode-switch>button[role="tab"]{font-size:.92rem!important;min-height:49px!important}
+ #todaySection .today-spotlight{padding:24px 18px}
+ #todaySection .journey-invitation{padding:19px 16px}
+ #todaySection .journey-invitation-actions{width:100%}
+ #todaySection .journey-invitation-actions button{flex:1}
+ #journeySection .day-grid{gap:5px!important}
+ #journeySection .day-grid button{min-height:44px!important;font-size:.88rem!important;border-radius:8px!important}
+ #journeySection .journey-tracker-heading{flex-direction:column;gap:5px}
+ #personalizeSection .personalize-shortcuts{justify-content:flex-start}
+}
