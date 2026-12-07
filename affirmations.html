@@ -1431,10 +1431,16 @@ $('todayComplete').addEventListener('click',()=>{
  }
  render();
 });
-$('journeyStart').addEventListener('click',()=>{state.active=true;trackerOpen=false;save();render();});
-$('journeyToggle').addEventListener('click',()=>{trackerOpen=!trackerOpen;renderToday();});
+$('journeyStart').addEventListener('click',()=>{
+ state.active=true;trackerOpen=false;save();render();
+ requestAnimationFrame(()=>$('todaySection').scrollIntoView({behavior:'smooth',block:'start'}));
+});
+$('journeyToggle').addEventListener('click',()=>{
+ trackerOpen=!trackerOpen;renderToday();
+ if(trackerOpen)requestAnimationFrame(()=>$('journeySection').scrollIntoView({behavior:'smooth',block:'start'}));
+});
 $('journeyPause').addEventListener('click',()=>{state.active=false;trackerOpen=false;save();render();});
-$('journeyNext').addEventListener('click',()=>{if(day<JOURNEY_DAYS){day++;render();}});
+$('journeyNext').addEventListener('click',()=>{if(day<JOURNEY_DAYS){day++;render();requestAnimationFrame(()=>$('todaySection').scrollIntoView({behavior:'smooth',block:'start'}));}});
 function resetJourney(reshuffle){
  if(!confirm((reshuffle?'Shuffle a fresh 21-day mix?':'Start this journey again?')+' Your completion history will be archived in this browser.'))return;
  try{
