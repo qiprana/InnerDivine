@@ -536,7 +536,7 @@ body .site-nav .brand{margin-right:auto;border:0}
  #selfSection .self-theme-card h3{font-size:1.26rem}
 }
 </style>
-<link rel="stylesheet" href="practice-redesign.css?v=20261207">
+<link rel="stylesheet" href="practice-redesign.css?v=20261207b">
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -553,20 +553,23 @@ body .site-nav .brand{margin-right:auto;border:0}
 <p class="practice-choice-eyebrow">Choose your practice</p>
 <h2 id="practice-choice-heading">Connect with the Divine</h2>
 <p class="practice-choice-intro">Choose the affirmations that speak to you today.</p>
-<div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice">
-<button id="coreMode" class="practice-choice" type="button" role="tab" aria-selected="true" aria-controls="coreSection customSection">
-<span class="practice-choice-icon" aria-hidden="true">☀</span>
-<span class="practice-choice-name">Around Me</span>
-<span class="practice-choice-description">Gratitude, divine grace, relationships, kindness, and service.</span>
-</button>
-<button id="selfMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="selfSection">
-<span class="practice-choice-icon" aria-hidden="true">✿</span>
-<span class="practice-choice-name">Within Me</span>
-<span class="practice-choice-description">Self-awareness, healing, inner wisdom, acceptance, and growth.</span>
-</button>
-<button id="journeyMode" class="practice-utility" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey <span aria-hidden="true">→</span></button>
-<button id="personalizeMode" class="practice-utility" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection">Personalize Your Affirmation <span aria-hidden="true">→</span></button>
+<div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
+<button id="todayMode" class="practice-choice" type="button" role="tab" aria-selected="true" aria-controls="todaySection"><span class="practice-choice-icon" aria-hidden="true">☀</span><span class="practice-choice-name">Today's Affirmation</span><span class="practice-choice-description">A meaningful reflection for each new day.</span></button>
+<button id="journeyMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="journeySection"><span class="practice-choice-icon" aria-hidden="true">✿</span><span class="practice-choice-name">21-Day Journey</span><span class="practice-choice-description">A gentle path toward a lasting daily practice.</span></button>
+<button id="collectionMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="coreSection selfSection"><span class="practice-choice-icon" aria-hidden="true">❀</span><span class="practice-choice-name">Affirmation Collection</span><span class="practice-choice-description">Explore both Within Me and Around Me.</span></button>
+<button id="personalizeMode" class="practice-choice" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection"><span class="practice-choice-icon" aria-hidden="true">♡</span><span class="practice-choice-name">My Affirmations</span><span class="practice-choice-description">Create, revisit and personalize your own practice.</span></button>
 </div>
+<div id="collectionChooser" class="collection-chooser" role="group" aria-label="Explore affirmation themes" hidden>
+<button id="coreMode" type="button" aria-pressed="true">Around Me</button>
+<button id="selfMode" type="button" aria-pressed="false">Within Me</button>
+</div>
+</section>
+<section id="todaySection" class="today-affirmation" role="tabpanel" aria-labelledby="todayMode" hidden>
+<div class="document-om" aria-hidden="true">ॐ</div><p class="page-kicker">A moment of awareness, every day</p>
+<h2>Affirmation for Today</h2><p id="todayDate" class="today-date"></p>
+<div class="today-reading"><p id="todayTheme" class="today-theme"></p><h3 id="todayTitle"></h3><p id="todayWords" class="today-words"></p></div>
+<div class="today-actions"><button id="todayComplete" type="button">Mark as Practiced</button><span id="todayFeedback" role="status" aria-live="polite"></span></div>
+<p class="today-note">A new affirmation each day, thoughtfully drawn from Within Me and Around Me. Your daily practice is saved in this browser.</p>
 </section>
 <section id="selfSection" role="tabpanel" aria-labelledby="selfMode" hidden>
 <section class="section self-affirmations-section" aria-labelledby="self-heading">
@@ -779,7 +782,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 
 </section>
 </section>
-<section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div id="journeyMeaning" aria-label="Explanation of today's affirmation"></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
+<section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>21 Days of Conscious Living</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 21</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div id="journeyMeaning" aria-label="Explanation of today's affirmation"></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
 <section id="personalizeSection" class="section" role="tabpanel" aria-labelledby="personalizeMode" hidden>
 <div class="document-boundary personalized-key-idea">
 <div class="document-om" aria-hidden="true">ॐ</div>
@@ -1237,12 +1240,43 @@ const AFFIRMATION_POOL=[{"title":"Divine Alignment","affirmation":"I am grateful
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
+// Keep the original storage key so earlier completion records are not discarded.
 const KEY='innerDivine30DayJourneyV2';
-const sequenceDefault=()=>Array.from({length:30},(_,i)=>i%AFFIRMATION_POOL.length);
-const shuffle=()=>{const out=[];while(out.length<30){const v=AFFIRMATION_POOL.map((_,i)=>i);for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}out.push(...v);}return out.slice(0,30);};
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return {completed:d.completed||{},reflections:d.reflections||{},selectedDay:d.selectedDay||1,sequence:Array.isArray(d.sequence)&&d.sequence.length===30?d.sequence:sequenceDefault()};}catch(e){return {completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault()};}}
-let state=load();let day=Math.max(1,Math.min(30,Number(state.selectedDay)||1));const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
-const journeys=Array.from({length:30},(_,i)=>({day:i+1,...AFFIRMATION_POOL[state.sequence[i]]}));
+const JOURNEY_DAYS=21;
+const withinCards=[...document.querySelectorAll('#selfSection .self-theme-card')];
+withinCards.forEach((card)=>{
+ const title=card.querySelector('h3')?.textContent?.trim();
+ const affirmation=card.querySelector('.self-affirmation-text')?.textContent?.trim();
+ if(title&&affirmation&&!AFFIRMATION_POOL.some(x=>x.affirmation===affirmation))
+ AFFIRMATION_POOL.push({title,affirmation,sourceTitle:'Within Me · '+title,within:true});
+});
+const isWithin=i=>Boolean(AFFIRMATION_POOL[i]?.within);
+const mix=()=>{
+ const shuffleIndices=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ const inner=shuffleIndices(AFFIRMATION_POOL.map((_,i)=>i).filter(isWithin));
+ const outer=shuffleIndices(AFFIRMATION_POOL.map((_,i)=>i).filter(i=>!isWithin(i)));
+ if(inner.length+outer.length<JOURNEY_DAYS)throw Error('Not enough distinct affirmations for the journey');
+ const seq=[];
+ for(let i=0;i<JOURNEY_DAYS;i++){
+   const preferred=i%2===0?inner:outer,alternative=i%2===0?outer:inner;
+   seq.push((preferred.length?preferred:alternative).shift());
+ }
+ return seq;
+};
+const validSequence=a=>Array.isArray(a)&&a.length===JOURNEY_DAYS&&new Set(a).size===JOURNEY_DAYS&&a.every(i=>Number.isInteger(i)&&i>=0&&i<AFFIRMATION_POOL.length);
+const sequenceDefault=mix;
+const shuffle=mix;
+function load(){
+ const fallback={completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault()};
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY)||'{}');
+  return {completed:Object.fromEntries(Object.entries(d.completed||{}).filter(([k])=>Number(k)<=JOURNEY_DAYS)),reflections:d.reflections||{},selectedDay:Math.min(JOURNEY_DAYS,Math.max(1,Number(d.selectedDay)||1)),sequence:validSequence(d.sequence)?d.sequence:sequenceDefault()};
+ }catch(e){return fallback;}
+}
+let state=load();
+let day=Math.max(1,Math.min(JOURNEY_DAYS,Number(state.selectedDay)||1));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+const journeys=Array.from({length:JOURNEY_DAYS},(_,i)=>({day:i+1,...AFFIRMATION_POOL[state.sequence[i]]}));
 function player(prefix){const video=$(prefix==='core'?'coreAllVideo':'journeyVideo'),play=$(prefix==='core'?'coreAllPlay':'journeyPlay'),stop=$(prefix==='core'?'coreAllStop':'journeyStop'),repeat=$(prefix==='core'?'coreAllRepeat':'journeyRepeat'),full=$(prefix==='core'?'coreFullScreen':'journeyFull'),silence=$(prefix==='core'?'coreSilence':'journeySilence'),volume=$(prefix==='core'?'coreVolume':'journeyVolume'),status=$(prefix==='core'?'coreStatus':'journeyStatus');
 let active=false,remaining=1,waiting=null;
 const say=t=>status.textContent=t;
@@ -1262,10 +1296,12 @@ return {reset,video};
 const core=player('core');
 function render(){
  const d=journeys[day-1];state.selectedDay=day;save();
- $('journeyDayLabel').textContent='Day '+day+' of 30 · '+d.sourceTitle;
+ $('journeyDayLabel').textContent='Day '+day+' of 21 · '+d.sourceTitle;
  $('journeyDayTitle').textContent=d.title;$('journeyWords').textContent=d.affirmation;
  const meaningIndex=AFFIRMATION_POOL.findIndex(item=>item.sourceTitle===d.sourceTitle);
- const originalMeaning=document.querySelector('.core-meaning[data-meaning-index="'+meaningIndex+'"]');
+ const originalMeaning=d.within
+  ? [...document.querySelectorAll('#selfSection .self-theme-card')].find(card=>card.querySelector('.self-affirmation-text')?.textContent.trim()===d.affirmation)?.querySelector('.core-meaning')
+  : document.querySelector('.core-meaning[data-meaning-index="'+meaningIndex+'"]');
  const meaningContainer=$('journeyMeaning');
  meaningContainer.replaceChildren();
  if(originalMeaning){
@@ -1275,40 +1311,70 @@ function render(){
  }
  meaningContainer.hidden=!originalMeaning;
  $('journeyComplete').textContent=state.completed[day]?'Completed ✓ (click to undo)':'Mark today complete';
- $('journeyNext').disabled=day===30;
+ $('journeyNext').disabled=day===JOURNEY_DAYS;
  const count=Object.keys(state.completed).length;
- $('journeyCount').textContent=count+' of 30 days complete';
- $('journeyProgress').style.width=(count/30*100)+'%';
+ $('journeyCount').textContent=count+' of 21 days complete';
+ $('journeyProgress').style.width=(count/JOURNEY_DAYS*100)+'%';
  const grid=$('journeyDayGrid');grid.replaceChildren();
  journeys.forEach((x,i)=>{const button=document.createElement('button');button.type='button';button.className=state.completed[i+1]?'done':'';button.setAttribute('aria-current',String(day===i+1));const number=document.createElement('span');number.className='day-no';number.textContent=String(i+1);const title=document.createElement('span');title.textContent=x.title;button.append(number,title);button.onclick=()=>{day=i+1;render();};grid.append(button);});
 
 }
 function mode(name,replaceHash=true){
- const alias={around:'core',within:'self',custom:'core','more-around-heading':'core','customSection':'core'};
- const possible=alias[name]||name;
- const current=['core','self','journey','personalize'].includes(possible)?possible:'core';
+ const alias={around:'collection',within:'collection',core:'collection',self:'collection',custom:'collection','more-around-heading':'collection',customSection:'collection',personalize:'personalize'};
+ const current=['today','journey','collection','personalize'].includes(name)?name:alias[name]||'today';
+ const inner=name==='within'||name==='self';
  core.reset();
- ['core','self','journey','personalize'].forEach(key=>{
+ ['today','journey','personalize'].forEach(key=>{
    $(key+'Section').hidden=current!==key;
    $(key+'Mode').setAttribute('aria-selected',String(current===key));
  });
- $('customSection').hidden=current!=='core';
- if(replaceHash){
-   const canonical=current==='core'?'around':current==='self'?'within':current;
-   history.replaceState(null,'',location.pathname+'#'+canonical);
- }
- if(name==='custom'||name==='more-around-heading'||name==='customSection'){
-   requestAnimationFrame(()=>$('customSection').scrollIntoView({block:'start'}));
- }
+ $('collectionMode').setAttribute('aria-selected',String(current==='collection'));
+ $('collectionChooser').hidden=current!=='collection';
+ $('coreSection').hidden=current!=='collection'||inner;
+ $('customSection').hidden=current!=='collection'||inner;
+ $('selfSection').hidden=current!=='collection'||!inner;
+ $('coreMode').setAttribute('aria-pressed',String(!inner));
+ $('selfMode').setAttribute('aria-pressed',String(inner));
+ if(replaceHash)history.replaceState(null,'',location.pathname+'#'+(current==='collection'?(inner?'within':'around'):current));
+ if(['custom','more-around-heading','customSection'].includes(name))requestAnimationFrame(()=>$('customSection').scrollIntoView({block:'start'}));
 }
+$('todayMode').addEventListener('click',()=>mode('today'));
 $('journeyMode').addEventListener('click',()=>mode('journey'));
-$('coreMode').addEventListener('click',()=>mode('core'));
-$('selfMode').addEventListener('click',()=>mode('self'));
+$('collectionMode').addEventListener('click',()=>mode('collection'));
+$('coreMode').addEventListener('click',()=>mode('around'));
+$('selfMode').addEventListener('click',()=>mode('within'));
 $('personalizeMode').addEventListener('click',()=>mode('personalize'));
-$('journeyNext').addEventListener('click',()=>{if(day<30){day++;render();}});
-$('journeyComplete').addEventListener('click',()=>{if(state.completed[day])delete state.completed[day];else{const dt=new Date();state.completed[day]=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}save();render();});
-$('journeyReset').addEventListener('click',()=>{if(confirm('Reset your 30-day journey and completion progress?')){state={completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
-$('journeyShuffle').addEventListener('click',()=>{if(confirm('Reshuffle your 30 days? Existing completion and reflection history will be reset.')){state={completed:{},reflections:{},selectedDay:1,sequence:shuffle()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
+$('journeyNext').addEventListener('click',()=>{if(day<JOURNEY_DAYS){day++;render();}});
+$('journeyComplete').addEventListener('click',()=>{
+ if(state.completed[day])delete state.completed[day];
+ else{const dt=new Date();state.completed[day]=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+ save();render();
+});
+const resetJourney=(reshuffle)=>{
+ const previous={...state};
+ if(!confirm(reshuffle?'Start a new 21-day mix? Your current completion history will be saved in this browser.':'Start this 21-day journey again? Your current completion history will be saved in this browser.'))return;
+ try{const historyKey='innerDivineJourneyHistoryV1';const old=JSON.parse(localStorage.getItem(historyKey)||'[]');old.push({...previous,archivedAt:new Date().toISOString()});localStorage.setItem(historyKey,JSON.stringify(old.slice(-20)));}catch(e){}
+ state={completed:{},reflections:{},selectedDay:1,sequence:reshuffle?shuffle():sequenceDefault()};
+ day=1;journeys.splice(0,JOURNEY_DAYS,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));save();render();
+};
+$('journeyReset').addEventListener('click',()=>resetJourney(false));
+$('journeyShuffle').addEventListener('click',()=>resetJourney(true));
+function renderToday(){
+ const now=new Date(),dateKey=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ const start=new Date(now.getFullYear(),0,1),ordinal=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000);
+ const within=AFFIRMATION_POOL.filter(a=>a.within),around=AFFIRMATION_POOL.filter(a=>!a.within);
+ const group=ordinal%2===0?within:around;
+ const candidate=group[Math.floor(ordinal/2)%group.length]||AFFIRMATION_POOL[ordinal%AFFIRMATION_POOL.length];
+ $('todayDate').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ $('todayTheme').textContent=candidate.within?'Within Me':'Around Me';
+ $('todayTitle').textContent=candidate.title;
+ $('todayWords').textContent=candidate.affirmation;
+ const key='innerDivineTodayPracticeV1',practice=(()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return {}}})();
+ const renderStatus=()=>{$('todayComplete').textContent=practice[dateKey]?'Practiced ✓ (undo)':'Mark as Practiced';$('todayFeedback').textContent=practice[dateKey]?'A meaningful moment, completed today.':''};
+ $('todayComplete').addEventListener('click',()=>{if(practice[dateKey])delete practice[dateKey];else practice[dateKey]=candidate.title;try{localStorage.setItem(key,JSON.stringify(practice))}catch(e){}renderStatus();});
+ renderStatus();
+}
+renderToday();
 window.addEventListener('hashchange',()=>mode(location.hash.slice(1),false));
 render();mode(location.hash.slice(1),false);
 })();
@@ -1450,5 +1516,5 @@ render();mode(location.hash.slice(1),false);
     }
   });
 })();
-</script><script src="practice-redesign.js?v=20261207" defer></script>
+</script><script src="practice-redesign.js?v=20261207b" defer></script>
 </body></html>
