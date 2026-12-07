@@ -166,6 +166,7 @@
           if (editingId === entry.id) clearEditor();
           render();
           status("Affirmation deleted from this browser.", false);
+          document.dispatchEvent(new CustomEvent("innerdivine:personal-saved"));
         });
         actions.append(edit, remove);
         article.append(heading, text);
