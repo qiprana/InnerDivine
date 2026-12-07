@@ -3,99 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Inner Divine — a personal practice of affirmations, intention, meditation, and inner connection.">
+<meta name="description" content="Inner Divine: affirmations to connect with the divine around and within us, a 30-day journey, and the freedom to create your own.">
 <title>Inner Divine | Home</title>
 <link rel="stylesheet" href="styles.css?v=20261201-unified">
 <link rel="stylesheet" href="innerdivine-theme.css?v=20261201b">
 <link rel="stylesheet" href="innerdivine-nav.css?v=20261202-font-restored">
 <style>
-/* Home page styled to match Connect: gentle hero, centered introduction,
-   ivory content panels, plum serif headings and restrained gold details. */
-.home-content{max-width:1180px;margin:0 auto}
-.home-content.home-preamble{max-width:1060px}
-.home-content>.intro{max-width:735px;margin:0 auto 24px;text-align:center;font:400 1.09rem/1.7 Georgia,"Times New Roman",serif;color:#756571}
-.home-panel{max-width:1100px;margin:0 auto;padding:30px clamp(22px,3vw,42px);border:1px solid #e5d5c7;border-radius:22px;background:#fffaf5;color:#533d50}
-.home-preamble .home-panel{max-width:980px}
-.home-eyebrow{margin:0 0 10px;color:#aa8237;font:600 .77rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
-.home-panel h2{margin:0 0 16px;color:#5d4056;font:italic 500 clamp(2rem,3.6vw,3rem)/1.2 Georgia,"Times New Roman",serif}
-.home-panel>p,.home-panel .home-option p{color:#6c5868;font:400 1rem/1.62 Georgia,"Times New Roman",serif}
-.home-panel .home-panel-intro{margin:0 0 20px}
-.home-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.home-option{display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(18px,2vw,27px);border:1px solid #eadacd;border-radius:17px;background:#fffdf9}
-.home-option:nth-child(2){background:#fbf4f6}
-.home-option h3{margin:0;color:#62435d;font:italic 600 clamp(1.55rem,2vw,1.95rem)/1.25 Georgia,"Times New Roman",serif}
-.home-option .home-option-subtitle{margin:0;color:#a27b35;font:600 .91rem/1.4 Georgia,"Times New Roman",serif}
-.home-option p{margin:0 0 6px;flex:1}
-.home-option .home-link{display:inline-flex;align-items:center;align-self:flex-start;justify-content:center;margin-top:auto;padding:15px 20px;border:1px solid #bca0b0;border-radius:999px;color:#684a64;background:#fffaf5;text-decoration:none;font:600 1.14rem/1.3 Georgia,"Times New Roman",serif}
-.home-option .home-link:hover{background:#f5e9ee}
-.home-next-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:13px;margin:24px auto 0}
-.home-next-links a{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid #c9a9b8;border-radius:999px;background:#fffaf5;color:#684a64;text-decoration:none;font:600 .96rem/1.2 Georgia,"Times New Roman",serif}
-.home-next-links a:hover{background:#f5e9ee}
-.home-preamble{padding-top:5px}
-.home-preamble .home-panel{background:rgba(255,250,245,.92)}
-.home-preamble .home-panel h2{margin-bottom:17px}
-.home-preamble .home-panel>p:not(.home-eyebrow){margin:0 0 15px;text-align:left;font:400 1.02rem/1.72 Georgia,"Times New Roman",serif;color:#6c5868}
-.home-preamble .home-panel>p:last-child{margin-bottom:0}
-@media(max-width:680px){
- .home-content>.intro{font-size:1rem}
- .home-panel{padding:22px 18px}
- .home-options{grid-template-columns:1fr;gap:12px}
- .home-option{padding:19px}
+.home-main{width:min(100%,1160px);margin:0 auto;padding:30px 24px 66px}
+.home-main .home-panel{padding:clamp(24px,4vw,45px);border:1px solid #e6d6c8;border-radius:24px;background:#fffaf5;box-shadow:0 10px 26px rgba(82,58,74,.045)}
+.home-eyebrow{margin:0 0 10px;color:#a17c39;font:600 .79rem/1.4 Georgia,"Times New Roman",serif;letter-spacing:.13em;text-transform:uppercase}
+.home-intro{max-width:750px;margin:0 auto 26px;color:#776372;font:400 1.09rem/1.65 Georgia,"Times New Roman",serif;text-align:center}
+.home-panel h2{margin:0 0 12px;color:#5b4056;font:italic 500 clamp(1.9rem,3.3vw,2.7rem)/1.22 Georgia,"Times New Roman",serif}
+.home-choices-heading{text-align:center}.home-choices-heading .home-eyebrow{text-align:center}
+.home-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.home-option{display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;padding:32px 25px 27px;border:1px solid #e8d6ca;border-radius:20px;background:#fffdf9;min-width:0;min-height:315px}
+.home-option:nth-child(2){background:#fbf4f7}
+.home-option-icon{display:flex;align-items:center;justify-content:center;width:63px;height:63px;border-radius:50%;background:#f6ebdc;color:#a47c3c;font:400 2.1rem/1 Georgia,"Times New Roman",serif}
+.home-option:nth-child(2) .home-option-icon{background:#f1e6ed;color:#815573}
+.home-option h3{max-width:360px;margin:0;color:#60435b;font:italic 500 clamp(1.4rem,2vw,1.8rem)/1.28 Georgia,"Times New Roman",serif}
+.home-option p{flex:1;max-width:390px;margin:0;color:#76616d;font:400 1.04rem/1.65 Georgia,"Times New Roman",serif}
+.home-option a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:10px 22px;border-radius:99px;background:#76536d;color:#fff;text-decoration:none;font:600 1rem/1.3 Georgia,"Times New Roman",serif}
+.home-option a:hover,.home-personalize-action:hover{background:#5e3d56}
+.home-after{display:grid;gap:17px;margin:22px auto 0}
+.home-personalize,.home-journey{display:flex;align-items:center;gap:22px;border:1px solid #e5d5c9;border-radius:20px;padding:23px 27px;background:linear-gradient(115deg,#fffaf5,#fbf2f5)}
+.home-journey{background:#fffaf5}
+.home-aside-icon{display:flex;flex:none;align-items:center;justify-content:center;width:57px;height:57px;border-radius:15px;background:#f5e9e9;color:#78536b;font:500 1.7rem/1 Georgia,"Times New Roman",serif}
+.home-after h2{margin:0 0 5px;color:#5d4056;font:italic 500 clamp(1.35rem,2.4vw,1.82rem)/1.3 Georgia,"Times New Roman",serif}
+.home-after p{margin:0;color:#715f6a;font:400 1.01rem/1.58 Georgia,"Times New Roman",serif}
+.home-after-copy{flex:1;min-width:0}
+.home-personalize-action,.home-journey-action{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:43px;padding:10px 19px;border-radius:90px;border:1px solid #76536d;background:#76536d;color:#fff;font:600 .98rem/1.3 Georgia,"Times New Roman",serif;text-decoration:none;white-space:nowrap}
+.home-journey-action{border-color:#b99a69;color:#694b60;background:#fffaf5}
+.home-journey-action:hover{background:#f8ebdf}
+.home-more{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin:24px auto 0;font:400 .96rem/1.5 Georgia,"Times New Roman",serif;color:#775e71}
+.home-more a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){
+.home-main{padding:18px 12px 44px}.home-main .home-panel{padding:22px 16px}
+.home-options{grid-template-columns:1fr;gap:14px}.home-option{min-height:0;padding:24px 18px}.home-option p{flex:auto}.home-option a{width:100%}
+.home-personalize,.home-journey{flex-wrap:wrap;gap:13px;padding:20px 17px}
+.home-aside-icon{width:46px;height:46px;font-size:1.4rem}.home-after-copy{flex:1 1 calc(100% - 62px)}
+.home-personalize-action,.home-journey-action{width:100%}
 }
-@media(min-width:681px) and (max-width:950px){.home-options{grid-template-columns:1fr 1fr}} 
-.home-option{min-height:260px}.home-option p{font-size:1.06rem;line-height:1.6}.home-option .home-link{width:100%;font-size:1.12rem}.home-panel-intro{font-size:1.15rem!important}
-
-.home-personalize .home-panel{background:linear-gradient(115deg,#fffaf5,#fbf2f3)}
-.home-personalize h2{font-size:clamp(1.8rem,3vw,2.45rem)}
-.home-personalize .personalize-intro{font:400 1.1rem/1.6 Georgia,"Times New Roman",serif;color:#6c5868;max-width:780px;margin:0 0 18px}
-.home-personalize .personalize-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
-.home-personalize .personalize-step{padding:17px;border:1px solid #e6d7cb;background:#fffdf9;border-radius:15px;color:#60465b;font:400 1rem/1.5 Georgia,"Times New Roman",serif}
-.home-personalize .personalize-step strong{display:block;margin-bottom:6px;font-size:1.12rem;color:#5d4056}
-.home-personalize .personalize-link{display:inline-flex;align-items:center;justify-content:center;padding:14px 23px;border-radius:999px;background:#76536d;color:#fff;text-decoration:none;font:600 1.1rem/1.3 Georgia,"Times New Roman",serif}
-.home-personalize .personalize-link:hover{background:#5c3c56}
-@media(max-width:700px){.home-personalize .personalize-steps{grid-template-columns:1fr}.home-personalize .personalize-link{width:100%}}
 </style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html" class="active" aria-current="page">Home</a>
-<a href="about.html">About</a>
-<a href="why-affirmations.html">Why Affirmations?</a>
-<a href="affirmations.html#core">Daily Practice</a>
+<a href="affirmations.html#around">Daily Practice</a>
 <a href="custom-affirmations.html">Personalize Affirmations</a>
+<a href="why-affirmations.html">Why Affirmations?</a>
+<a href="about.html">About</a>
 <a href="acknowledgements.html">Gratitude</a>
 </nav>
-<header class="hero"><p class="eyebrow">Inner Divine</p><h1>Gratitude Affirmations</h1><p class="theme-line">A Practice of Inner Connection</p><p class="subtitle">A daily practice of gratitude, love, awareness, and connection</p></header>
-<main>
-
-<section class="section home-content" aria-labelledby="home-choose-title">
-<div class="home-panel">
+<header class="hero">
+<p class="eyebrow">Inner Divine</p>
+<h1>Inner Divine</h1>
+<p class="theme-line">Connecting to My Higher Self</p>
+<p class="subtitle">A daily invitation to gratitude, awareness, compassion, and purposeful living.</p>
+</header>
+<main class="home-main">
+<section class="home-panel" aria-labelledby="home-choose-title">
+<div class="home-choices-heading">
 <p class="home-eyebrow">Begin here</p>
 <h2 id="home-choose-title">Choose Your Practice</h2>
-<p class="home-panel-intro">One choice, one touch. Begin the practice that feels right for you today.</p>
+<p class="home-intro">Explore the connection that speaks to you today.</p>
+</div>
 <div class="home-options">
-<article class="home-option"><h3>Universal Affirmations</h3><p class="home-option-subtitle">A shared daily practice</p><p>Listen to the seven foundational affirmations, or focus on one.</p><a class="home-link" href="affirmations.html#core">Begin Practice →</a></article>
-<article class="home-option"><h3>Self-Affirmations</h3><p class="home-option-subtitle">Honor yourself and your journey</p><p>Explore affirmations and reflections on self-acceptance, inner wisdom, compassion, and personal growth.</p><a class="home-link" href="affirmations.html#self">Explore Self-Affirmations →</a></article>
-
-<article class="home-option"><h3>30-Day Journey</h3><p class="home-option-subtitle">A day-by-day practice</p><p>Choose today's affirmation and track your journey.</p><a class="home-link" href="affirmations.html#journey">Continue Journey →</a></article>
-<article class="home-option"><h3>Custom Affirmations</h3><p class="home-option-subtitle">For your present needs</p><p>Choose affirmations for specific situations, relationships, or qualities you wish to nurture.</p><a class="home-link" href="affirmations.html#custom">Begin Practice →</a></article>
-</div></div><div class="home-next-links"><a href="about.html">About Inner Divine</a><a href="why-affirmations.html">Why Affirmations?</a></div>
-</section>
-<section class="section home-content home-personalize" aria-labelledby="personalize-title">
-<div class="home-panel">
-<p class="home-eyebrow">Make it your own</p>
-<h2 id="personalize-title">Personalize Your Affirmation</h2>
-<p class="personalize-intro">Bring a situation from your own life into the practice. Reflect on what would help, then shape a meaningful affirmation around the quality or action you want to nurture.</p>
-<div class="personalize-steps">
-<div class="personalize-step"><strong>1 · Your situation</strong>What would you like to address?</div>
-<div class="personalize-step"><strong>2 · Your intention</strong>What quality or action would help?</div>
-<div class="personalize-step"><strong>3 · Your affirmation</strong>Express that intention with gratitude.</div>
-</div>
-<a class="personalize-link" href="custom-affirmations.html#custom-how">Learn to Personalize →</a>
+<article class="home-option">
+<span class="home-option-icon" aria-hidden="true">☀</span>
+<h3>Connect with the Divine Around Me</h3>
+<p>Gratitude, divine grace, Mother Nature, relationships, love, and selfless service.</p>
+<a href="affirmations.html#around">Explore Affirmations <span aria-hidden="true">→</span></a>
+</article>
+<article class="home-option">
+<span class="home-option-icon" aria-hidden="true">✿</span>
+<h3>Connect with the Divine Within Me</h3>
+<p>Self-awareness, compassion, acceptance, healing, inner wisdom, and personal growth.</p>
+<a href="affirmations.html#within">Explore Affirmations <span aria-hidden="true">→</span></a>
+</article>
 </div>
 </section>
+<div class="home-after">
+<section class="home-personalize" aria-labelledby="home-personalize-title">
+<span class="home-aside-icon" aria-hidden="true">✎</span>
+<div class="home-after-copy">
+<h2 id="home-personalize-title">Personalize Your Affirmation</h2>
+<p>Shape an affirmation for your experiences, intentions, and everyday situations.</p>
+</div>
+<a class="home-personalize-action" href="affirmations.html#personalize">Create My Affirmation →</a>
+</section>
+<section class="home-journey" aria-labelledby="home-journey-title">
+<span class="home-aside-icon" aria-hidden="true">◷</span>
+<div class="home-after-copy">
+<h2 id="home-journey-title">30-Day Affirmation Journey</h2>
+<p>Nurture a daily practice, one thoughtful day at a time.</p>
+</div>
+<a class="home-journey-action" href="affirmations.html#journey">Continue Journey →</a>
+</section>
+</div>
+<nav class="home-more" aria-label="Learn more about Inner Divine">
+<a href="why-affirmations.html">Why Affirmations?</a>
+<a href="about.html">About Inner Divine</a>
+</nav>
 </main>
-<footer class="footer">Inner Divine • Welcome</footer>
-</body>
-</html>
+<footer class="footer">Inner Divine • With gratitude and reverence</footer>
+</body></html>
