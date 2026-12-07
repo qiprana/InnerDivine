@@ -212,3 +212,11 @@ body:not(.id-ready) #coreSection,body:not(.id-ready) #selfSection,body:not(.id-r
  .favorite-create-row{flex-wrap:wrap}
  .favorite-create-row button{flex:1}
 }
+
+.journey-mobile-toggle{display:none}
+@media(max-width:700px){
+ .journey-mobile-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:45px;padding:10px 15px;border-radius:10px;border:1px solid var(--id-border);background:#fffdf9;color:var(--id-plum);font:600 .94rem Georgia,serif;cursor:pointer}
+ .journey-sidebar{display:none}
+ .journey-sidebar.is-open{display:block}
+ .journey-day-list{max-height:220px}
+}
