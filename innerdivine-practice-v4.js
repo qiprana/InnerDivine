@@ -213,7 +213,7 @@ function renderJourney(){
   button.type='button';button.dataset.day=String(n);button.setAttribute('aria-current',String(n===selectedDay));
   if(journey.completed[n])button.classList.add('is-complete');
   button.append($node('span','journey-index',String(n).padStart(2,'0')),$node('span','journey-list-title',x.title),$node('span','journey-list-done',journey.completed[n]?'✓':''));
-  button.addEventListener('click',()=>{selectedDay=n;renderJourney();if(innerWidth<770)$('journeyReader').scrollIntoView({behavior:'smooth',block:'start'});});
+  button.addEventListener('click',()=>{selectedDay=n;renderJourney();if(innerWidth<770){$('journeySidebar').classList.remove('is-open');$('journeySidebarToggle').setAttribute('aria-expanded','false');$('journeyReader').scrollIntoView({behavior:'smooth',block:'start'});}});
   list.append(button);
  }
  const meaning=$('journeyMeaning');meaning.replaceChildren();
@@ -228,7 +228,7 @@ function renderHistory(){
  if(!log.length){parent.append($node('p','history-empty','Your completed practices will appear here.'));return;}
  log.forEach(entry=>{
   const item=getItem(entry.affirmationId),row=$node('div','history-row'),text=$node('div','history-description');
-  text.append($node('strong','',entry.title||item?.title||'Affirmation'),$node('span','',formatDate(entry.date)+' · Day '+(entry.day||'—')));
+  text.append($node('strong','',entry.title||item?.title||'Affirmation'),$node('span','',formatDate(entry.date)+(entry.day?' · Day '+entry.day:' · Explore')));
   const badge=$node('span','history-notes',countNotes(entry.affirmationId)+' note'+(countNotes(entry.affirmationId)===1?'':'s'));
   row.append(text,badge);
   row.addEventListener('click',()=>{
@@ -240,6 +240,7 @@ function renderHistory(){
   parent.append(row);
  });
 }
+$('journeySidebarToggle').addEventListener('click',()=>{const open=$('journeySidebar').classList.toggle('is-open');$('journeySidebarToggle').setAttribute('aria-expanded',String(open));});
 $('journeyComplete').addEventListener('click',()=>{
  const item=pool[journey.sequence[selectedDay-1]];
  if(journey.completed[selectedDay]){
@@ -318,6 +319,9 @@ function renderExploreReader(){
  $('exploreTitle').textContent=item.title;
  $('exploreWords').textContent=item.affirmation;
  $('exploreSource').textContent=item.personal?'My affirmation':(item.sourceTitle||'InnerDivine Collection');
+ const completed=isPracticedOutsideJourney(item.id);
+ $('exploreComplete').textContent=completed?'✓ Practiced today · Undo':'✓ Mark Practiced';
+ $('exploreComplete').setAttribute('aria-pressed',String(completed));
  const explanation=$('exploreMeaning');explanation.replaceChildren();
  if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;explanation.append(meaning);}}
  explanation.hidden=!explanation.children.length;
@@ -328,6 +332,17 @@ $('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();ren
 $('exploreFavoritesFilter').addEventListener('change',e=>{favoriteFilter=e.target.value;renderExploreList();});
 $('exploreOpenPlayer').addEventListener('click',()=>{const d=$('fullLibraryDetails');d.open=true;requestAnimationFrame(()=>$('fullLibraryDetails').scrollIntoView({behavior:'smooth',block:'start'}));});
 bindAffirmationActions('explore',()=>getItem(selectedExploreId));
+function isPracticedOutsideJourney(id){return practiceLog.some(x=>x.affirmationId===id&&!x.day&&x.date===dateKey(new Date()));}
+function markPracticeOutsideJourney(item){
+ if(!item)return;
+ const date=dateKey(new Date());
+ if(isPracticedOutsideJourney(item.id)){
+  const index=practiceLog.findIndex(x=>x.affirmationId===item.id&&!x.day&&x.date===date);
+  if(index>=0)practiceLog.splice(index,1);
+ }else practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:null,date,recordedAt:new Date().toISOString()});
+ saveLog();renderHistory();renderExploreReader();decoratePersonalItems();
+}
+$('exploreComplete').addEventListener('click',()=>markPracticeOutsideJourney(getItem(selectedExploreId)));
 function decoratePersonalItems(){
  const host=document.querySelector('[data-pa-items]');if(!host)return;
  host.querySelectorAll('[data-personal-affirmation-id]').forEach(article=>{
@@ -348,12 +363,16 @@ function decoratePersonalItems(){
   fav.textContent=(favoriteIn(id,'default')?'♥':'♡')+' Favorite';
   fav.setAttribute('aria-pressed',String(favoriteIn(id,'default')));
   reflect.textContent='✎ Reflect'+(countNotes(id)?' ('+countNotes(id)+')':'');
+  let practiced=actions.querySelector('[data-personal-practiced]');
+  if(!practiced){practiced=$node('button');practiced.type='button';practiced.dataset.personalPracticed='1';actions.append(practiced);
+   practiced.addEventListener('click',()=>markPracticeOutsideJourney(getItem(id)));}
+  practiced.textContent=isPracticedOutsideJourney(id)?'✓ Practiced today':'✓ Mark Practiced';
  });
 }
 const personalList=document.querySelector('[data-pa-items]');
 if(personalList){new MutationObserver(()=>decoratePersonalItems()).observe(personalList,{childList:true});decoratePersonalItems();}
 document.addEventListener('innerdivine:edit-personal',()=>switchView('create'));
-document.addEventListener('innerdivine:personal-saved',()=>{decoratePersonalItems();renderExploreList();});
+document.addEventListener('innerdivine:personal-saved',()=>{decoratePersonalItems();renderExploreList();renderHistory();});
 function switchView(name,hash=true,scroll=false){
  const aliases={today:'journey','21-day':'journey','21day':'journey',collection:'explore',around:'explore',within:'explore',self:'explore',core:'explore',personalize:'create',personalized:'create',write:'create',my:'my',favorites:'explore',notes:'journey'};
  mode=['journey','explore','my','create'].includes(name)?name:aliases[name]||'journey';
@@ -379,6 +398,7 @@ syncHeader();addEventListener('resize',syncHeader,{passive:true});
 if(nav&&typeof ResizeObserver!=='undefined')new ResizeObserver(syncHeader).observe(nav);
 const mount=$('exploreLegacyMount');
 ['coreSection','customSection','selfSection'].forEach(id=>{const section=$(id);if(section){section.hidden=false;mount.append(section);}});
+document.body.classList.add('id-ready');
 function exportEverything(){
  const data={format:'innerdivine-practice-backup',version:1,exportedAt:new Date().toISOString(),
   favorites,notes,practiceLog,journey,personalizedAffirmations:safeGet(STORE.personal,[])};
