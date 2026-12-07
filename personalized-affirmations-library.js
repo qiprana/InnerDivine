@@ -104,6 +104,7 @@
       entries.slice().reverse().forEach(function (entry, index) {
         const article = document.createElement("article");
         article.className = "personalized-item";
+        article.dataset.personalAffirmationId = entry.id;
         const heading = document.createElement("h4");
         heading.textContent = entry.title || "Affirmation " + (entries.length - index);
         const text = document.createElement("p");
@@ -137,6 +138,7 @@
         edit.textContent = "Edit";
         edit.setAttribute("aria-label", "Edit " + heading.textContent);
         edit.addEventListener("click", function () {
+          document.dispatchEvent(new CustomEvent("innerdivine:edit-personal"));
           editingId = entry.id;
           titleInput.value = entry.title;
           textInput.value = entry.text;
@@ -208,6 +210,7 @@
       clearEditor();
       render();
       status("Saved in this browser on this device.", false);
+      document.dispatchEvent(new CustomEvent("innerdivine:personal-saved"));
     });
     cancelButton.addEventListener("click", function () {
       clearEditor();
@@ -270,6 +273,7 @@
         clearEditor();
         render();
         status("Imported " + incoming.length + " affirmations into this browser.", false);
+        document.dispatchEvent(new CustomEvent("innerdivine:personal-saved"));
       } catch (err) {
         status(isPdf
           ? "Could not restore this PDF. Please select the original PDF backup downloaded from InnerDivine, not an ordinary or scanned PDF."
