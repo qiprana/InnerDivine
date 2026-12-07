@@ -506,7 +506,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 #personalizedExamples .template-card>.core-meaning summary{padding:11px 2px 8px}
 #personalizedExamples .template-card>.core-meaning dl{margin-bottom:5px}
 </style><style id="innerdivine-self-practice-style">
-/* Self-Affirmations follow the Universal/Custom two-column card layout. */
+/* A single, deduplicated self-affirmation/reflection library. */
 #selfSection[hidden]{display:none!important}
 #selfSection{box-sizing:border-box;width:100%;margin:0 0 22px}
 #selfSection>.section{padding:clamp(18px,2.5vw,28px)}
@@ -516,36 +516,24 @@ body .site-nav .brand{margin-right:auto;border:0}
 #selfSection .self-subtitle{margin:0 auto 18px;text-align:center;color:#8b6478;font:italic 400 clamp(1.04rem,1.5vw,1.18rem)/1.5 Georgia,"Times New Roman",serif}
 #selfSection .self-intro{max-width:960px;margin:0 auto 26px}
 #selfSection .self-intro p{color:#6c5868;font:400 1.065rem/1.67 Georgia,"Times New Roman",serif;margin:0 auto 12px}
-#selfSection .self-affirmation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-#selfSection .self-card{box-sizing:border-box;min-width:0;min-height:0!important;align-self:start;padding:24px 25px;border-radius:19px;border:1px solid #ecdacf;background:#fffaf4}
-#selfSection .self-card:nth-child(4n + 2){background:#fbf0f5}
-#selfSection .self-card:nth-child(4n + 3){background:#f7f5e9}
-#selfSection .self-card h3{margin:0 0 10px;color:#76536d;font:italic 600 1.35rem/1.3 Georgia,"Times New Roman",serif}
-#selfSection .self-card>p{margin:0 0 12px;color:#4b2e49;font:400 1.07rem/1.63 Georgia,"Times New Roman",serif}
-#selfSection .self-card .core-number{font-size:.95rem}
-#selfSection .self-card .core-meaning{margin:12px 0 0}
-
-/* The ten longer self-reflections form their own collection below the seven self-affirmations. */
-#selfSection .self-reflections{margin:30px 0 12px;padding:clamp(15px,2.5vw,28px);border-top:1px solid #e5d8cc;scroll-margin-top:160px}
-#selfSection .self-reflections-heading{max-width:1030px;margin:0 auto 24px;text-align:center}
-#selfSection .self-reflections-heading h2{font-size:clamp(1.7rem,2.8vw,2.35rem);font-weight:500;text-wrap:balance}
-#selfSection .self-reflections-invocation{color:#745369;font:italic 400 1.12rem/1.6 Georgia,"Times New Roman",serif;margin:0 auto}
-#selfSection .self-reflection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
-#selfSection .self-reflection-card{align-self:start;min-height:0!important}
-#selfSection .self-reflection-card h3{font-style:normal;font-size:1.18rem;line-height:1.38;font-weight:600}
-#selfSection .self-reflection-card p{font-size:1.055rem;line-height:1.64;margin-bottom:0}
-@media(max-width:700px){
- #selfSection .self-reflections{padding:24px 0 5px}
- #selfSection .self-reflection-grid{grid-template-columns:1fr;gap:14px}
- #selfSection .self-reflections-invocation{font-size:1.03rem}
-}
-
-#selfSection .self-closing{max-width:960px;margin:25px auto 0;color:#6c5868;text-align:center;font:400 1.04rem/1.66 Georgia,"Times New Roman",serif}
+#selfSection .self-unified-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+#selfSection .self-theme-card{box-sizing:border-box;min-width:0;min-height:0!important;align-self:start;padding:24px 25px;border-radius:19px;border:1px solid #ecdacf;background:#fffaf4;overflow-wrap:anywhere}
+#selfSection .self-theme-card:nth-child(4n + 2){background:#fbf0f5}
+#selfSection .self-theme-card:nth-child(4n + 3){background:#f7f5e9}
+#selfSection .self-theme-card h3{margin:0 0 11px;color:#76536d;font:italic 600 1.35rem/1.3 Georgia,"Times New Roman",serif}
+#selfSection .self-theme-card>.self-affirmation-text{margin:0 0 14px;color:#4b2e49;font:500 1.08rem/1.63 Georgia,"Times New Roman",serif}
+#selfSection .self-theme-card .core-number{font-size:.95rem}
+#selfSection .self-theme-card .core-meaning{margin:15px 0 0;scroll-margin-top:115px}
+#selfSection .self-reflection-block{margin:10px 0 13px}
+#selfSection .self-reflection-label{display:block;margin:0 0 5px;color:#a17c3e;font:600 .81rem/1.35 Georgia,"Times New Roman",serif;letter-spacing:.035em}
+#selfSection .self-reflection-focus{margin:0 0 6px!important;color:#74546d;font-weight:600!important}
+#selfSection .self-reflection-block>p{margin:0;color:#675563;font:400 1.05rem/1.65 Georgia,"Times New Roman",serif}
+#selfSection .self-closing{max-width:960px;margin:27px auto 0;color:#6c5868;text-align:center;font:400 1.04rem/1.66 Georgia,"Times New Roman",serif}
 @media(max-width:700px){
  #selfSection>.section{padding:13px 7px}
- #selfSection .self-affirmation-grid{grid-template-columns:1fr;gap:14px}
- #selfSection .self-card{padding:20px}
- #selfSection .self-card h3{font-size:1.26rem}
+ #selfSection .self-unified-grid{grid-template-columns:1fr;gap:14px}
+ #selfSection .self-theme-card{padding:20px}
+ #selfSection .self-theme-card h3{font-size:1.26rem}
 }
 </style>
 </head><body>
@@ -565,17 +553,22 @@ body .site-nav .brand{margin-right:auto;border:0}
 <section class="section self-affirmations-section" aria-labelledby="self-heading">
 <div class="document-om" aria-hidden="true">ॐ</div>
 <p class="page-kicker">Self-care, inside and outside</p>
-<h2 id="self-heading">Self-Affirmations</h2>
-<p class="self-subtitle">Care for the self as you care for the world</p>
+<h2 id="self-heading">Self-Affirmations &amp; Reflections</h2>
+<p class="self-subtitle">Honoring myself and my soul</p>
 <div class="self-intro">
 <p>Inner care may begin with acceptance, gratitude, and a gentle inner voice. Outer care gives those intentions form through rest, nourishing routines, healthy boundaries, meaningful relationships, and seeking support when needed.</p>
 <p>Both directions matter. As we learn to honor our own journey—including our limitations and imperfections—we can also approach others with greater understanding, patience, and respect.</p>
 </div>
-<div class="grid-2 self-affirmation-grid" aria-label="Seven self-affirmations">
-<article class="card self-card">
-<span class="core-number">1</span>
+<div class="grid-2 self-affirmation-grid self-unified-grid" aria-label="Self-affirmations and reflections grouped by theme">
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 1">1</span>
 <h3>The Divine Within</h3>
-<p>I am a reflection of the cosmic divine, and I honor the divine within me.</p>
+<p class="self-affirmation-text">I am a reflection of the cosmic divine, and I honor the divine within me.</p>
+<div class="self-reflection-block">
+
+<span class="self-reflection-label">A deeper reflection</span>
+<p>Beyond my name, identity, relationships, and worldly roles, I am an expression of universal consciousness. I bow to that sacred presence within myself.</p>
+</div>
 <details class="core-meaning" data-self-meaning-index="0">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
@@ -589,10 +582,15 @@ body .site-nav .brand{margin-right:auto;border:0}
 </div>
 </details>
 </article>
-<article class="card self-card">
-<span class="core-number">2</span>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 2">2</span>
 <h3>The Healer Within</h3>
-<p>I recognize, honor, and invoke the healer within me.</p>
+<p class="self-affirmation-text">I recognize, honor, and invoke the healer within me.</p>
+<div class="self-reflection-block">
+
+<span class="self-reflection-label">A deeper reflection</span>
+<p>As I dedicate myself to the healing and well-being of others, I recognize that my own body, mind, and soul deserve the same compassion, nourishment, and care.</p>
+</div>
 <details class="core-meaning" data-self-meaning-index="1">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
@@ -605,10 +603,11 @@ body .site-nav .brand{margin-right:auto;border:0}
 </div>
 </details>
 </article>
-<article class="card self-card">
-<span class="core-number">3</span>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 3">3</span>
 <h3>Body, Mind, and Soul</h3>
-<p>I honor my body, mind, and soul as sacred expressions of universal consciousness.</p>
+<p class="self-affirmation-text">I honor my body, mind, and soul as sacred expressions of universal consciousness.</p>
+
 <details class="core-meaning" data-self-meaning-index="2">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
@@ -622,10 +621,15 @@ body .site-nav .brand{margin-right:auto;border:0}
 </div>
 </details>
 </article>
-<article class="card self-card">
-<span class="core-number">4</span>
-<h3>Love and Self-Acceptance</h3>
-<p>I embrace myself with love, compassion, gratitude, and acceptance.</p>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 4">4</span>
+<h3>Love, Compassion, and Imperfections</h3>
+<p class="self-affirmation-text">I embrace myself with love, compassion, gratitude, and acceptance.</p>
+<div class="self-reflection-block">
+<p class="self-reflection-focus">I honor my imperfections.</p>
+<span class="self-reflection-label">A deeper reflection</span>
+<p>I give myself permission to be human, to make mistakes, to feel vulnerable, and to continue learning. I do not need to be perfect to be at peace with myself.</p>
+</div>
 <details class="core-meaning" data-self-meaning-index="3">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
@@ -638,10 +642,15 @@ body .site-nav .brand{margin-right:auto;border:0}
 </div>
 </details>
 </article>
-<article class="card self-card">
-<span class="core-number">5</span>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 5">5</span>
 <h3>Honoring My Journey</h3>
-<p>I honor my journey, my imperfections, and my continuous evolution.</p>
+<p class="self-affirmation-text">I honor my journey, my imperfections, and my continuous evolution.</p>
+<div class="self-reflection-block">
+
+<span class="self-reflection-label">A deeper reflection</span>
+<p>I acknowledge every experience, every struggle, every sacrifice, and every blessing that has shaped who I am today. I embrace my journey with gratitude, without judgment or regret.</p>
+</div>
 <details class="core-meaning" data-self-meaning-index="4">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
@@ -654,10 +663,48 @@ body .site-nav .brand{margin-right:auto;border:0}
 </div>
 </details>
 </article>
-<article class="card self-card">
-<span class="core-number">6</span>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 6">6</span>
+<h3>I honor my inner silence.</h3>
+
+<div class="self-reflection-block">
+
+
+<p>Beyond the noise of responsibilities, expectations, and ambitions, there is a sacred space within me. I allow myself to rest in that silence.</p>
+</div>
+
+</article>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 7">7</span>
+<h3>I honor my Dharma.</h3>
+
+<div class="self-reflection-block">
+
+
+<p>I am grateful for the opportunity to serve. I shall pursue my purpose with sincerity and dedication, without becoming attached to the fruits of my actions.</p>
+</div>
+
+</article>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 8">8</span>
+<h3>I honor my boundaries.</h3>
+
+<div class="self-reflection-block">
+
+
+<p>I can be compassionate without carrying everyone&#39;s burdens. I can serve others without abandoning myself. I give myself permission to rest, rejuvenate, and simply be.</p>
+</div>
+
+</article>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 9">9</span>
 <h3>Trusting Inner Wisdom</h3>
-<p>I trust the deeper intelligence and healing wisdom within me.</p>
+<p class="self-affirmation-text">I trust the deeper intelligence and healing wisdom within me.</p>
+<div class="self-reflection-block">
+<p class="self-reflection-focus">I honor the wisdom of my soul.</p>
+<span class="self-reflection-label">A deeper reflection</span>
+<p>I trust the deeper intelligence that guides my journey. I recognize that not everything needs to be controlled, understood, or resolved immediately.</p>
+</div>
 <details class="core-meaning" data-self-meaning-index="5">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
@@ -670,10 +717,33 @@ body .site-nav .brand{margin-right:auto;border:0}
 </div>
 </details>
 </article>
-<article class="card self-card">
-<span class="core-number">7</span>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 10">10</span>
+<h3>I honor my evolution.</h3>
+
+<div class="self-reflection-block">
+
+
+<p>I release the need to remain who I have always been. I welcome new dimensions of myself with openness, courage, and curiosity.</p>
+</div>
+
+</article>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 11">11</span>
+<h3>I honor my existence beyond my accomplishments.</h3>
+
+<div class="self-reflection-block">
+
+
+<p>My worth is not determined by my achievements, positions, recognition, or what I do for others. I am worthy simply because I exist.</p>
+</div>
+
+</article>
+<article class="card self-card self-theme-card">
+<span class="core-number" aria-label="Theme 12">12</span>
 <h3>The Divine in All Beings</h3>
-<p>I bow to the divine within me, just as I bow to the divine in all beings.</p>
+<p class="self-affirmation-text">I bow to the divine within me, just as I bow to the divine in all beings.</p>
+
 <details class="core-meaning" data-self-meaning-index="6">
 <summary>Understand this affirmation</summary>
 <div class="core-meaning-body">
@@ -689,65 +759,6 @@ body .site-nav .brand{margin-right:auto;border:0}
 </article>
 </div>
 <p class="self-closing">These reflections offer another dimension to explore as Inner Divine continues to grow. The aim is a practice that feels meaningful and welcoming, whether we are beginning with a single sentence or returning to it every day.</p>
-</section>
-<section class="self-reflections" id="self-reflections" aria-labelledby="self-reflections-heading">
-<div class="self-reflections-heading">
-<p class="page-kicker">A deeper practice of self-honoring</p>
-<h2 id="self-reflections-heading">Self-reflections to honor myself and my soul</h2>
-<p class="self-reflections-invocation"><em>I am the true reflection of the divine and I honor the divine within me</em></p>
-</div>
-<div class="grid-2 self-reflection-grid" aria-label="Ten self-reflections">
-<article class="card self-card self-reflection-card">
-<span class="core-number">1</span>
-<h3>I honor my journey.</h3>
-<p>I acknowledge every experience, every struggle, every sacrifice, and every blessing that has shaped who I am today. I embrace my journey with gratitude, without judgment or regret.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">2</span>
-<h3>I honor the divine within me.</h3>
-<p>Beyond my name, identity, relationships, and worldly roles, I am an expression of universal consciousness. I bow to that sacred presence within myself.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">3</span>
-<h3>I honor the healer within me.</h3>
-<p>As I dedicate myself to the healing and well-being of others, I recognize that my own body, mind, and soul deserve the same compassion, nourishment, and care.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">4</span>
-<h3>I honor my imperfections.</h3>
-<p>I give myself permission to be human, to make mistakes, to feel vulnerable, and to continue learning. I do not need to be perfect to be at peace with myself.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">5</span>
-<h3>I honor my inner silence.</h3>
-<p>Beyond the noise of responsibilities, expectations, and ambitions, there is a sacred space within me. I allow myself to rest in that silence.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">6</span>
-<h3>I honor my Dharma.</h3>
-<p>I am grateful for the opportunity to serve. I shall pursue my purpose with sincerity and dedication, without becoming attached to the fruits of my actions.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">7</span>
-<h3>I honor my boundaries.</h3>
-<p>I can be compassionate without carrying everyone&#39;s burdens. I can serve others without abandoning myself. I give myself permission to rest, rejuvenate, and simply be.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">8</span>
-<h3>I honor the wisdom of my soul.</h3>
-<p>I trust the deeper intelligence that guides my journey. I recognize that not everything needs to be controlled, understood, or resolved immediately.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">9</span>
-<h3>I honor my evolution.</h3>
-<p>I release the need to remain who I have always been. I welcome new dimensions of myself with openness, courage, and curiosity.</p>
-</article>
-<article class="card self-card self-reflection-card">
-<span class="core-number">10</span>
-<h3>I honor my existence beyond my accomplishments.</h3>
-<p>My worth is not determined by my achievements, positions, recognition, or what I do for others. I am worthy simply because I exist.</p>
-</article>
-</div>
 </section>
 </section>
 <section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div id="journeyMeaning" aria-label="Explanation of today's affirmation"></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
