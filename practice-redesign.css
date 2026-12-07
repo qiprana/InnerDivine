@@ -58,3 +58,87 @@
 .affirmation-pager button{padding:8px 12px;font-size:.87rem}
 }
 @media(max-width:400px){.practice-choice-name{font-size:1.22rem}.practice-choice-description{font-size:.84rem}}
+
+/* Daily Practice preview: four equal destinations, with collection themes nested below. */
+#affirmationTabs.mode-switch{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+#affirmationTabs.mode-switch>button.practice-choice{min-height:174px!important;padding:18px 11px!important;gap:9px!important}
+#affirmationTabs.mode-switch>button.practice-choice:nth-child(2){background:#fbf4f7!important}
+#affirmationTabs .practice-choice-icon{width:45px;height:45px;font-size:1.55rem}
+#affirmationTabs .practice-choice-name{font-size:clamp(1.13rem,1.75vw,1.48rem)}
+#affirmationTabs .practice-choice-description{font-size:.91rem;line-height:1.42}
+.collection-chooser{display:flex;justify-content:center;gap:12px;padding:19px 0 1px}
+.collection-chooser[hidden]{display:none!important}
+.collection-chooser button{min-height:45px;min-width:145px;padding:10px 24px;border:1px solid #cbb7c1;border-radius:99px;background:#fffdf9;color:#674c60;cursor:pointer;font:600 1rem Georgia,serif}
+.collection-chooser button[aria-pressed="true"]{background:#76536d;color:#fff;border-color:#76536d}
+.today-affirmation{box-sizing:border-box;max-width:930px;margin:0 auto 40px;padding:clamp(24px,4vw,46px);border:1px solid #e5d5c9;border-radius:23px;text-align:center;background:linear-gradient(135deg,#fff7ef,#fffdf9 48%,#f9f1f5);color:#594459}
+.today-affirmation[hidden]{display:none!important}
+.today-affirmation h2{font:italic 500 clamp(1.8rem,3vw,2.4rem)/1.25 Georgia,serif;color:#604259}
+.today-date,.today-theme{color:#a47b38;font:.9rem/1.5 Georgia,serif}
+.today-reading{margin:24px auto;padding:clamp(24px,4vw,42px);background:#fffdf9;border:1px solid #e3d3c7;border-radius:17px}
+.today-reading h3{font:italic 500 clamp(1.5rem,2.4vw,2rem)/1.3 Georgia,serif;color:#62465b}
+.today-words{font:400 clamp(1.25rem,2.3vw,1.64rem)/1.72 Georgia,serif;color:#51394f}
+.today-actions{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap}
+.today-actions button{padding:13px 24px;border:1px solid #76536d;border-radius:99px;background:#76536d;color:#fff;cursor:pointer;font:600 1rem Georgia,serif}
+.today-note{font:.95rem/1.55 Georgia,serif;color:#806b77;margin:20px 0 0}
+#journeySection .day-rail{max-height:calc(100vh - 110px)}
+#journeySection .day-grid button{font-size:.87rem}
+#journeySection .day-grid button[aria-current="true"]{outline:2px solid #b99554;outline-offset:1px}
+@media(max-width:950px){#affirmationTabs.mode-switch{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){#affirmationTabs.mode-switch>button.practice-choice{min-height:152px!important;padding:12px 9px!important;gap:7px!important}#affirmationTabs .practice-choice-name{font-size:1.15rem}#affirmationTabs .practice-choice-description{font-size:.82rem}.collection-chooser button{min-width:0;flex:1}.today-affirmation{padding:19px 14px}}
+
+.personalize-quick-links{max-width:980px;margin:0 auto 20px;padding:25px 20px 8px;text-align:center}
+.personalize-quick-links h2{font:italic 500 clamp(1.7rem,2.7vw,2.25rem)/1.3 Georgia,serif;color:#604259}
+.personalize-quick-links p{font:1.02rem/1.55 Georgia,serif;color:#75616e}
+.personalize-quick-links a{display:inline-block;margin:9px 6px;padding:10px 16px;border:1px solid #dbc8ce;border-radius:50px;background:#fffdf9;color:#76536d;text-decoration:none}
+#personalizeSection>#personalized-library{max-width:980px;margin:0 auto 30px;scroll-margin-top:145px}
+
+/* Compact, sticky practice navigation: small choices rather than oversized cards. */
+.practice-introduction{max-width:1040px;margin:0 auto 18px;padding:8px 20px;text-align:center;color:#60465b}
+.practice-introduction h2{margin:4px 0 8px;font:italic 500 clamp(1.7rem,2.9vw,2.35rem)/1.24 Georgia,"Times New Roman",serif;color:#5b4056}
+.practice-introduction .practice-choice-intro{margin:0 auto;max-width:700px;font-size:1.03rem;line-height:1.55}
+nav.practice-choice-panel{box-sizing:border-box;position:sticky!important;top:var(--innerdivine-header-height,76px)!important;z-index:55!important;max-width:1230px!important;width:calc(100% - 24px)!important;margin:0 auto 22px!important;padding:8px!important;background:rgba(255,250,247,.97)!important;border:1px solid #e5d5c9!important;border-radius:17px!important;box-shadow:0 6px 22px rgba(72,48,62,.075)!important;backdrop-filter:blur(14px)}
+#affirmationTabs.mode-switch{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;max-width:none!important;margin:0!important;padding:0!important;position:static!important;isolation:auto!important;overflow:visible!important;box-shadow:none!important;border:0!important;background:transparent!important}
+#affirmationTabs.mode-switch>button.practice-choice{box-sizing:border-box;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:56px!important;min-width:0!important;margin:0!important;padding:9px 12px!important;border-radius:12px!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;cursor:pointer;white-space:nowrap!important;text-align:center}
+#affirmationTabs.mode-switch>button.practice-choice:nth-child(2){background:transparent!important}
+#affirmationTabs.mode-switch>button.practice-choice:hover{background:#f3e8e7!important;border-color:#dfcdd1!important}
+#affirmationTabs.mode-switch>button.practice-choice[aria-selected="true"],#affirmationTabs.mode-switch>button.practice-choice:nth-child(2)[aria-selected="true"]{background:#76536d!important;border:1px solid #76536d!important;box-shadow:none!important;color:#fff!important}
+#affirmationTabs.mode-switch .practice-choice-icon{flex:none;display:grid!important;place-items:center;width:29px!important;height:29px!important;border-radius:50%!important;background:#f3e7d3!important;color:#a17d3d!important;font:500 1.13rem/1 Georgia,serif!important}
+#affirmationTabs.mode-switch .practice-choice-name{font:600 clamp(.94rem,1.25vw,1.08rem)/1.25 Georgia,"Times New Roman",serif!important;font-style:normal!important;letter-spacing:0!important;color:#61465b!important;white-space:nowrap!important}
+#affirmationTabs.mode-switch>button.practice-choice[aria-selected="true"] .practice-choice-name{color:#fff!important}
+#affirmationTabs.mode-switch>button.practice-choice[aria-selected="true"] .practice-choice-icon{background:rgba(255,255,255,.17)!important;color:#f4dfae!important}
+#affirmationTabs.mode-switch .practice-choice-description{display:none!important}
+#affirmationTabs.mode-switch>button.practice-choice:focus-visible,.collection-chooser button:focus-visible{outline:3px solid #ba975b!important;outline-offset:2px}
+.collection-chooser{margin:2px auto 23px;max-width:840px;padding:5px 10px 10px}
+.collection-chooser button{min-height:43px;padding:10px 24px}
+#todaySection,#journeySection,#coreSection,#selfSection,#customSection,#personalizeSection,#personalized-library,.focus-library-grid{scroll-margin-top:calc(var(--innerdivine-header-height,76px) + 94px)!important}
+.personalize-bridge{max-width:810px;margin:10px auto 32px;padding:32px 26px;border:1px solid #e3d3c7;border-radius:20px;background:#fffaf5;text-align:center}
+.personalize-bridge[hidden]{display:none!important}
+.personalize-bridge h2{font:italic 500 clamp(1.7rem,3vw,2.25rem)/1.3 Georgia,serif;color:#60445b}
+.personalize-bridge p{color:#735d6b;line-height:1.6}
+.personalize-go{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:100px;background:#76536d;color:#fff;text-decoration:none;font:600 1rem Georgia,serif}
+.core-library-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;max-width:830px;margin:22px auto 18px;padding:0 0 20px;border-bottom:1px solid #e7d6cc}
+.core-library-title{flex:1;min-width:230px}
+.core-library-title .page-kicker{margin:0 0 9px!important;font:600 .78rem/1.4 Georgia,serif!important;letter-spacing:.12em!important;color:#a47c3a}
+#coreSection .core-cards-section .core-library-toolbar h2{margin:0 0 5px!important;font:italic 500 clamp(1.65rem,2.45vw,2.12rem)/1.25 Georgia,serif!important;text-align:left;color:#5c4056}
+.core-library-title .core-library-caption{margin:0;color:#806b77;font:400 .98rem/1.45 Georgia,serif}
+.core-library-toolbar .library-jump{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:6px;max-width:340px;width:min(100%,340px);margin:0!important}
+.core-library-toolbar .library-jump label{font:600 .86rem/1.3 Georgia,serif;color:#76536d}
+.core-library-toolbar .library-jump select{box-sizing:border-box;width:100%;max-width:none;min-height:45px;padding:10px 15px;border:1px solid #cbb7c2;border-radius:12px;background:#fffdf9;color:#52394f;font:500 1rem/1.3 Georgia,serif}
+.core-library-toolbar .library-jump select:focus-visible{outline:3px solid #b99554;outline-offset:2px}
+@media(max-width:850px){
+ nav.practice-choice-panel{width:calc(100% - 12px)!important;padding:6px!important}
+ #affirmationTabs.mode-switch{grid-template-columns:repeat(4,minmax(143px,1fr))!important;overflow-x:auto!important;scrollbar-width:thin;overscroll-behavior-x:contain}
+ #affirmationTabs.mode-switch>button.practice-choice{min-height:53px!important;padding:8px 10px!important}
+ #affirmationTabs.mode-switch .practice-choice-name{font-size:.97rem!important}
+}
+@media(max-width:600px){
+ .practice-introduction{padding:8px 12px;margin-bottom:12px}
+ .practice-introduction h2{font-size:1.75rem}
+ .practice-introduction .practice-choice-intro{font-size:.94rem}
+ #affirmationTabs.mode-switch{grid-template-columns:repeat(4,minmax(130px,1fr))!important;gap:4px!important}
+ #affirmationTabs.mode-switch>button.practice-choice{gap:5px!important;padding:7px 8px!important;min-height:49px!important}
+ #affirmationTabs.mode-switch .practice-choice-icon{width:24px!important;height:24px!important;font-size:1rem!important}
+ #affirmationTabs.mode-switch .practice-choice-name{font-size:.89rem!important}
+ .core-library-toolbar{align-items:stretch;gap:16px}
+ .core-library-toolbar .library-jump{width:100%;max-width:none}
+}

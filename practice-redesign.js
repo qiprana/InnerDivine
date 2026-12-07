@@ -60,7 +60,24 @@
       select.appendChild(option);
     });
     jump.append(label,select);
-    grid.before(jump);
+    if(i===0){
+      const header=document.createElement('header');
+      header.className='core-library-toolbar';
+      const left=document.createElement('div');
+      left.className='core-library-title';
+      const kicker=root.querySelector(':scope > .page-kicker');
+      const heading=root.querySelector(':scope > h2');
+      if(kicker){kicker.textContent='SEVEN FOUNDATIONAL AFFIRMATIONS';left.appendChild(kicker);}
+      if(heading){heading.textContent='Universal Affirmations';left.appendChild(heading);}
+      const hint=document.createElement('p');
+      hint.className='core-library-caption';
+      hint.textContent='Choose one affirmation to read and reflect on.';
+      left.appendChild(hint);
+      header.append(left,jump);
+      grid.before(header);
+    }else{
+      grid.before(jump);
+    }
     const pager=document.createElement('nav');pager.className='affirmation-pager';pager.setAttribute('aria-label',group.label+' navigation');
     const count=document.createElement('span');count.className='affirmation-page-count';count.setAttribute('aria-live','polite');
     const previous=document.createElement('button');previous.type='button';previous.textContent='← Previous';previous.setAttribute('aria-controls',grid.id);

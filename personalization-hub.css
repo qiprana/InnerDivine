@@ -1,0 +1,74 @@
+/* Personalize: creation first, examples and the explanatory guide below.
+   All content, data and examples are reused from the existing preview. */
+.personalization-shortcuts{position:relative;display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-width:1120px;margin:5px auto 20px;padding:12px!important;border-radius:18px;background:rgba(255,250,245,.93);border:1px solid #e8d8cd}
+.personalization-shortcuts a{display:inline-flex!important;align-items:center;justify-content:center;min-height:42px;padding:9px 16px!important;border-radius:100px!important;background:#fffdfb;border:1px solid #dbc8ce!important;color:#61455b;text-decoration:none;font:600 .97rem/1.3 Georgia,serif}
+.personalization-shortcuts a:first-child{background:#76536d;color:white;border-color:#76536d!important}
+.personalization-shortcuts a:hover{border-color:#b99554!important}
+.personalize-hub{max-width:1140px;margin:0 auto 35px}
+.personalize-hub>[id]{scroll-margin-top:125px}
+.personalize-hub .pa-writing-helper{margin-top:14px!important}
+.personalize-hub .pa-writing-helper h2{font-size:clamp(1.72rem,3vw,2.35rem)!important}
+.personalize-hub .personalized-library{max-width:1120px;margin:14px auto 32px}
+.personalize-hub .personalized-library h2{font:italic 500 clamp(1.5rem,2.6vw,2.05rem)/1.35 Georgia,serif;color:#60445b}
+.personalize-hub #custom-examples{padding:clamp(20px,3vw,36px);border:1px solid #e7d7cc;border-radius:22px;background:#fffaf5}
+.personalize-hub #custom-examples .page-kicker{color:#a47b38;letter-spacing:.1em}
+.personalize-hub #custom-examples h2{font:italic 500 clamp(1.6rem,2.8vw,2.25rem)/1.3 Georgia,serif;color:#60445b}
+.personalize-hub .personalized-examples .template-grid{align-items:start}
+.personalize-hub .personalized-examples .template-card{align-self:start;min-height:0}
+.personalize-hub #custom-examples .template-card details{margin-top:12px}
+.personalize-hub .personalized-examples .template-card details .core-meaning-plain{padding:0;border:0;background:transparent}
+.personalize-hub .pa-template-use{margin-top:11px;border:1px solid #c7a77b;border-radius:100px;background:#fff9f0;color:#624a5d;padding:9px 13px;font:600 .91rem Georgia,serif;cursor:pointer}
+.personalize-hub .pa-template-use:focus-visible{outline:2px solid #b78d4f;outline-offset:3px}
+#personalizeHub .pa-writing-helper h2{text-align:left}
+#personalizeHub .pa-writing-helper .pa-helper-intro{text-align:left}
+.custom-page main{max-width:unset}
+@media(max-width:650px){.personalization-shortcuts{justify-content:flex-start;gap:6px;padding:9px!important}.personalization-shortcuts a{font-size:.87rem;padding:8px 11px!important}.personalize-hub #custom-examples{padding:17px 13px}.personalize-hub .template-grid{grid-template-columns:1fr}}
+
+#personalizeHub .pa-writing-helper{max-width:1120px;margin:22px auto 30px;padding:clamp(20px,3.1vw,37px);border:1px solid #e5d3c8;border-radius:23px;background:#fffaf5;color:#593f52;box-shadow:0 4px 15px rgba(75,48,64,.04)}
+#personalizeHub .pa-writing-helper .page-kicker{font:700 .77rem/1.4 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#a48244;margin:0 0 7px}
+#personalizeHub .pa-writing-helper h2{font:italic 500 clamp(1.55rem,3vw,2.15rem)/1.22 Georgia,serif;color:#5f4157;margin:4px 0 10px}
+#personalizeHub .pa-helper-intro{max-width:890px;font:400 1.04rem/1.63 Georgia,serif;color:#75606d;margin:0 0 17px}
+#personalizeHub .pa-helper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:18px 0}
+#personalizeHub .pa-helper-grid>label{display:flex;flex-direction:column;gap:8px;min-width:0;padding:17px;border:1px solid #e7d8ce;border-radius:15px;background:#fffdf9;color:#674b5c}
+#personalizeHub .pa-helper-grid strong{font:600 1.07rem/1.3 Georgia,serif}
+#personalizeHub .pa-helper-grid small{font:400 .87rem/1.45 Georgia,serif;color:#84717b;min-height:2.7em}
+#personalizeHub .pa-writing-helper input,#personalizeHub .pa-writing-helper textarea{display:block;box-sizing:border-box;width:100%;border:1px solid #d9c6cf;border-radius:10px;background:#fff;color:#52394d;padding:11px 13px;min-height:46px;font:400 1rem/1.48 Georgia,serif;resize:vertical}
+#personalizeHub .pa-helper-btn{display:inline-block;min-height:43px;padding:10px 18px;border:1px solid #79576e;border-radius:50px;background:#76536d;color:#fff;font:600 .95rem/1.45 Georgia,serif;cursor:pointer}
+#personalizeHub .pa-helper-feedback{min-height:1.2em!important;margin:10px 0 0!important;color:#53745e!important}
+#personalizeHub .pa-context-next{margin:16px 0 0;padding:13px 0 0;border-top:1px solid #e6d5cc}#personalizeHub .pa-context-next>p:first-child{margin:0 0 14px;color:#806b79;line-height:1.55}
+#personalizeHub .pa-template-use{margin-top:11px;border:1px solid #c7a77b;border-radius:100px;background:#fff9f0;color:#624a5d;padding:9px 13px;font:600 .88rem Georgia,serif;cursor:pointer}
+#personalizeHub .pa-helper-btn:focus-visible,#personalizeHub .pa-template-use:focus-visible{outline:2px solid #b78d4f;outline-offset:3px}
+@media(max-width:900px){#personalizeHub .pa-helper-grid{grid-template-columns:1fr}#personalizeHub .pa-helper-grid small{min-height:0}#personalizeHub .pa-writing-helper{padding:19px}}
+
+
+/* Keep every card in its own grid cell while its explanation opens.
+   Other cards stay compact without stretching to match its height. */
+.core-cards-section .grid-2,
+#customSection .grid-2{align-items:start}
+.core-cards-section .grid-2>.card,
+#customSection .grid-2>.card{min-height:0;align-self:start}
+.core-meaning{scroll-margin-top:105px}
+
+/* Short, optional explanations for all 17 affirmations; leave the original text and players untouched. */
+.core-meaning{box-sizing:border-box;width:100%;margin:13px 0 0;padding:0;border-top:1px solid #e8d7cd;color:#594356;text-align:left}
+.core-meaning summary{cursor:pointer;padding:13px 2px 7px;color:#74516d;font:600 .98rem/1.45 Georgia,"Times New Roman",serif}
+.core-meaning summary:hover{text-decoration:underline;text-decoration-color:#c39b57;text-underline-offset:4px}
+.core-meaning summary:focus-visible{outline:2px solid #b58b3d;outline-offset:3px}
+.core-meaning .core-meaning-body{padding:4px 2px 12px}
+.core-meaning .core-meaning-plain{margin:4px 0 13px!important;color:#533e50;font:400 .98rem/1.55 Georgia,"Times New Roman",serif!important}
+.core-meaning dl{display:grid;gap:10px;margin:0;padding:0}
+.core-meaning dl>div{padding:0 0 9px;border-bottom:1px solid #eadfd6}
+.core-meaning dt{margin:0 0 2px;color:#73526b;font:600 .95rem/1.4 Georgia,"Times New Roman",serif}
+.core-meaning dd{margin:0;color:#665564;font:400 .94rem/1.53 Georgia,"Times New Roman",serif}
+#journeyMeaning{box-sizing:border-box;width:100%;max-width:850px;margin:0 auto 15px}
+#journeyMeaning[hidden]{display:none}
+#journeyMeaning .core-meaning{margin-top:0;padding:0 14px 8px;border:1px solid #e7d5c6;border-radius:13px;background:#fffaf5}
+#journeyMeaning .core-meaning summary{padding:13px 3px}
+/* Personalized examples also expand inside the original card and column. */
+#personalizedExamples .template-grid{align-items:start}
+#personalizedExamples .template-grid>.template-card{align-self:start;min-height:0}
+#personalizedExamples .template-card>.core-meaning{margin:10px 0 17px}
+#personalizedExamples .template-card>.core-meaning .core-meaning-plain{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#personalizedExamples .template-card>.core-meaning summary{padding:11px 2px 8px}
+#personalizedExamples .template-card>.core-meaning dl{margin-bottom:5px}
+
