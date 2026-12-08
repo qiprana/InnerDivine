@@ -5,7 +5,8 @@ const $=id=>document.getElementById(id);
 const STORE={journey:'innerDivine21DayJourneyV3',legacy:'innerDivine30DayJourneyV2',history:'innerDivineJourneyHistoryV1',log:'innerDivinePracticeLogV1',notes:'innerDivineNotesV1',favorites:'innerDivineFavoritesV1',personal:'innerdivine.personalizedAffirmations.v1'};
 const DAY_COUNT=21;
 const TOPICS=[
- {id:'universal',name:'Universal Affirmations'},
+ {id:'universal',name:'Gratitude Affirmations'},
+ {id:'self',name:'Self-Affirmations'},
  {id:'all',name:'All Affirmations'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
  {id:'love',name:'Love & Relationships',test:/love|kind|relationship|friend|family|dignity|respect|compassion|care|heart/i},
@@ -16,6 +17,7 @@ const TOPICS=[
 ];
 const pool=Array.isArray(AFFIRMATION_POOL)?AFFIRMATION_POOL:[];
 const withinCards=[...document.querySelectorAll('#selfSection .self-theme-card')];
+const selfAffirmationTexts=new Set(withinCards.map(card=>card.querySelector('.self-affirmation-text')?.textContent?.trim()).filter(Boolean));
 withinCards.forEach(card=>{
  const title=card.querySelector('h3')?.textContent?.trim();
  const affirmation=card.querySelector('.self-affirmation-text')?.textContent?.trim();
@@ -25,7 +27,7 @@ pool.forEach(item=>{
  if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}
 });
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
-pool.forEach((item,i)=>{item.id='aff-'+hash(item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7)item.tags.unshift('universal');});
+pool.forEach((item,i)=>{item.id='aff-'+hash(item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7)item.tags.unshift('universal');if(selfAffirmationTexts.has(item.affirmation))item.tags.unshift('self');});
 const byId=new Map(pool.map(item=>[item.id,item]));
 function safeGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(error){return fallback;}}
 function safeSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(error){alert('This browser could not save your changes. Check available storage or private browsing settings.');return false;}}
@@ -377,10 +379,16 @@ function filteredItems(){
  return items.filter(item=>(selectedTopic==='all'||topicFor(item).includes(selectedTopic))&&(!q||(item.title+' '+item.affirmation).toLocaleLowerCase().includes(q)));
 }
 function renderExploreList(){
- const featured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
- $('universalFeature').hidden=!featured;
- $('exploreWorkspace').hidden=featured;
- if(featured){$('exploreMatchCount').textContent='Seven foundational affirmations';$('exploreReader').hidden=true;return;}
+ const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
+ const selfFeatured=selectedTopic==='self'&&favoriteFilter==='all'&&!search;
+ $('universalFeature').hidden=!gratitudeFeatured;
+ $('selfFeature').hidden=!selfFeatured;
+ $('exploreWorkspace').hidden=gratitudeFeatured||selfFeatured;
+ if(gratitudeFeatured||selfFeatured){
+  $('exploreMatchCount').textContent=gratitudeFeatured?'7 Gratitude Affirmations':withinCards.length+' Self-Affirmations and reflections';
+  $('exploreReader').hidden=true;
+  return;
+ }
  const items=filteredItems();$('exploreMatchCount').textContent=items.length+' affirmations';
  const list=$('exploreResults');list.replaceChildren();
  if(!items.length){list.append($node('p','explore-empty','No matches. Try a different theme or search.'));$('exploreReader').hidden=true;return;}
@@ -409,7 +417,7 @@ function renderExploreReader(){
  $('exploreFavoritePanel').hidden=true;$('exploreNotesPanel').hidden=true;
  refreshAffirmationButtons();
 }
-$('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(search&&selectedTopic==='universal'){selectedTopic='all';renderTopics();}renderExploreList();});
+$('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(search&&(selectedTopic==='universal'||selectedTopic==='self')){selectedTopic='all';renderTopics();}renderExploreList();});
 
 
 bindAffirmationActions('explore',()=>getItem(selectedExploreId));
@@ -531,10 +539,12 @@ function decorateLibraryCards(){
   practiced.textContent=isPracticedOutsideJourney(item.id)?'✓ Practiced today':'✓ Mark Practiced';
  });
 }
-const feature=$('universalFeature'),reference=$('exploreReferenceLibrary');
-const universal=$('coreSection');
-if(universal){universal.hidden=false;feature.append(universal);}
-['customSection','selfSection'].forEach(id=>{const section=$(id);if(section){section.hidden=false;reference.append(section);}});
+const feature=$('universalFeature'),selfFeature=$('selfFeature'),reference=$('exploreReferenceLibrary');
+const gratitude=$('coreSection'),selfCollection=$('selfSection');
+if(gratitude){gratitude.hidden=false;feature.append(gratitude);}
+if(selfCollection){selfCollection.hidden=false;selfFeature.append(selfCollection);}
+const additional=$('customSection');
+if(additional){additional.hidden=false;reference.append(additional);}
 const olderLink=universal?.querySelector('.core-afterword a[href="#more-around-heading"]');
 if(olderLink)olderLink.addEventListener('click',event=>{
  event.preventDefault();selectedTopic='all';favoriteFilter='all';renderTopics();renderFavoriteFilters();renderExploreList();
