@@ -198,7 +198,7 @@ function bindAffirmationActions(prefix,getCurrent){
 function renderJourney(){
  const item=pool[journey.sequence[selectedDay-1]];if(!item)return;
  saveJourney();
- $('journeyDayLabel').textContent='DAY '+String(selectedDay).padStart(2,'0')+' OF 21 · '+(item.within?'SELF REFLECTION':'UNIVERSAL PRACTICE');
+ $('journeyDayLabel').textContent='Day '+selectedDay+' of 21 · '+(item.within?'Reflection':'Affirmation')+' · '+item.title;
  $('journeyDayTitle').textContent=item.title;
  $('journeyWords').textContent=item.affirmation;
  $('journeyComplete').textContent=journey.completed[selectedDay]?'✓ Practiced · Undo':'✓ Mark Practiced';
@@ -206,14 +206,15 @@ function renderJourney(){
  $('journeyNext').disabled=selectedDay===DAY_COUNT;
  $('journeyPrevious').disabled=selectedDay===1;
  const count=Object.keys(journey.completed).length;
- $('journeyCount').textContent=count+' of 21 days completed';
+ $('journeyCount').textContent=count+' of 21 days complete';
+ $('journeyProgress').parentElement.setAttribute('aria-valuenow',String(count));
  $('journeyProgress').style.width=(count/DAY_COUNT*100)+'%';
  const list=$('journeyDayList');list.replaceChildren();
  for(let i=0;i<DAY_COUNT;i++){
-  const x=pool[journey.sequence[i]],n=i+1,button=$node('button','journey-day-button');
+  const x=pool[journey.sequence[i]],n=i+1,button=$node('button','journey-day-button day-btn');
   button.type='button';button.dataset.day=String(n);button.setAttribute('aria-current',String(n===selectedDay));
-  if(journey.completed[n])button.classList.add('is-complete');
-  button.append($node('span','journey-index',String(n).padStart(2,'0')),$node('span','journey-list-title',x.title),$node('span','journey-list-done',journey.completed[n]?'✓':''));
+  if(journey.completed[n])button.classList.add('is-complete','done');
+  button.append($node('span','journey-index day-no',String(n)),$node('span','journey-list-title',x.title),$node('span','journey-list-done',journey.completed[n]?'✓':''));
   button.addEventListener('click',()=>{selectedDay=n;renderJourney();if(innerWidth<770){$('journeySidebar').classList.remove('is-open');$('journeySidebarToggle').setAttribute('aria-expanded','false');$('journeyReader').scrollIntoView({behavior:'smooth',block:'start'});}});
   list.append(button);
  }
