@@ -496,3 +496,15 @@ body:not(.id-ready) #coreSection,body:not(.id-ready) #selfSection,body:not(.id-r
 .innerdivine-card-actions>button[aria-pressed="true"]{color:#99526e;background:#faeff3}
 .innerdivine-card-actions>.favorite-editor,.innerdivine-card-actions>.reflection-panel{width:100%;flex:0 0 100%;margin-top:5px}
 @media(max-width:700px){.favorites-manage-toggle{justify-self:start;padding-left:3px}.favorite-manager-row{gap:6px}}
+
+/* The longer tab title stays fully readable without spilling into the content. */
+@media(max-width:700px){
+ body #affirmationTabs.practice-choice-inner{min-height:67px!important}
+ body #affirmationTabs.practice-choice-inner>button{
+  min-height:67px!important;line-height:1.25!important;
+  padding:10px 5px 9px!important;white-space:normal!important;
+ }
+}
+@media(max-width:420px){
+ body #affirmationTabs.practice-choice-inner>button{font-size:.81rem!important;letter-spacing:-.01em}
+}
