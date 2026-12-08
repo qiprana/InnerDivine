@@ -1120,6 +1120,7 @@ body #personalWorkspace #personalizedKeyIdea .action-flow span{font-size:.94rem!
 body #personalWorkspace #personalizedKeyIdea .callout{background:none!important;border:0!important;border-top:1px solid #e2cfb8!important;padding:9px 0 0!important;margin:10px 0 0!important;font-size:.9rem!important;line-height:1.45!important}
 @media(max-width:600px){body #personalWorkspace #personalCreatePanel #personalizedKeyIdea{padding:12px!important}body #personalWorkspace #personalizedKeyIdea .action-flow{gap:6px!important}}
 </style>
+<style id="combined-intention-prompts">#personalCreatePanel .pa-step-examples{font:400 .92rem/1.55 Georgia,serif;color:#76536d;margin:4px 0 9px}#personalCreatePanel .pa-step-examples strong{color:#62415c}#personalCreatePanel .pa-combined-context input[type=hidden]{display:none!important}</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1373,9 +1374,11 @@ body #personalWorkspace #personalizedKeyIdea .callout{background:none!important;
 <details class="pa-context-details" data-pa-context open>
 <summary>Reflect on your situation, intention and action (optional)</summary>
 <div class="pa-numbered-step"><h3><span>1</span> Situation</h3><label for="personalized-situation">What is happening? <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label></div>
-<div class="pa-numbered-step"><h3><span>2</span> Needed quality or action</h3><p class="pa-step-prompt">What would actually help?</p><div class="pa-context-inputs">
-<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
-<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
+<div class="pa-numbered-step"><h3><span>2</span> Needed quality or action</h3><p class="pa-step-prompt">What would actually help?</p><div class="pa-combined-context">
+<label for="personalized-intention">My intention and meaningful actions</label>
+<p class="pa-step-examples" id="pa-intention-prompts"><strong>Consider:</strong> What quality can I cultivate? How can I respond differently? What small step can I take today?<br><strong>For example:</strong> Patience, perseverance, staying present, taking one step at a time, listening with care, or asking for help.</p>
+<textarea id="personalized-intention" data-pa-intention data-combined="true" aria-describedby="pa-intention-prompts" rows="3" maxlength="6000" placeholder="I want to cultivate... I can put this into practice by... (optional)"></textarea>
+<input type="hidden" id="personalized-action" data-pa-action>
 </div></div>
 <p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
 </details>
@@ -1727,7 +1730,7 @@ const core=player('core');})();
 })();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
-<script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
+<script src="personalized-affirmations-library.js?v=20261208combined" defer></script>
 <script src="innerdivine-practice-v4.js?v=20261208embody" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
@@ -1752,6 +1755,7 @@ const core=player('core');})();
      if(typeof data[name]==='string')incoming[name]=data[name].trim().slice(0,name==='text'?10000:3000);
    });
    if(!incoming.intention&&typeof data.quality==='string')incoming.intention=data.quality.trim().slice(0,3000);
+   if(fields.intention?.dataset.combined==='true'&&incoming.action){incoming.intention=[incoming.intention,incoming.action].filter(Boolean).join('\n');delete incoming.action;}
    const clash=Object.keys(incoming).some(function(name){
      return incoming[name]&&fields[name].value.trim()&&fields[name].value.trim()!==incoming[name];
    });
