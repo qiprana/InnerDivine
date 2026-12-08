@@ -545,7 +545,7 @@ if(gratitude){gratitude.hidden=false;feature.append(gratitude);}
 if(selfCollection){selfCollection.hidden=false;selfFeature.append(selfCollection);}
 const additional=$('customSection');
 if(additional){additional.hidden=false;reference.append(additional);}
-const olderLink=universal?.querySelector('.core-afterword a[href="#more-around-heading"]');
+const olderLink=gratitude?.querySelector('.core-afterword a[href="#more-around-heading"]');
 if(olderLink)olderLink.addEventListener('click',event=>{
  event.preventDefault();selectedTopic='all';favoriteFilter='all';renderTopics();renderFavoriteFilters();renderExploreList();
  $('exploreWorkspace').scrollIntoView({behavior:'smooth',block:'start'});
