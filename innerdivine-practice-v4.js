@@ -857,7 +857,7 @@ function setupContemplations(){
  const drafts=new Map();
  function questionCard(host,item){
   const om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  const title=$node('h3','',item.title),button=$node('button','reflection-save','Reflect'),panel=$node('div','reflection-panel'),count=$node('span','reflection-subtitle');
+  const heading=$node('h3','contemplation-title',item.shortTitle),title=$node('p','contemplation-question',item.title),button=$node('button','reflection-save','Reflect'),panel=$node('div','reflection-panel'),count=$node('span','reflection-subtitle');
   const update=()=>{const n=countNotes(item.id);count.textContent=n?n+' saved reflection'+(n===1?'':'s'):'';};
   const row=$node('div','contemplation-actions');row.append(button,count);
   button.type='button';button.setAttribute('aria-expanded','false');panel.hidden=true;
@@ -865,7 +865,7 @@ function setupContemplations(){
    if(!panel.firstChild){renderNotesPanel(panel,item);const field=panel.querySelector('textarea');if(field){field.value=drafts.get(item.id)||'';field.addEventListener('input',()=>drafts.set(item.id,field.value));}panel.addEventListener('click',()=>queueMicrotask(()=>{if(field)drafts.set(item.id,field.value);update();}));}
   }
   button.addEventListener('click',()=>{panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));button.textContent=panel.hidden?'Reflect':'Close reflection';if(!panel.hidden)openEditor();update();});
-  update();host.append(om,title,row,panel);
+  update();host.append(om,heading,title,row,panel);
  }
  function renderReader(){reader.replaceChildren();questionCard(reader,questions[selected]);[...results.children].forEach((button,i)=>button.setAttribute('aria-current',String(i===selected)));}
  function render(){
