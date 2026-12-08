@@ -1158,6 +1158,15 @@ body #personalWorkspace #personalCreatePanel #personalized-library{padding:clamp
 #personalCreatePanel .personalized-form-actions [data-pa-save]{background:#76536d;color:#fff;border:1px solid #76536d;border-radius:999px;padding:10px 24px;font:500 1rem/1.4 Georgia,serif}
 @media(max-width:600px){#personalCreatePanel .pa-numbered-step{padding:12px!important}#personalCreatePanel .pa-create-heading{margin-bottom:12px}}
 </style>
+<style id="simplified-intention-step">
+#personalCreatePanel .pa-numbered-step .pa-main-question{font:500 1.12rem/1.4 Georgia,serif!important;margin:0 0 6px!important}
+#personalCreatePanel .pa-gentle-prompts{display:flex;flex-wrap:wrap;gap:4px 0;margin:0 0 10px;color:#76536d;font:400 .9rem/1.5 Georgia,serif}
+#personalCreatePanel .pa-gentle-prompts span:not(:last-child)::after{content:" · ";color:#ad884b;white-space:pre;padding:0 6px}
+#personalCreatePanel .pa-prompt-help{margin:8px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#personalCreatePanel .pa-prompt-help>summary{display:list-item!important;cursor:pointer;color:#76536d;font:400 .9rem/1.5 Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+#personalCreatePanel .pa-prompt-help p{font:400 .92rem/1.55 Georgia,serif;color:#62415c;margin:7px 0 0}
+#personalCreatePanel .pa-prompt-help:not([open])>p{display:none}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1412,10 +1421,10 @@ body #personalWorkspace #personalCreatePanel #personalized-library{padding:clamp
 <summary>Reflect on your situation, intention and action (optional)</summary>
 <div class="pa-numbered-step"><h3><span>1</span> Situation</h3><label for="personalized-situation">What is happening in my life right now? <small class="pa-optional">(optional)</small></label><textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="A situation, a feeling, a challenge or something I wish to nurture..."></textarea></div>
 <div class="pa-numbered-step"><h3><span>2</span> Needed quality or action</h3><div class="pa-combined-context">
-<label for="personalized-intention">What would actually help? <small class="pa-optional">(optional)</small></label>
-<p class="pa-step-examples" id="pa-intention-prompts"><strong>Consider:</strong> What quality can I cultivate? How can I respond differently? What small step can I take today?<br><strong>For example:</strong> Patience, perseverance, staying present, taking one step at a time, listening with care, or asking for help.</p>
-<div class="example-ask"><strong>ASK · Example: Studies</strong><p>What would help me do better? Focus? Concentration? Consistent practice? Asking for help when I need it?</p></div>
-<textarea id="personalized-intention" data-pa-intention data-combined="true" aria-describedby="pa-intention-prompts" rows="3" maxlength="6000" placeholder="My intention, the qualities I wish to cultivate, and the actions I can take..."></textarea>
+<label for="personalized-intention" class="pa-main-question">What would actually help? <small class="pa-optional">(optional)</small></label>
+<div id="pa-intention-prompts" class="pa-gentle-prompts"><span>What quality can I cultivate?</span><span>How can I respond differently?</span><span>What small step can I take?</span></div>
+<textarea id="personalized-intention" data-pa-intention data-combined="true" aria-describedby="pa-intention-prompts" rows="3" maxlength="6000" placeholder="Write your thoughts, intentions or actions here..."></textarea>
+<details class="pa-prompt-help"><summary>Need inspiration? See examples</summary><p>Patience, perseverance, staying present, taking one step at a time, listening with care, or asking for help.</p><p><strong>ASK · Studies:</strong> What would help me do better? Focus? Concentration? Consistent practice? Asking for help when I need it?</p></details>
 <input type="hidden" id="personalized-action" data-pa-action>
 </div></div>
 
