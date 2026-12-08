@@ -216,7 +216,8 @@
       }
       clearEditor();
       render();
-      status("Saved in this browser on this device.", false);
+      status("Saved privately on this device.", false);
+      setTimeout(function () { if (feedback.textContent === "Saved privately on this device.") status("", false); }, 4500);
       document.dispatchEvent(new CustomEvent("innerdivine:personal-saved", { detail: { source: "editor" } }));
     });
     cancelButton.addEventListener("click", function () {
