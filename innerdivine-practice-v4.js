@@ -462,7 +462,7 @@ function switchView(name,hash=true,scroll=false){
  });
  $('personalWorkspace').hidden=!(mode==='my'||mode==='create');
  $('mySection').hidden=mode!=='my';$('createSection').hidden=mode!=='create';
- $('exploreLegacyMount').hidden=mode!=='explore';
+
  if(mode==='explore'){renderFavoriteFilters();renderExploreList();}
  if(mode==='my')decoratePersonalItems();
  if(hash)history.replaceState(null,'',location.pathname+'#'+(mode==='create'?'write':mode));
