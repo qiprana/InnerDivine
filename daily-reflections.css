@@ -45,3 +45,55 @@
 .dr-prompt-form label{color:#62415c}
 .dr-tabs button{flex:1;max-width:330px}
 @media(max-width:760px){#drJourneyTitles{display:flex;overflow:auto}.dr-tabs{gap:3px}.dr-tabs button{padding:9px 4px;font-size:.9rem}}
+
+/* Match the compact affirmation workspace without importing its behavior. */
+#dailyReflections{max-width:1440px;width:100%;box-sizing:border-box;padding:12px clamp(12px,2vw,26px) 32px}
+#dailyReflections .dr-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 14px;background:#fffaf5;border:1px solid #e2cfb8;border-radius:12px;overflow:hidden}
+#dailyReflections .dr-tabs button{max-width:none;width:100%;min-height:48px;padding:10px 8px;border-radius:0;border-bottom:3px solid transparent;font:500 1.05rem/1.4 Georgia,serif}
+#dailyReflections .dr-tabs button[aria-pressed=true]{background:#f3e8ef;color:#50324c;border-bottom-color:#c39b57;font-weight:700}
+#dailyReflections .dr-toolbar{margin:12px 0 8px}
+#dailyReflections .dr-views{display:inline-flex;align-items:center;gap:2px;padding:3px;background:#fffaf5;border:1px solid #dfccd5;border-radius:9px}
+#dailyReflections .dr-views button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:36px;padding:0;border:0;border-radius:5px;background:transparent;color:#76536d}
+#dailyReflections .dr-views button[aria-pressed=true]{background:#76536d;color:white}
+#dailyReflections .dr-workspace{grid-template-columns:minmax(220px,27%) minmax(0,1fr);gap:16px;align-items:start}
+#drJourneyRail,#dailyReflections #drTitles{box-sizing:border-box;padding:16px;background:#fffaf5;border:1px solid #e2cfb8;border-radius:18px}
+#drJourneyRail h3{font:500 1.2rem/1.4 Georgia,serif;color:#62415c;margin:0 0 6px}
+#drJourneyCount{font:.92rem/1.4 Georgia,serif;color:#76536d;margin-bottom:12px}
+#drProgressTrack{height:7px;background:#e8dce1;border-radius:99px;overflow:hidden;margin-bottom:14px}
+#drProgressFill{width:0;height:100%;background:linear-gradient(90deg,#c39b57,#76536d);border-radius:99px}
+#dailyReflections #drJourneyTitles{display:grid;gap:5px;padding:0;background:transparent;border:0;border-radius:0}
+#dailyReflections .dr-title{width:100%;min-height:44px;padding:12px 14px;border:2px solid transparent;border-radius:10px;color:#62415c;text-align:left;background:transparent}
+#dailyReflections .dr-title[aria-current=true]{background:#efe4ed;border-color:#bf9648;color:#50324c;font-weight:700;box-shadow:inset 0 0 0 1px #fffaf5}
+#dailyReflections .dr-card{position:relative;box-sizing:border-box;min-width:0;padding:20px clamp(16px,2.6vw,32px);border:1px solid #e2cfb8;border-radius:22px;background:linear-gradient(135deg,#fff7ef,#fffdf9 48%,#f9f1f5);gap:8px}
+#dailyReflections .dr-card:not(.dr-prompt-form)::before,#dailyReflections .dr-card:not(.dr-prompt-form)::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none}
+#dailyReflections .dr-card:not(.dr-prompt-form)::before{top:10px;left:10px;border-top:2px solid #c39b57;border-left:2px solid #c39b57}
+#dailyReflections .dr-card:not(.dr-prompt-form)::after{bottom:10px;right:10px;border-bottom:2px solid #c39b57;border-right:2px solid #c39b57}
+#dailyReflections .dr-card h2{font:italic 400 clamp(1.45rem,2vw,1.85rem)/1.25 Georgia,serif;margin:0}
+#dailyReflections .dr-om{font-size:2rem;line-height:1.1;margin:0 auto 2px}
+#dailyReflections .dr-card-tag{font:600 .85rem/1.5 Georgia,serif;letter-spacing:.075em;text-transform:uppercase;color:#ad884b;text-align:center;margin:0}
+#dailyReflections .dr-question{box-sizing:border-box;width:100%;margin:2px auto 6px;padding:clamp(18px,2.5vw,32px) clamp(16px,3vw,38px);font:400 clamp(1.2rem,1.65vw,1.48rem)/1.8 Georgia,serif}
+#dailyReflections .dr-cue{margin:4px 0;font-size:.93rem}
+#dailyReflections .dr-intention{font:italic 500 1.17rem/1.4 Georgia,serif;margin:5px auto 10px}
+#dailyReflections .dr-action{border-radius:999px;border-color:#d9c7d2;padding:8px 16px}
+#dailyReflections .dr-action.dr-primary{background:#76536d;border-color:#76536d;color:white}
+#dailyReflections .dr-actions{margin-top:auto;padding-top:4px;flex-wrap:wrap}
+#dailyReflections .dr-journey-nav{border-top:1px solid #e2cfb8;padding-top:10px;margin-top:8px}
+#dailyReflections .dr-next{align-self:flex-end;font-size:.9rem;padding:6px 12px}
+#drJourneyCards,#drCards{display:grid;gap:14px}
+#drJourneyCards[data-view=card],#drCards[data-view=card]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#drJourneyCards>.dr-card,#drCards>.dr-card{height:100%;padding:18px clamp(14px,2.2vw,26px)}
+#drJourneyToggle{display:none}
+@media(max-width:760px){
+ #dailyReflections{padding:12px}
+ #dailyReflections .dr-tabs button{font-size:.87rem;padding:9px 5px}
+ #dailyReflections .dr-workspace{grid-template-columns:1fr;gap:10px}
+ #drJourneyToggle{display:block;background:#fffaf5;border:1px solid #e2cfb8;border-radius:10px;padding:10px;color:#62415c;font:500 .95rem Georgia,serif}
+ #drJourneyRail:not(.dr-open){display:none}
+ #dailyReflections #drJourneyTitles{display:grid;overflow:visible}
+ #dailyReflections #drTitles{display:flex;overflow-x:auto;padding:8px}
+ #dailyReflections #drTitles .dr-title{width:auto;flex:0 0 auto;white-space:nowrap}
+ #dailyReflections .dr-card{padding:16px 14px}
+ #drJourneyCards[data-view=card],#drCards[data-view=card]{grid-template-columns:1fr}
+ #dailyReflections .dr-views button{width:42px;height:42px}
+ #dailyReflections .dr-next{align-self:center}
+}
