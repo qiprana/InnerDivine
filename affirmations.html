@@ -640,6 +640,12 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 @media(max-width:820px){#exploreSection .explore-workspace{display:flex;flex-direction:column}#exploreSection .explore-results{position:static;max-height:310px;width:100%}#exploreSection .explore-reader{width:100%}#exploreTrialCards{grid-template-columns:1fr}}
 @media(max-width:700px){body #affirmationTabs.practice-choice-inner>button{font-size:.78rem!important;padding:9px 3px!important}#exploreSection #exploreWords{font-size:1.28rem;padding:28px 21px}}
 </style>
+<style id="shared-explore-views">
+/* Keep the original Gratitude player; render its cards through the shared collection viewer. */
+#exploreSection #universalFeature .core-cards-section{display:none!important}
+#exploreSection #universalFeature{margin-bottom:20px}
+#exploreSection #exploreMatchCount{margin-bottom:12px}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1610,7 +1616,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261207exploretrial" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261207sharedviews" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
