@@ -646,6 +646,11 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #exploreSection #universalFeature{margin-bottom:20px}
 #exploreSection #exploreMatchCount{margin-bottom:12px}
 </style>
+<style id="personal-guidance-placement">
+#personalWorkspace .personal-guidance-top{margin:0 auto 24px;max-width:1100px;display:flex;flex-direction:column;gap:12px}
+#personalWorkspace .personal-guidance-top .create-examples-disclosure{margin:0}
+#personalWorkspace .personal-guidance-top .writing-guide-link{align-self:flex-start;margin:0;padding:4px 0}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -770,86 +775,8 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
    <h2>Create Personalized Affirmations</h2>
    <p>Find the words that support your intention, then save and revisit them here.</p>
   </header>
-<section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
-<p class="page-kicker">The key idea</p>
-<h2 id="personalizedKeyIdeaTitle">Affirmations That Inspire Action</h2>
-<p class="intro">A custom affirmation brings together intention, gratitude, and meaningful action. Start with what is happening, consider the quality or action that would help, and express gratitude for being guided toward it.</p>
-<div class="action-flow">
-<div><strong>1 · Situation</strong><span>What is happening?</span></div>
-<div><strong>2 · Needed quality or action</strong><span>What would actually help?</span></div>
-<div><strong>3 · Affirmation</strong><span>Frame gratitude around that action, quality, or way of being.</span></div>
-</div>
-<div class="callout"><strong>Simple pattern:</strong> Situation → What would help? → The action or inner quality → Gratitude-based affirmation.</div>
-
-</section>
-  <section class="pa-writing-helper" id="create" aria-labelledby="pa-writing-title">
-<p class="page-kicker">Make it your own</p>
-<h2 id="pa-writing-title">Create your own affirmation</h2>
-<p class="pa-helper-intro">Begin with your situation, name a quality you would like to nurture, and consider a small action that could support it. This is a starting point, not a prescribed affirmation.</p>
-<div class="pa-helper-grid">
-<label for="pa-helper-situation"><strong>1 · My situation</strong><small>What am I experiencing? This stays in your writing space.</small><textarea id="pa-helper-situation" rows="2" placeholder="Something I am working through…"></textarea></label>
-<label for="pa-helper-quality"><strong>2 · My intention</strong><small>What quality would I like to develop?</small><input id="pa-helper-quality" type="text" maxlength="220" placeholder="e.g. patience, confidence, understanding"></label>
-<label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
-</div>
-<div class="pa-context-next">
-<p>These three notes are optional. You can include them with an affirmation you save below.</p>
-<button type="button" id="pa-helper-continue" class="pa-helper-btn">Continue to my affirmation</button>
-<p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
-</div>
-</section>
-
-
-
-
-
-  <section class="personalized-library id-create-editor" id="personalized-library">
-   <h2>Write &amp; save your affirmation</h2>
-   <form class="personalized-entry-form" data-pa-form>
-<label for="personalized-title">Title (optional)</label>
-<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
-<label for="personalized-text">Your affirmation</label>
-<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
-<details class="pa-context-details" data-pa-context>
-<summary>Optional notes to save with this affirmation</summary>
-<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
-<div class="pa-context-inputs">
-<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
-<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
-<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
-</div>
-</details>
-<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
-</form>
-   
-<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
-
-   <p class="saved-link-note">Your saved affirmations appear below. <a href="#my" data-open-my>View my saved affirmations ↓</a></p>
-  </section>
-<section id="savedAffirmations" class="id-saved" aria-labelledby="savedAffirmationsHeading">
-  <header class="practice-section-head">
-   <p class="practice-eyebrow">Your personal collection</p>
-   <h2 id="savedAffirmationsHeading">My Saved Affirmations</h2>
-   <p>The affirmations you have written and saved. Return to them, edit them, or add a reflection.</p>
-  </header>
-  <section class="personalized-library id-saved-list" aria-label="My saved affirmations">
-   <p class="personalized-privacy"><strong>Private to this browser.</strong> Your affirmations, favorite lists, practice notes, and progress are stored on this device; they are not synchronized to other devices. Make a backup before clearing browser data.</p>
-   <div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
-<div class="personalized-items" data-pa-items></div>
-<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
-</details>
-
-  </section>
-  <section class="practice-backup" aria-label="Backup and restore all practice data">
-   <h3>Keep your practice safe</h3>
-   <p>Export or restore your journey, favorites, reflection notes, and saved personal affirmations together.</p>
-   <div class="practice-backup-buttons"><button id="practiceExport" type="button">Download practice backup (JSON)</button><label>Restore practice backup <input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
-   <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
-  </section>
- </section>
-  <details class="create-examples-disclosure">
+<div class="personal-guidance-top" aria-label="Affirmation examples and writing guidance">
+<details class="create-examples-disclosure">
    <summary>Examples &amp; guidance <span>Ways to Apply and Customize</span></summary>
    <div class="custom-page personalized-examples" id="personalizedExamples" aria-label="Personalized affirmation examples">
 <section class="section" id="custom-examples">
@@ -1006,6 +933,87 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 
   </details>
   <a class="writing-guide-link" href="custom-affirmations.html#custom-how">Read the detailed writing guide and real-life examples →</a>
+</div>
+<section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
+<p class="page-kicker">The key idea</p>
+<h2 id="personalizedKeyIdeaTitle">Affirmations That Inspire Action</h2>
+<p class="intro">A custom affirmation brings together intention, gratitude, and meaningful action. Start with what is happening, consider the quality or action that would help, and express gratitude for being guided toward it.</p>
+<div class="action-flow">
+<div><strong>1 · Situation</strong><span>What is happening?</span></div>
+<div><strong>2 · Needed quality or action</strong><span>What would actually help?</span></div>
+<div><strong>3 · Affirmation</strong><span>Frame gratitude around that action, quality, or way of being.</span></div>
+</div>
+<div class="callout"><strong>Simple pattern:</strong> Situation → What would help? → The action or inner quality → Gratitude-based affirmation.</div>
+
+</section>
+  <section class="pa-writing-helper" id="create" aria-labelledby="pa-writing-title">
+<p class="page-kicker">Make it your own</p>
+<h2 id="pa-writing-title">Create your own affirmation</h2>
+<p class="pa-helper-intro">Begin with your situation, name a quality you would like to nurture, and consider a small action that could support it. This is a starting point, not a prescribed affirmation.</p>
+<div class="pa-helper-grid">
+<label for="pa-helper-situation"><strong>1 · My situation</strong><small>What am I experiencing? This stays in your writing space.</small><textarea id="pa-helper-situation" rows="2" placeholder="Something I am working through…"></textarea></label>
+<label for="pa-helper-quality"><strong>2 · My intention</strong><small>What quality would I like to develop?</small><input id="pa-helper-quality" type="text" maxlength="220" placeholder="e.g. patience, confidence, understanding"></label>
+<label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
+</div>
+<div class="pa-context-next">
+<p>These three notes are optional. You can include them with an affirmation you save below.</p>
+<button type="button" id="pa-helper-continue" class="pa-helper-btn">Continue to my affirmation</button>
+<p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
+</div>
+</section>
+
+
+
+
+
+  <section class="personalized-library id-create-editor" id="personalized-library">
+   <h2>Write &amp; save your affirmation</h2>
+   <form class="personalized-entry-form" data-pa-form>
+<label for="personalized-title">Title (optional)</label>
+<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
+<label for="personalized-text">Your affirmation</label>
+<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
+<details class="pa-context-details" data-pa-context>
+<summary>Optional notes to save with this affirmation</summary>
+<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
+<div class="pa-context-inputs">
+<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
+<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
+<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
+</div>
+</details>
+<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
+</form>
+   
+<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
+
+   <p class="saved-link-note">Your saved affirmations appear below. <a href="#my" data-open-my>View my saved affirmations ↓</a></p>
+  </section>
+<section id="savedAffirmations" class="id-saved" aria-labelledby="savedAffirmationsHeading">
+  <header class="practice-section-head">
+   <p class="practice-eyebrow">Your personal collection</p>
+   <h2 id="savedAffirmationsHeading">My Saved Affirmations</h2>
+   <p>The affirmations you have written and saved. Return to them, edit them, or add a reflection.</p>
+  </header>
+  <section class="personalized-library id-saved-list" aria-label="My saved affirmations">
+   <p class="personalized-privacy"><strong>Private to this browser.</strong> Your affirmations, favorite lists, practice notes, and progress are stored on this device; they are not synchronized to other devices. Make a backup before clearing browser data.</p>
+   <div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
+<div class="personalized-items" data-pa-items></div>
+<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
+<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
+<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
+<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
+</details>
+
+  </section>
+  <section class="practice-backup" aria-label="Backup and restore all practice data">
+   <h3>Keep your practice safe</h3>
+   <p>Export or restore your journey, favorites, reflection notes, and saved personal affirmations together.</p>
+   <div class="practice-backup-buttons"><button id="practiceExport" type="button">Download practice backup (JSON)</button><label>Restore practice backup <input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
+   <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
+  </section>
+ </section>
+  
  </section>
 
 </div>
