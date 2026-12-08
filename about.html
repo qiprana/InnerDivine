@@ -19,13 +19,18 @@
  letter-spacing:normal;
 }
 </style>
-<style id="site-library-access-style">
-.site-library-access{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#fffaf5;border-bottom:1px solid #e2cfb8;color:#76536d}
-.site-library-access form{display:flex;gap:6px;flex:1;max-width:650px;min-width:210px}
-.site-library-access input{min-width:0;flex:1;border:1px solid #dfccd5;border-radius:9px;padding:9px 12px;background:#fffdf9;font:400 1rem Georgia,serif;color:#62415c}
-.site-library-access a,.site-library-access button{padding:9px 15px;border:1px solid #dfccd5;border-radius:99px;background:#fffaf5;color:#76536d;text-decoration:none;font:600 .95rem Georgia,serif;cursor:pointer}
-@media(max-width:600px){.site-library-access form{flex-basis:100%}}
-</style></head><body>
+<style id="site-unified-library-toolbar">
+body .site-library-access{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#fffaf5;border-bottom:1px solid #e2cfb8;color:#76536d;position:relative;z-index:31}
+body .site-library-access .site-library-search{display:flex;align-items:center;gap:8px;flex:1;max-width:650px;min-width:200px;margin:0}
+body .site-library-access .site-library-search input{box-sizing:border-box;min-width:0;flex:1;width:100%;border:1px solid #dfccd5;border-radius:9px;padding:10px 12px;background:#fffdf9;font:400 1rem Georgia,serif;color:#62415c}
+body .site-library-access .site-library-control{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:9px 15px;border:1px solid #dfccd5;border-radius:99px;background:#fffaf5;color:#76536d;text-decoration:none;font:600 .95rem Georgia,serif;cursor:pointer;white-space:nowrap;margin:0}
+body .site-library-access .site-library-control:hover,body .site-library-access .site-library-control[aria-pressed=true]{background:#efe4ed}
+body .site-library-access .explore-list-actions{display:flex;gap:10px;align-items:center;position:relative;flex-wrap:wrap}
+body .site-library-access .explore-lists-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:45;width:min(340px,85vw)}
+body .site-library-access [hidden]{display:none!important}
+@media(max-width:600px){body .site-library-access{gap:8px;padding:10px 12px}body .site-library-access .site-library-search{flex-basis:100%;max-width:none}body .site-library-access .site-library-control{padding:8px 12px;font-size:.87rem}}
+</style>
+</head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
@@ -35,9 +40,9 @@
 <a href="acknowledgements.html">Gratitude</a>
 </nav>
 <div class="site-library-access" aria-label="Search and saved affirmations">
-<form action="affirmations.html#search" method="get" role="search"><input type="search" name="q" placeholder="Search affirmations or intentions…" aria-label="Search affirmations"><button type="submit">Search</button></form>
-<a href="affirmations.html#favorites">♡ Favorites</a><a href="affirmations.html#lists">My lists ▾</a>
-<a href="affirmations.html#backup">Save &amp; Backup</a>
+<form class="site-library-search" action="affirmations.html#search" method="get" role="search"><input type="search" name="q" placeholder="Search affirmations…" aria-label="Search affirmations"><button type="submit" class="site-library-control">Search</button></form>
+<div class="explore-list-actions"><a class="site-library-control" href="affirmations.html#favorites">♡ Favorites</a><a class="site-library-control" href="affirmations.html#lists">My lists ▾</a></div>
+<a class="site-library-control" href="affirmations.html#backup">Save &amp; Backup</a>
 </div>
 <header class="hero">
 <p class="eyebrow">Inner Divine</p>
