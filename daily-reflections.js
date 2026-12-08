@@ -13,14 +13,15 @@ const $=id=>document.getElementById(id);
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
 const items=questions.map(([title,question])=>({title,question,id:'contemplation-'+hash(question)}));
-let selected=0,view='panel',mode='journey',journeyDay=0;const drafts=new Map();
+let selected=0,view='panel',mode='journey',journeyDay=0,journeyView='panel';const drafts=new Map();
 function read(){const raw=localStorage.getItem(key);const data=raw?JSON.parse(raw):[];if(!Array.isArray(data))throw Error('Invalid notes');return data;}
 function write(fn){const next=fn(read());localStorage.setItem(key,JSON.stringify(next));}
 function button(text,fn,primary=false){const b=node('button','dr-action'+(primary?' dr-primary':''),text);b.type='button';b.addEventListener('click',fn);return b;}
-function entry(n,item,refresh,onEdit){const el=node('article','dr-entry');el.append(node('time','',new Date(n.updatedAt||n.createdAt).toLocaleString()),node('p','',n.text));el.append(button('Edit',()=>onEdit(n)),button('Delete',()=>{if(!confirm('Delete this reflection?'))return;try{write(all=>all.filter(x=>x.id!==n.id));refresh();}catch(e){alert('Could not save changes. Your existing data has not been cleared.');}}));return el;}
+function entry(n,item,refresh,onEdit){const el=node('article','dr-entry');el.append(node('time','',new Date(n.updatedAt||n.createdAt).toLocaleString()),node('p','',n.text));el.append(button('Edit',()=>onEdit(n)),button('Delete',()=>{if(!confirm('Delete this reflection?'))return;try{write(all=>all.filter(x=>x.id!==n.id));refresh();if(mode==='journey')updateJourneyProgress();}catch(e){alert('Could not save changes. Your existing data has not been cleared.');}}));return el;}
 function card(item,open=false){const el=node('article','dr-card'),om=node('div','dr-om','ॐ');om.setAttribute('aria-hidden','true');el.append(om,node('h2','',item.title),node('p','dr-cue','Center · Breathe · Observe · Contemplate · Journal'),node('p','dr-question',item.question),node('p','dr-intention','Pause. Explore. Discover.'));
-const actions=node('div','dr-actions'),editor=node('div','dr-editor'),field=node('textarea'),status=node('p','dr-status'),entries=node('div');let editing=null;editor.hidden=!open;field.placeholder='Allow your thoughts to unfold without judgment...';field.maxLength=10000;field.setAttribute('aria-label','My reflection on '+item.title);field.value=drafts.get(item.id)||'';field.addEventListener('input',()=>drafts.set(item.id,field.value));status.setAttribute('role','status');const reflect=button(open?'Close reflection':'Reflect',()=>{editor.hidden=!editor.hidden;reflect.textContent=editor.hidden?'Reflect':'Close reflection';reflect.setAttribute('aria-expanded',String(!editor.hidden));});reflect.setAttribute('aria-expanded',String(open));actions.append(reflect);el.append(actions,editor);
-const save=button('Save reflection',()=>{const value=field.value.trim();if(!value){status.textContent='Write a reflection first.';return;}try{const now=new Date().toISOString();write(all=>editing?all.map(x=>x.id===editing?{...x,text:value,updatedAt:now}:x):[...all,{id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36),affirmationId:item.id,text:value,createdAt:now,updatedAt:now}]);editing=null;field.value='';drafts.delete(item.id);save.textContent='Save reflection';cancel.hidden=true;status.textContent='Saved privately on this device.';refresh();if(mode==='journey'){const all=read();$('drJourneyProgress').textContent=items.filter(q=>all.some(n=>n.affirmationId===q.id)).length+' of '+items.length+' reflections completed';const b=$('drJourneyTitles').children[journeyDay];if(b&&!b.textContent.endsWith(' ✓'))b.textContent+=' ✓';}setTimeout(()=>{if(status.textContent==='Saved privately on this device.')status.textContent='';},4500);}catch(e){status.textContent='Could not save. Check browser storage.';}},true);
+if(items.some(q=>q.id===item.id)&&mode==='explore')el.querySelector('h2').before(node('p','dr-card-tag','Deeper Reflections'));
+const actions=node('div','dr-actions'),editor=node('div','dr-editor'),field=node('textarea'),status=node('p','dr-status'),entries=node('div');let editing=null;editor.hidden=!open;field.placeholder='Allow your thoughts to unfold without judgment...';field.maxLength=10000;field.setAttribute('aria-label','My reflection on '+item.title);field.value=drafts.get(item.id)||'';field.addEventListener('input',()=>drafts.set(item.id,field.value));status.setAttribute('role','status');const reflect=button(open?'Close reflection':'My Reflection',()=>{editor.hidden=!editor.hidden;reflect.textContent=editor.hidden?'My Reflection':'Close reflection';reflect.setAttribute('aria-expanded',String(!editor.hidden));});reflect.setAttribute('aria-expanded',String(open));reflect.classList.add('dr-primary');actions.append(reflect);el.append(actions,editor);
+const save=button('Save reflection',()=>{const value=field.value.trim();if(!value){status.textContent='Write a reflection first.';return;}try{const now=new Date().toISOString();write(all=>editing?all.map(x=>x.id===editing?{...x,text:value,updatedAt:now}:x):[...all,{id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36),affirmationId:item.id,text:value,createdAt:now,updatedAt:now}]);editing=null;field.value='';drafts.delete(item.id);save.textContent='Save reflection';cancel.hidden=true;status.textContent='Saved privately on this device.';refresh();if(mode==='journey')updateJourneyProgress();setTimeout(()=>{if(status.textContent==='Saved privately on this device.')status.textContent='';},4500);}catch(e){status.textContent='Could not save. Check browser storage.';}},true);
 const cancel=button('Cancel edit',()=>{editing=null;field.value='';drafts.delete(item.id);save.textContent='Save reflection';cancel.hidden=true;});cancel.hidden=true;
 function refresh(){entries.replaceChildren();try{read().filter(x=>x.affirmationId===item.id&&x.kind!=='reflection-prompt').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).forEach(n=>entries.append(entry(n,item,refresh,note=>{editing=note.id;field.value=note.text;save.textContent='Save changes';cancel.hidden=false;field.focus();})));}catch(e){entries.append(node('p','','Could not read saved reflections.'));}}
 const row=node('div','dr-actions');row.append(save,cancel);editor.append(field,row,status,entries);refresh();return el;}
@@ -35,14 +36,32 @@ const journalQuestions=[
 const dailyItems=journalQuestions.map(([title,question])=>({title,question,id:'journal-'+hash(question)}));
 function todayIndex(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%dailyItems.length;}
 function customItems(){const all=read();const map=new Map();all.filter(n=>n.kind==='reflection-prompt'&&typeof n.question==='string').forEach(n=>map.set(n.affirmationId,{id:n.affirmationId,title:n.title||'My journal prompt',question:n.question}));return [...map.values()];}
-function renderJourney(){
- const host=$('drJourneyTitles'),reader=$('drJourneyReader');host.replaceChildren();
+function updateJourneyProgress(){
  let all=[];try{all=read();}catch(e){}
  const done=items.filter(item=>all.some(n=>n.affirmationId===item.id&&n.kind!=='reflection-prompt')).length;
- $('drJourneyProgress').textContent=done+' of '+items.length+' reflections completed';
- items.forEach((item,i)=>{const b=button('Day '+(i+1)+' · '+item.title+(all.some(n=>n.affirmationId===item.id)?' ✓':''),()=>{journeyDay=i;renderJourney();});b.className='dr-title';b.setAttribute('aria-current',String(i===journeyDay));host.append(b);});
- reader.replaceChildren();const panel=card(items[journeyDay]);const foot=node('div','dr-journey-nav');const prev=button('← Previous Day',()=>{journeyDay--;renderJourney();}),next=button('Next Day →',()=>{journeyDay++;renderJourney();});prev.disabled=journeyDay===0;next.disabled=journeyDay===items.length-1;foot.append(prev,next);reader.append(panel,foot);
+ const label=done+' of '+items.length+' days complete';
+ $('drJourneyProgress').textContent=label;$('drJourneyCount').textContent=label;
+ $('drProgressTrack').setAttribute('aria-valuenow',String(done));$('drProgressFill').style.width=(done/items.length*100)+'%';
+ [...$('drJourneyTitles').children].forEach((b,i)=>{b.textContent=items[i].title+(all.some(n=>n.affirmationId===items[i].id&&n.kind!=='reflection-prompt')?' ✓':'');});
 }
+function journeyCard(item,i,withNavigation=false){
+ const panel=card(item);const heading=panel.querySelector('h2');const label=node('p','dr-card-tag','Deeper Reflections · Day '+(i+1)+' of '+items.length);heading.before(label);
+ if(withNavigation){
+  const next=button('Next Day →',()=>{journeyDay++;renderJourney();});next.disabled=i===items.length-1;next.classList.add('dr-next');panel.insertBefore(next,heading.nextSibling);
+  const foot=node('div','dr-journey-nav');const prev=button('← Previous Day',()=>{journeyDay--;renderJourney();});prev.disabled=i===0;foot.append(prev);panel.append(foot);
+ }
+ return panel;
+}
+function renderJourney(){
+ const host=$('drJourneyTitles'),reader=$('drJourneyReader'),cards=$('drJourneyCards');host.replaceChildren();
+ document.querySelectorAll('[data-journey-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.journeyView===journeyView)));
+ $('drJourneyWorkspace').hidden=journeyView!=='panel';cards.hidden=journeyView==='panel';
+ items.forEach((item,i)=>{const b=button(item.title,()=>{journeyDay=i;renderJourney();$('drJourneyRail').classList.remove('dr-open');$('drJourneyToggle').setAttribute('aria-expanded','false');});b.className='dr-title';b.setAttribute('aria-current',String(i===journeyDay));host.append(b);});
+ if(journeyView==='panel'){reader.replaceChildren(journeyCard(items[journeyDay],journeyDay,true));cards.replaceChildren();}else{cards.dataset.view=journeyView;cards.replaceChildren(...items.map((item,i)=>journeyCard(item,i)));}
+ updateJourneyProgress();
+}
+$('drJourneyToggle').addEventListener('click',()=>{const open=$('drJourneyRail').classList.toggle('dr-open');$('drJourneyToggle').setAttribute('aria-expanded',String(open));});
+document.querySelectorAll('[data-journey-view]').forEach(b=>b.addEventListener('click',()=>{journeyView=b.dataset.journeyView;renderJourney();}));
 function renderWrite(){
  const daily=$('drDailyPrompt'),custom=$('drPromptList'),saved=$('drSavedEntries');daily.replaceChildren(card(dailyItems[todayIndex()],true));custom.replaceChildren();saved.replaceChildren();
  try{const all=read(),personal=customItems();personal.forEach(item=>custom.append(card(item)));if(!personal.length)custom.append(node('p','','Your own journal prompts will appear here.'));
