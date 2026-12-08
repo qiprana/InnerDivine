@@ -88,12 +88,12 @@ body #affirmationTabs.practice-choice-inner>button:focus-visible{
  max-height:none;overflow:visible;margin:0;padding:0}
 #journeySection .day-grid .journey-day-button{
  display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0;padding:9px 12px;
- border:1px solid #ebddd6;border-radius:13px;background:rgba(255,255,255,.67);
+ border:0;border-radius:0;background:transparent;
  color:#61465e;text-align:left;white-space:normal;cursor:pointer;box-shadow:none;
 }
-#journeySection .day-grid .journey-day-button:hover{border-color:#caa8b5;background:#f7edf1}
+#journeySection .day-grid .journey-day-button:hover{background:#f7edf1}
 #journeySection .day-grid .journey-day-button[aria-current="true"]{
- border-color:#98718c;background:#f0e3ea;color:#50324c;font-weight:700}
+ background:transparent;color:#50324c;font-weight:700}
 #journeySection .day-grid .day-no{
  display:grid;place-items:center;flex:0 0 36px;min-width:36px;width:36px;height:36px;
  border-radius:50%;background:#f2e9dd;color:#9c752b;
@@ -519,3 +519,9 @@ body:not(.id-ready) #coreSection,body:not(.id-ready) #selfSection,body:not(.id-r
 @media(max-width:420px){
  body #affirmationTabs.practice-choice-inner>button{font-size:.81rem!important;letter-spacing:-.01em}
 }
+
+/* Journey: open numbered headings, without individual card outlines. */
+#journeySection .day-grid .journey-day-button{border:0;border-radius:0;box-shadow:none;background:transparent}
+#journeySection .day-grid .journey-day-button:hover{background:#f7edf1}
+#journeySection .day-grid .journey-day-button[aria-current="true"]{background:transparent}
+#journeySection .day-grid .journey-day-button:focus-visible{outline:2px solid #bf9648;outline-offset:2px}
