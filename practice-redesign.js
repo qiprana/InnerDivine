@@ -38,6 +38,8 @@
     {container:document.querySelector('#selfSection .self-affirmations-section'),label:'Affirmations within me'}
   ];
   groups.forEach((group,i)=>{
+    // Universal Affirmations retain their original seven-card two-column presentation.
+    if(i===0)return;
     const root=group.container;
     if(!root)return;
     const grid=i===2?within:root.querySelector('.grid-2');
