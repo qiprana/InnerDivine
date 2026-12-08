@@ -6,7 +6,7 @@ const STORE={journey:'innerDivine21DayJourneyV3',legacy:'innerDivine30DayJourney
 const DAY_COUNT=21;
 const TOPICS=[
  {id:'universal',name:'Pillars of Inner Divine'},
- {id:'self',name:'Divine Within'},
+ {id:'self',name:'Self-Affirmations'},
  {id:'around',name:'Divine Around Us'},
  {id:'all',name:'All Affirmations'},
  {id:'personal',name:'My Affirmations'},
@@ -31,7 +31,7 @@ pool.forEach(item=>{
  if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}
 });
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
-pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Pillars of Inner Divine · '+item.title;}else if(i<17){if([7,15,16].includes(i)){item.tags.unshift('self');item.sourceTitle='Divine Within · '+item.title;}else{item.tags.unshift('around');item.sourceTitle='Divine Around Us · '+item.title;}}else{item.tags.unshift('self');item.sourceTitle='Divine Within · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
+pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Pillars of Inner Divine · '+item.title;}else if(i<17){if([7,15,16].includes(i)){item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;}else{item.tags.unshift('around');item.sourceTitle='Divine Around Us · '+item.title;}}else{item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
 const byId=new Map(pool.map(item=>[item.id,item]));
 function safeGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(error){return fallback;}}
 function safeSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(error){alert('This browser could not save your changes. Check available storage or private browsing settings.');return false;}}
@@ -425,7 +425,7 @@ $('journeyCollectionReset')?.addEventListener('click',()=>$('journeyReset').clic
 function renderJourney(){
  const item=pool[journey.sequence[selectedDay-1]];if(!item)return;
  saveJourney();
- $('journeyDayLabel').textContent='Day '+selectedDay+' of 21 · '+(item.within?'Reflection':'Affirmation')+' · '+item.title;
+ $('journeyDayLabel').textContent='Day '+selectedDay+' of 21 · '+(item.within?'Reflection':'Affirmation');
  $('journeyDayTitle').textContent=item.title;
  renderAffirmationWords($('journeyWords'),item);
  $('journeyComplete').textContent=journey.completed[selectedDay]?'✓ Practiced · Undo':'✓ Mark Practiced';
