@@ -789,6 +789,17 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #contemplationSection .reflection-panel{overflow-wrap:anywhere}
 @media(max-width:820px){#contemplationSection .explore-workspace{grid-template-columns:1fr}#contemplationSection .explore-results{max-height:240px}#contemplationCards[data-view=cards]{grid-template-columns:1fr}}
 </style>
+<style id="compact-collection-view-selector">
+#exploreSection .collection-view-toolbar,#contemplationSection .collection-view-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px}
+#exploreSection .collection-view-toolbar .explore-count,#contemplationSection .collection-view-toolbar .explore-count{margin:0;padding:0}
+#exploreSection .collection-view-toolbar .explore-view-selector,#contemplationSection .collection-view-toolbar .explore-view-selector{display:inline-flex;align-items:center;gap:2px;margin:0 0 0 auto;padding:3px;background:#fffaf5;border:1px solid #dfccd5;border-radius:9px;flex-shrink:0;width:auto}
+#exploreSection .collection-view-toolbar .explore-view-selector[hidden],#contemplationSection .collection-view-toolbar .explore-view-selector[hidden]{display:none!important}
+#exploreSection .collection-view-toolbar .explore-view-selector button,#contemplationSection .collection-view-toolbar .explore-view-selector button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:36px;padding:0;border:0;border-radius:5px;background:transparent;color:#76536d;cursor:pointer}
+#exploreSection .collection-view-toolbar .explore-view-selector button[aria-pressed=true],#contemplationSection .collection-view-toolbar .explore-view-selector button[aria-pressed=true]{background:#76536d;color:#fff}
+#exploreSection .collection-view-toolbar .explore-view-selector button:hover:not([aria-pressed=true]),#contemplationSection .collection-view-toolbar .explore-view-selector button:hover:not([aria-pressed=true]){background:#f0e5ed}
+#exploreSection .collection-view-toolbar .explore-view-selector button:focus-visible,#contemplationSection .collection-view-toolbar .explore-view-selector button:focus-visible{outline:2px solid #a17c39;outline-offset:2px}
+@media(max-width:600px){#exploreSection .collection-view-toolbar .explore-view-selector button,#contemplationSection .collection-view-toolbar .explore-view-selector button{width:42px;height:42px}}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -852,12 +863,11 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 <section id="exploreSection" class="id-explore" role="tabpanel" aria-labelledby="exploreMode" hidden>
   
   <div id="exploreTopics" class="explore-topic-strip" role="group" aria-label="Affirmation collections and themes"></div>
-  <div id="exploreViewSelector" class="explore-view-selector" role="group" aria-label="Affirmation view" hidden>
-<button type="button" data-view="panel" aria-pressed="true">Panel view</button>
-<button type="button" data-view="list" aria-pressed="false">List view</button>
-<button type="button" data-view="cards" aria-pressed="false">Card view</button>
-</div>
-<p id="exploreMatchCount" class="explore-count" aria-live="polite"></p>
+  <div class="collection-view-toolbar"><p id="exploreMatchCount" class="explore-count" aria-live="polite"></p><div id="exploreViewSelector" class="explore-view-selector" role="group" aria-label="Affirmation view" hidden>
+<button type="button" data-view="panel" aria-pressed="true" aria-label="Panel view" title="Panel view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+<button type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg></button>
+<button type="button" data-view="cards" aria-pressed="false" aria-label="Card view" title="Card view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+</div></div>
   <section id="universalFeature" class="universal-feature" aria-label="Pillars of Inner Divine"></section>
   <section id="selfFeature" class="self-feature" aria-label="Divine Within" hidden></section>
   <section id="sankalpaFeature" hidden class="document-boundary explore-standalone-frame" aria-labelledby="dailySankalpaTitle" style="margin-top:24px;text-align:center">
@@ -893,12 +903,11 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
   <div id="exploreReferenceLibrary" hidden aria-hidden="true"></div>
 </section>
 <section id="contemplationSection" role="tabpanel" aria-labelledby="contemplationMode" hidden>
-<div id="contemplationViewSelector" class="explore-view-selector" role="group" aria-label="Reflection view">
-<button type="button" data-view="panel" aria-pressed="true">Panel view</button>
-<button type="button" data-view="list" aria-pressed="false">List view</button>
-<button type="button" data-view="cards" aria-pressed="false">Card view</button>
-</div>
-<p class="explore-count">7 questions for deeper contemplation</p>
+<div class="collection-view-toolbar"><p class="explore-count">7 questions for deeper contemplation</p><div id="contemplationViewSelector" class="explore-view-selector" role="group" aria-label="Reflection view">
+<button type="button" data-view="panel" aria-pressed="true" aria-label="Panel view" title="Panel view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+<button type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg></button>
+<button type="button" data-view="cards" aria-pressed="false" aria-label="Card view" title="Card view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+</div></div>
 <div id="contemplationWorkspace" class="explore-workspace">
 <aside id="contemplationResults" class="explore-results" aria-label="Contemplation questions"></aside>
 <article id="contemplationReader" class="explore-reader"></article>
