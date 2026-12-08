@@ -827,6 +827,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #personalCreatePanel .personalized-privacy{font-size:.9rem}
 @media(max-width:820px){#journeyCollection[data-view=cards]{grid-template-columns:1fr}#journeyViewSelector button{width:42px;height:42px}}
 </style>
+<style id="personal-guidance-visible">#personalCreatePanel .personal-key-guide{padding:0;border:0;background:none}#personalCreatePanel .personal-key-guide .personalized-key-idea{margin:0 0 18px}#personalCreatePanel .pa-context-details>summary{display:none}#personalCreatePanel .pa-context-details{display:block}</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1054,7 +1055,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </div>
 
 <div id="personalCreatePanel">
-<details class="personal-key-guide"><summary>How to create a meaningful affirmation</summary><section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
+<div class="personal-key-guide"><section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
 <p class="page-kicker">The key idea</p>
 <h2 id="personalizedKeyIdeaTitle">Affirmations That Inspire Action</h2>
 <p class="intro">A custom affirmation brings together intention, gratitude, and meaningful action. Start with what is happening, consider the quality or action that would help, and express gratitude for being guided toward it.</p>
@@ -1065,7 +1066,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </div>
 <div class="callout"><strong>Simple pattern:</strong> Situation → What would help? → The action or inner quality → Gratitude-based affirmation.</div>
 
-</section></details>
+</section></div>
   
 
 
@@ -1075,7 +1076,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
   <section class="personalized-library id-create-editor" id="personalized-library">
    <h2>Create your own affirmation</h2>
    <form class="personalized-entry-form" data-pa-form>
-<details class="pa-context-details" data-pa-context>
+<details class="pa-context-details" data-pa-context open>
 <summary>Reflect on your situation, intention and action (optional)</summary>
 <p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
 <div class="pa-context-inputs">
