@@ -219,10 +219,14 @@ body #affirmationTabs.practice-choice-inner>button:focus-visible{
 .favorite-manager-create button{height:38px;padding:8px 12px;border:0;border-radius:8px;background:#74536c;
  color:#fff;font:600 .88rem Georgia,serif;cursor:pointer}
 .explore-list-hint{font:.85rem/1.45 Georgia,serif;color:#98838f;margin:3px 0}
-.universal-feature{max-width:1180px;margin:0 auto}
+/* Original Universal Affirmations: all seven cards, full-width two-column layout. */
+.universal-feature{width:100%;max-width:none;margin:0 auto}
 .universal-feature #coreSection{width:100%;margin:0}
-.universal-feature .core-overall-section{padding:0!important;margin:0 auto 21px!important;max-width:1180px}
-.universal-feature .core-cards-section{max-width:1150px;margin:0 auto}
+.universal-feature .core-overall-section{padding:0!important;margin:0 auto 21px!important;max-width:none}
+.universal-feature .core-cards-section{width:100%;max-width:none;margin:24px auto}
+.universal-feature .core-cards-section>.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.universal-feature .core-cards-section>.grid-2>article.card{display:block;min-width:0}
+@media(max-width:700px){.universal-feature .core-cards-section>.grid-2{grid-template-columns:1fr}}
 .universal-feature .core-afterword{margin:12px auto 0!important}
 #exploreReferenceLibrary[hidden],#universalFeature[hidden],#exploreWorkspace[hidden],#exploreListsPanel[hidden]{display:none!important}
 
