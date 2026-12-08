@@ -391,6 +391,7 @@ function filteredItems(){
 function renderExploreList(){
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
  $('universalFeature').hidden=!gratitudeFeatured;
+ const continueExploring=document.querySelector('#exploreSection > .core-afterword');if(continueExploring)continueExploring.hidden=!gratitudeFeatured;
  $('selfFeature').hidden=true;
  const special=selectedTopic==='sankalpa';
  $('sankalpaFeature').hidden=!special;
@@ -585,10 +586,12 @@ if(gratitude){gratitude.hidden=false;feature.append(gratitude);}
 if(selfCollection){selfCollection.hidden=false;selfFeature.append(selfCollection);}
 const additional=$('customSection');
 if(additional){additional.hidden=false;reference.append(additional);}
-const olderLink=gratitude?.querySelector('.core-afterword a[href="#more-around-heading"]');
+const afterword=gratitude?.querySelector('.core-afterword');
+if(afterword){$('exploreSection').append(afterword);afterword.hidden=true;}
+const olderLink=afterword?.querySelector('a[href="#more-around-heading"]');
 if(olderLink)olderLink.addEventListener('click',event=>{
  event.preventDefault();selectedTopic='all';favoriteFilter='all';renderTopics();renderFavoriteFilters();renderExploreList();
- $('exploreWorkspace').scrollIntoView({behavior:'smooth',block:'start'});
+ scrollToVisibleSection($('exploreWorkspace').hidden?$('exploreTrialCards'):$('exploreWorkspace'),true);
 });
 document.body.classList.add('id-ready');
 decorateLibraryCards();
