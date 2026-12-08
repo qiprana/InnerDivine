@@ -561,51 +561,26 @@ body .site-nav .brand{margin-right:auto;border:0}
  </div>
 </nav>
 <section id="journeySection" class="id-journey" role="tabpanel" aria-labelledby="journeyMode">
- <header class="practice-section-head">
-  <p class="practice-eyebrow">A gentle daily practice</p>
-  <h2>21 Days of Conscious Living</h2>
-  <p>One affirmation at a time. Read, reflect, and return whenever you're ready.</p>
- </header>
- <div class="journey-progress">
-  <span id="journeyCount" aria-live="polite">0 of 21 days completed</span>
-  <div class="journey-progress-track" role="progressbar" aria-label="21-day journey progress"><div id="journeyProgress"></div></div>
- </div>
- <div class="journey-workspace">
-  <button class="journey-mobile-toggle" id="journeySidebarToggle" type="button" aria-controls="journeySidebar" aria-expanded="false">View all 21 days <span aria-hidden="true">⌄</span></button>
-  <aside class="journey-sidebar" id="journeySidebar" aria-label="Choose a day from your journey">
-   <div class="journey-sidebar-head"><strong>Your 21 Days</strong><span>Choose any day</span></div>
-   <div id="journeyDayList" class="journey-day-list"></div>
-   <div class="journey-sidebar-tools">
-    <button id="journeyShuffle" type="button"><span aria-hidden="true">↝</span> Reshuffle upcoming</button>
-    <button id="journeyReset" type="button">Start a new journey</button>
-   </div>
-  </aside>
-  <article id="journeyReader" class="journey-reader">
-   <p id="journeyDayLabel" class="reader-eyebrow"></p>
-   <div class="journey-reading">
-    <h3 id="journeyDayTitle"></h3>
-    <p id="journeyWords"></p>
-   </div>
-   <div id="journeyMeaning" class="reader-meaning"></div>
-   <div class="reader-action-row">
-    <button id="journeyFavorite" type="button" aria-pressed="false">♡ Favorite</button>
-    <button id="journeyLists" type="button">+ List</button>
-    <button id="journeyReflect" type="button">✎ Reflect</button>
-    <button id="journeyComplete" class="primary-practice-action" type="button">✓ Mark Practiced</button>
-   </div>
-   <div id="journeyFavoritePanel" class="favorite-editor" hidden></div>
-   <div id="journeyNotesPanel" class="reflection-panel" hidden></div>
-   <nav class="journey-reader-foot" aria-label="Switch journey days">
-    <button id="journeyPrevious" type="button">← Previous</button>
-    <span>Go at your own pace</span>
-    <button id="journeyNext" type="button">Next day →</button>
-   </nav>
-  </article>
- </div>
- <details class="practice-history" id="practiceHistory">
-  <summary>Practice history <span>See completed days and your reflections</span></summary>
-  <div id="practiceHistoryList" class="practice-history-list"></div>
- </details>
+<div class="journey-workspace journey-grace-layout">
+<button class="journey-mobile-toggle" id="journeySidebarToggle" type="button" aria-controls="journeySidebar" aria-expanded="false">View all 21 days <span aria-hidden="true">⌄</span></button>
+<aside class="journey-sidebar day-rail" id="journeySidebar" aria-label="Your 21-day journey">
+<h3>21-Day Journey</h3>
+<p id="journeyCount" class="day-count" role="status" aria-live="polite">0 of 21 days complete</p>
+<div class="journey-progress-track day-progress" role="progressbar" aria-label="Journey completion" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0"><div id="journeyProgress"></div></div>
+<div id="journeyDayList" class="journey-day-list day-grid" aria-label="Choose a day"></div>
+<div class="journey-sidebar-tools day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle remaining</button><button id="journeyReset" type="button">Start a new journey</button></div>
+</aside>
+<article id="journeyReader" class="journey-reader day-content">
+<div class="document-om" aria-hidden="true">ॐ</div>
+<header class="day-header"><div class="day-heading"><p id="journeyDayLabel" class="reader-eyebrow"></p><h2 id="journeyDayTitle"></h2></div><button id="journeyNext" type="button" class="journey-header-next">Next Day →</button></header>
+<div class="journey-reading affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div>
+<div id="journeyMeaning" class="reader-meaning" aria-label="Explanation of this affirmation"></div>
+<div class="reader-action-row journey-quiet-actions"><button id="journeyFavorite" type="button" aria-pressed="false">♡ Favorite</button><button id="journeyLists" type="button">+ List</button><button id="journeyReflect" type="button">✎ My Reflection</button><button id="journeyComplete" class="primary-practice-action" type="button">✓ Mark Practiced</button></div>
+<div id="journeyFavoritePanel" class="favorite-editor" hidden></div><div id="journeyNotesPanel" class="reflection-panel" hidden></div>
+<nav class="journey-reader-foot" aria-label="Navigate through your journey"><button id="journeyPrevious" type="button">← Previous Day</button><span>Your practice is saved privately in this browser</span></nav>
+</article>
+</div>
+<details class="practice-history" id="practiceHistory"><summary>Practice history <span>Revisit completed days and reflections</span></summary><div id="practiceHistoryList" class="practice-history-list"></div></details>
 </section>
 <section id="exploreSection" class="id-explore" role="tabpanel" aria-labelledby="exploreMode" hidden>
   <header class="practice-section-head explore-page-head">
