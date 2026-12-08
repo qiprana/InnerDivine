@@ -985,6 +985,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 #journeyCollection .trial-affirmation-card,#exploreTrialCards .trial-affirmation-card,#contemplationCards .trial-affirmation-card{padding:14px}
 }
 </style>
+<style id="three-practice-tabs">body #affirmationTabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}body #contemplationSection{display:none!important}@media(max-width:600px){body #affirmationTabs{gap:5px!important}body #affirmationTabs>button{font-size:.86rem;white-space:normal;padding:10px 5px}}</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1011,7 +1012,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
  <div class="practice-choice-inner" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
   <button id="journeyMode" role="tab" aria-controls="journeySection" aria-selected="true" type="button">My Journey</button>
   <button id="exploreMode" role="tab" aria-controls="exploreSection" aria-selected="false" type="button">Explore Affirmations</button>
-  <button id="contemplationMode" role="tab" aria-controls="contemplationSection" aria-selected="false" type="button">Deeper Reflections</button>
+  
   <button id="createMode" role="tab" aria-controls="createSection" aria-selected="false" type="button">Create Personalized Affirmations</button>
  </div>
 </nav>
@@ -1090,7 +1091,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
   <div id="exploreTrialCards" hidden aria-label="Affirmation collection"></div>
   <div id="exploreReferenceLibrary" hidden aria-hidden="true"></div>
 </section>
-<section id="contemplationSection" role="tabpanel" aria-labelledby="contemplationMode" hidden>
+<section id="contemplationSection" role="tabpanel" aria-label="Archived deeper reflections" hidden>
 
 <div class="collection-view-toolbar"><p class="explore-count">7 questions for deeper contemplation</p><div id="contemplationViewSelector" class="explore-view-selector" role="group" aria-label="Reflection view">
 <button type="button" data-view="panel" aria-pressed="true" aria-label="Panel view" title="Panel view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
@@ -1606,7 +1607,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261208compactself" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261208explorelanding" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
