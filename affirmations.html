@@ -986,6 +986,31 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 }
 </style>
 <style id="three-practice-tabs">body #affirmationTabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}body #contemplationSection{display:none!important}@media(max-width:600px){body #affirmationTabs{gap:5px!important}body #affirmationTabs>button{font-size:.86rem;white-space:normal;padding:10px 5px}}</style>
+<style id="shared-practice-selection">
+/* Use the Journey selection treatment for every affirmation title rail.
+   Reserve border space to avoid shifting adjacent titles on selection. */
+#journeySection .day-grid .journey-day-button,
+#exploreSection .explore-results .explore-result{
+ box-sizing:border-box;width:100%;min-height:44px;border:2px solid transparent;border-radius:10px;padding:12px 14px;text-align:left;background:transparent;
+}
+#journeySection .day-grid .journey-day-button[aria-current="true"],
+#exploreSection .explore-results .explore-result[aria-current="true"]{
+ background:#efe4ed;border-color:#bf9648;color:#50324c;font-weight:700;
+ box-shadow:inset 0 0 0 1px #fffaf5;
+}
+#journeySection .day-grid .journey-day-button[aria-current="true"] .journey-list-title,
+#exploreSection .explore-results .explore-result[aria-current="true"] .explore-result-name{
+ color:#50324c;font-weight:700;
+}
+#journeySection .day-grid .journey-day-button:focus-visible,
+#exploreSection .explore-results .explore-result:focus-visible{
+ outline:2px solid #bf9648;outline-offset:2px;
+}
+#journeySection .day-grid .journey-day-button[aria-current="true"]:focus-visible,
+#exploreSection .explore-results .explore-result[aria-current="true"]:focus-visible{
+ outline:2px solid #76536d;outline-offset:2px;
+}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
