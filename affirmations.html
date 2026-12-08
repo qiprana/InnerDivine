@@ -550,7 +550,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <a href="about.html">About</a>
 <a href="acknowledgements.html">Gratitude</a>
 </nav>
-<header class="hero affirmations-hero"><p class="eyebrow">A moment to connect</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">Begin with an affirmation. Carry its meaning into your day.</p></header>
+<header class="hero affirmations-hero"><p class="eyebrow">INNER DIVINE · A DAILY RITUAL</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A quiet space to read, reflect, and nurture what matters.</p></header>
 <main class="daily-shell">
 <nav class="practice-choice-panel" id="dailyPracticeNav" aria-label="Daily Practice navigation">
  <div class="practice-choice-inner" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
@@ -608,41 +608,49 @@ body .site-nav .brand{margin-right:auto;border:0}
  </details>
 </section>
 <section id="exploreSection" class="id-explore" role="tabpanel" aria-labelledby="exploreMode" hidden>
- <header class="practice-section-head">
-  <p class="practice-eyebrow">An invitation to explore</p>
-  <h2>What would you like to nurture today?</h2>
-  <p>Discover affirmations through the qualities and intentions that speak to you.</p>
- </header>
- <div class="explore-tools">
-  <label class="explore-search-label"><span class="sr-only">Search affirmations</span><span aria-hidden="true">⌕</span><input id="exploreSearch" type="search" placeholder="Search affirmations, ideas or intentions…" autocomplete="off"></label>
-  <label class="favorite-filter-label"><span class="sr-only">Filter saved lists</span><select id="exploreFavoritesFilter" aria-label="Choose a favorite list"></select></label>
-  <button id="favoritesManageToggle" class="favorites-manage-toggle" type="button" aria-expanded="false" aria-controls="favoritesManagePanel">Manage lists</button>
- </div>
- <div id="favoritesManagePanel" class="favorites-manage-panel" hidden></div>
- <div id="exploreTopics" class="explore-topic-strip" role="group" aria-label="Explore affirmation themes"></div>
- <p id="exploreMatchCount" class="explore-count" aria-live="polite"></p>
- <div class="explore-workspace">
-  <aside id="exploreResults" class="explore-results" aria-label="Matching affirmations"></aside>
-  <article id="exploreReader" class="explore-reader">
-   <p id="exploreSource" class="reader-eyebrow"></p>
-   <h3 id="exploreTitle"></h3>
-   <p id="exploreWords"></p>
-   <div id="exploreMeaning" class="reader-meaning"></div>
-   <div class="reader-action-row">
-    <button id="exploreFavorite" type="button" aria-pressed="false">♡ Favorite</button>
-    <button id="exploreLists" type="button">+ List</button>
-    <button id="exploreReflect" type="button">✎ Reflect</button>
-    <button id="exploreComplete" class="primary-practice-action" type="button">✓ Mark Practiced</button>
-   </div>
-   <div id="exploreFavoritePanel" class="favorite-editor" hidden></div>
-   <div id="exploreNotesPanel" class="reflection-panel" hidden></div>
-   <button id="exploreOpenPlayer" class="explore-player-link" type="button">Open the original video practice &amp; complete library ↓</button>
-  </article>
- </div>
- <details id="fullLibraryDetails" class="full-library-details">
-  <summary>Original video player &amp; complete affirmation library</summary>
-  <div id="exploreLegacyMount"></div>
- </details>
+  <header class="practice-section-head explore-page-head">
+    <p class="practice-eyebrow">The InnerDivine Library</p>
+    <h2>Explore Affirmations</h2>
+    <p>Begin with the Universal Affirmations, or explore a quality you wish to nurture.</p>
+  </header>
+  <div id="exploreTopics" class="explore-topic-strip" role="group" aria-label="Affirmation collections and themes"></div>
+  <div class="explore-tools">
+    <label class="explore-search-label">
+      <span class="sr-only">Search affirmations</span>
+      <span class="search-glyph" aria-hidden="true">⌕</span>
+      <input id="exploreSearch" type="search" placeholder="Search affirmations or intentions…" autocomplete="off">
+    </label>
+    <div class="explore-list-actions">
+      <button id="exploreFavoritesButton" class="explore-favorites-pill" type="button" aria-pressed="false">♡ Favorites</button>
+      <button id="exploreListsButton" class="explore-lists-pill" type="button" aria-controls="exploreListsPanel" aria-expanded="false">My lists ▾</button>
+      <div id="exploreListsPanel" class="explore-lists-panel" hidden>
+        <p class="explore-lists-heading">Saved collections</p>
+        <div id="exploreListsChoices" class="explore-lists-choices"></div>
+        <button id="favoritesManageToggle" class="favorites-manage-toggle" type="button" aria-expanded="false" aria-controls="favoritesManagePanel">Manage or create lists</button>
+        <div id="favoritesManagePanel" class="favorites-manage-panel" hidden></div>
+      </div>
+    </div>
+  </div>
+  <p id="exploreMatchCount" class="explore-count" aria-live="polite"></p>
+  <section id="universalFeature" class="universal-feature" aria-label="Seven Universal Affirmations"></section>
+  <div class="explore-workspace" id="exploreWorkspace" hidden>
+    <aside id="exploreResults" class="explore-results" aria-label="Matching affirmations"></aside>
+    <article id="exploreReader" class="explore-reader">
+      <p id="exploreSource" class="reader-eyebrow"></p>
+      <h3 id="exploreTitle"></h3>
+      <p id="exploreWords"></p>
+      <div id="exploreMeaning" class="reader-meaning"></div>
+      <div class="reader-action-row">
+        <button id="exploreFavorite" type="button" aria-pressed="false">♡ Favorite</button>
+        <button id="exploreLists" type="button">+ List</button>
+        <button id="exploreReflect" type="button">✎ Reflect</button>
+        <button id="exploreComplete" class="primary-practice-action" type="button">✓ Mark Practiced</button>
+      </div>
+      <div id="exploreFavoritePanel" class="favorite-editor" hidden></div>
+      <div id="exploreNotesPanel" class="reflection-panel" hidden></div>
+    </article>
+  </div>
+  <div id="exploreReferenceLibrary" hidden aria-hidden="true"></div>
 </section>
 <div id="personalWorkspace" class="personal-workspace personalize-hub" data-personalized-library hidden>
  <section id="createSection" class="id-create" role="tabpanel" aria-labelledby="createMode" hidden>
