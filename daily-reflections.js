@@ -96,13 +96,28 @@ const promptCollections=[
  ['Nourishing Myself','What would help me care for my body, mind and inner life today?'],
  ['Rest and Renewal','What gives me a sense of renewal, and how can I make space for it?']]]
 ];
+promptCollections.push(...[["Affirmations & Inner Divine",[["Understanding Inner Divine","What do I understand by Inner Divine?"],["Divine Alignment","What does divine alignment mean to me? How do my daily choices, words and actions reflect my deeper purpose?"],["An Instrument of Love","What does it mean to me to be an instrument of love?"],["A Channel of Grace","What do I understand by grace, and how might I share it with those around me?"],["Healthy Body, Loving Mind","What does a healthy body and a loving mind mean to me?"],["Pure Thoughts, Sweet Words, Selfless Deeds","What do pure thoughts, sweet words and selfless deeds mean to me in everyday life?"],["Love, Dignity & Respect","How do I understand love, dignity and respect? How do I express them in my relationships?"],["Radiating Love & Blessings","What does it mean to radiate love and blessings through my thoughts and interactions?"],["Connected to the Divine","What does being connected to the divine mean to me?"],["Inner Connection & Serenity","What helps me feel connected with my inner self and recognize serenity in others?"],["Recognising Virtues & Joy","What does joy mean to me? How do I experience joy when I recognize and appreciate the virtues in others?"],["Joy Through Connection","What do I discover about joy when I connect with and learn from other people?"],["Healthy Body, Creative Mind","How do I nurture a resilient body and a constructive, creative, loving mind?"],["Restful Sleep","What does rest and renewal mean to me, and how can I make space for them?"]]]]);
 const generatedItems=promptCollections.flatMap(([category,rows])=>rows.map(([title,question])=>({title,question,category,id:'journal-theme-'+hash(category+'|'+question)})));
 let promptCategory=promptCollections[0][0],promptIndex=0;
+function personalAffirmationPrompts(){
+ try{
+  const raw=JSON.parse(localStorage.getItem('innerdivine.personalizedAffirmations.v1')||'[]');
+  const entries=Array.isArray(raw)?raw:Array.isArray(raw.entries)?raw.entries:[];
+  return entries.flatMap(entry=>{
+   const affirmation=typeof entry.text==='string'?entry.text:typeof entry.affirmation==='string'?entry.affirmation:'';
+   if(!affirmation.trim()||!entry.id)return [];
+   const title=entry.title||'My affirmation';
+   const question='What does this affirmation mean to me, and how can I embody it in my daily life?';
+   return [{id:'journal-personal-'+entry.id,title,question,category:'My Affirmations',sourceAffirmation:affirmation}];
+  });
+ }catch(e){return [];}
+}
+
 function renderGenerator(){
  const host=$('drPromptCategories'),reader=$('drGeneratedPrompt');host.replaceChildren();
- promptCollections.forEach(([category])=>{const b=button(category,()=>{promptCategory=category;promptIndex=0;renderGenerator();});b.setAttribute('aria-pressed',String(category===promptCategory));host.append(b);});
- const candidates=generatedItems.filter(item=>item.category===promptCategory),item=candidates[promptIndex%candidates.length];
- const panel=card(item,true);panel.querySelector('h2').before(node('p','dr-card-tag',item.category));reader.replaceChildren(panel);
+ const personal=personalAffirmationPrompts();const choices=promptCollections.map(x=>x[0]);if(personal.length)choices.push('My Affirmations');if(!choices.includes(promptCategory))promptCategory=choices[0];choices.forEach(category=>{const b=button(category,()=>{promptCategory=category;promptIndex=0;renderGenerator();});b.setAttribute('aria-pressed',String(category===promptCategory));host.append(b);});
+ const candidates=[...generatedItems,...personalAffirmationPrompts(),...personal].filter(item=>item.category===promptCategory),item=candidates[promptIndex%candidates.length];
+ const panel=card(item,true);panel.querySelector('h2').before(node('p','dr-card-tag',item.category));if(item.sourceAffirmation)panel.querySelector('.dr-question').before(node('p','dr-question',item.sourceAffirmation));reader.replaceChildren(panel);
 }
 $('drNextPrompt').addEventListener('click',()=>{promptIndex++;renderGenerator();});
 function renderWrite(){
