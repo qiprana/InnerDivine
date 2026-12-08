@@ -949,6 +949,16 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 #journeySection #journeyDayLabel{margin:0 0 4px}
 #journeySection #journeyReader .journey-reading{margin-top:8px}
 </style>
+<style id="approved-journey-compaction">
+#journeySection #journeyReader{padding-top:20px}
+#journeySection #journeyReader>.document-om{font-size:2rem;margin:0 auto 6px}
+#journeySection #journeyReader .day-header{min-height:0;margin:0 auto 8px;padding:0 110px}
+#journeySection #journeyReader #journeyDayLabel{font-size:.9rem!important;line-height:1.35;margin:0 0 4px}
+#journeySection #journeyReader #journeyDayTitle{font-size:clamp(1.45rem,2vw,1.85rem)!important;line-height:1.2;margin:0}
+#journeySection #journeyReader #journeyNext{min-height:36px;padding:7px 13px;font-size:.9rem}
+#journeySection #journeyReader .journey-reading{margin-top:8px}
+@media(max-width:650px){#journeySection #journeyReader{padding-top:16px}#journeySection #journeyReader .day-header{padding:0;gap:8px}#journeySection #journeyReader #journeyNext{position:static;transform:none}}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1016,7 +1026,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
   <section class="make-personal-guide" aria-label="Make It Personal"><h2>Make It Personal</h2><p>Take a few moments to connect with yourself, open your heart and experience the words.</p><div class="make-personal-steps"><div class="make-personal-step" title="Settle into the present moment."><span class="make-personal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span>Center</span><small class="make-personal-description">Bring your attention inward.</small></div><div class="make-personal-step" title="Let your breath become gentle and natural."><span class="make-personal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h12a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8a3 3 0 1 1-3 3"/></svg></span><span>Breathe</span><small class="make-personal-description">Take a few gentle breaths.</small></div><div class="make-personal-step" title="Listen where audio is available, or hear yourself speak the words."><span class="make-personal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 4-4 4-4 8a4 4 0 0 1-8 0m4-8a2 2 0 1 1 4 0c0 2-3 2-3 5"/></svg></span><span>Listen</span><small class="make-personal-description">Hear the words with awareness.</small></div><div class="make-personal-step" title="Read slowly and with awareness."><span class="make-personal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2v15"/></svg></span><span>Read</span><small class="make-personal-description">Read slowly and understand the meaning.</small></div><div class="make-personal-step" title="Connect the words with your feelings, choices and actions."><span class="make-personal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5a5.5 5.5 0 0 0-7.8 0L12 6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.2A5.5 5.5 0 0 0 20.8 5Z"/></svg></span><span>Internalize</span><small class="make-personal-description">Connect the meaning to your heart and life.</small></div><div class="make-personal-step" title="Reflect on what resonates and how you can live it."><span class="make-personal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="14" height="18" rx="2"/><path d="M8 2v3m6-3v3M8 9h6m-6 4h3m3 7 1-4 5-5 3 3-5 5z"/></svg></span><span>Journal</span><small class="make-personal-description">Write what you feel and wish to live.</small></div></div><p class="make-personal-closing">Let the words become a conscious part of how you live.</p></section>
 
   <section id="universalFeature" class="universal-feature" aria-label="Pillars of Inner Divine"></section>
-  <section id="selfFeature" class="self-feature" aria-label="Divine Within" hidden></section>
+  <section id="selfFeature" class="self-feature" aria-label="Self-Affirmations" hidden></section>
   <section id="sankalpaFeature" hidden class="document-boundary explore-standalone-frame" aria-labelledby="dailySankalpaTitle" style="margin-top:24px;text-align:center">
 <div class="document-om" aria-hidden="true">ॐ</div><h2 id="dailySankalpaTitle">My Daily Sankalpa</h2>
 <p>I honor the life that flows through me.<br>I honor the body that carries me.<br>I honor the mind that enables me to learn and grow.<br>I honor the heart that allows me to love and serve.<br>I honor the soul that illuminates my journey.</p>
@@ -1570,7 +1580,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261207reflectionjourneyalignment" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261208compactself" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
