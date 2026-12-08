@@ -736,6 +736,19 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #contemplationSection .reflection-panel{margin:16px 0 8px;text-align:left;font-size:1rem}
 #contemplationSection .reflection-panel textarea{width:100%;box-sizing:border-box}
 </style>
+<style id="global-backup-navigation">
+#dailyPracticeNav .global-library-tools{max-width:1190px;margin:0 auto;padding:10px 0;position:relative;z-index:2}
+#dailyPracticeNav .global-library-tools .explore-tools{margin:0;max-width:none;width:100%}
+#dailyPracticeNav .global-library-tools [hidden]{display:none!important}
+#dailyPracticeNav .global-library-tools .explore-lists-panel{z-index:10}
+.site-nav .site-backup-open{font:inherit;color:inherit;background:transparent;border:0;padding:8px;cursor:pointer;white-space:nowrap}
+.site-backup-dialog{width:min(620px,92vw);max-height:85vh;overflow:auto;box-sizing:border-box;border:1px solid #e2cfb8;border-radius:24px;background:#fffaf5;color:#62415c;padding:30px;font:1rem/1.6 Georgia,serif}
+.site-backup-dialog::backdrop{background:rgba(49,32,46,.35)}
+.site-backup-dialog h2{text-align:center;font:italic 500 2rem Georgia,serif}
+.site-backup-dialog .backup-close{text-align:right}.site-backup-dialog .backup-close button{border:0;background:transparent;color:#76536d;font-size:1.6rem;cursor:pointer}
+.site-backup-dialog .practice-backup-buttons{display:flex;flex-wrap:wrap;gap:15px}
+.site-backup-dialog .practice-backup-buttons button{background:#76536d;color:white;border:0;border-radius:99px;padding:12px 18px;cursor:pointer}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -745,18 +758,11 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 <a href="why-affirmations.html">Why Affirmations?</a>
 <a href="about.html">About</a>
 <a href="acknowledgements.html">Gratitude</a>
+<button type="button" id="siteBackupOpen" class="site-backup-open">Save &amp; Backup</button>
 </nav>
 <header class="hero affirmations-hero"><p class="eyebrow">Inner Divine</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A space to nurture awareness, gratitude, loving thoughts, and purposeful actions through reflection and daily practice.</p></header>
 <nav class="practice-choice-panel" id="dailyPracticeNav" aria-label="Daily Practice navigation">
- <div class="practice-choice-inner" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
-  <button id="journeyMode" role="tab" aria-controls="journeySection" aria-selected="true" type="button">My Journey</button>
-  <button id="exploreMode" role="tab" aria-controls="exploreSection" aria-selected="false" type="button">Explore Affirmations</button>
-  <button id="contemplationMode" role="tab" aria-controls="contemplationSection" aria-selected="false" type="button">Deeper Reflections</button>
-  <button id="createMode" role="tab" aria-controls="createSection" aria-selected="false" type="button">Create Personalized Affirmations</button>
- </div>
-</nav>
-<main class="daily-shell">
-<div class="global-library-tools" aria-label="Search and saved affirmations"><div class="explore-tools">
+ <div class="global-library-tools" aria-label="Search and saved affirmations"><div class="explore-tools">
     <label class="explore-search-label">
       <span class="sr-only">Search affirmations</span>
       <span class="search-glyph" aria-hidden="true">⌕</span>
@@ -773,6 +779,14 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
       </div>
     </div>
   </div></div>
+<div class="practice-choice-inner" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
+  <button id="journeyMode" role="tab" aria-controls="journeySection" aria-selected="true" type="button">My Journey</button>
+  <button id="exploreMode" role="tab" aria-controls="exploreSection" aria-selected="false" type="button">Explore Affirmations</button>
+  <button id="contemplationMode" role="tab" aria-controls="contemplationSection" aria-selected="false" type="button">Deeper Reflections</button>
+  <button id="createMode" role="tab" aria-controls="createSection" aria-selected="false" type="button">Create Personalized Affirmations</button>
+ </div>
+</nav>
+<main class="daily-shell">
 <section id="journeySection" class="id-journey" role="tabpanel" aria-labelledby="journeyMode">
 <div class="journey-workspace journey-grace-layout">
 <button class="journey-mobile-toggle" id="journeySidebarToggle" type="button" aria-controls="journeySidebar" aria-expanded="false">View all 21 days <span aria-hidden="true">⌄</span></button>
@@ -1204,12 +1218,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </details>
 
   </section>
-  <section class="practice-backup" aria-label="Backup and restore all practice data">
-   <h3>Keep your practice safe</h3>
-   <p>Export or restore your journey, favorites, reflection notes, and saved personal affirmations together.</p>
-   <div class="practice-backup-buttons"><button id="practiceExport" type="button">Download practice backup (JSON)</button><label>Restore practice backup <input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
-   <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
-  </section>
+  
  </section>
   
  </section>
@@ -1894,4 +1903,11 @@ const core=player('core');})();
  else restoreTransferredDraft();
 })();
 </script>
-<script id="innerdivine-practice-sticky-offset">(function(){const nav=document.querySelector('.site-nav');if(!nav)return;const set=()=>document.documentElement.style.setProperty('--innerdivine-header-height',Math.ceil(nav.getBoundingClientRect().height)+'px');set();window.addEventListener('resize',set,{passive:true});if('ResizeObserver' in window)new ResizeObserver(set).observe(nav);})();</script></body></html>
+<script id="innerdivine-practice-sticky-offset">(function(){const nav=document.querySelector('.site-nav');if(!nav)return;const set=()=>document.documentElement.style.setProperty('--innerdivine-header-height',Math.ceil(nav.getBoundingClientRect().height)+'px');set();window.addEventListener('resize',set,{passive:true});if('ResizeObserver' in window)new ResizeObserver(set).observe(nav);})();</script><dialog id="siteBackupDialog" class="site-backup-dialog" aria-labelledby="siteBackupTitle"><form method="dialog" class="backup-close"><button aria-label="Close backup">×</button></form><div class="document-om" aria-hidden="true">ॐ</div><h2 id="siteBackupTitle">Save &amp; Backup</h2><p>Your practice is saved in this browser. Download a complete backup to keep it safe or move it to another device.</p><section class="practice-backup" aria-label="Backup and restore all practice data">
+   <h3>Keep your practice safe</h3>
+   <p>Export or restore your journey, favorites, reflection notes, and saved personal affirmations together.</p>
+   <div class="practice-backup-buttons"><button id="practiceExport" type="button">Download practice backup (JSON)</button><label>Restore practice backup <input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
+   <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
+  </section></dialog><script>
+(function(){const dialog=document.getElementById('siteBackupDialog');const open=()=>{if(!dialog.open)dialog.showModal();};document.getElementById('siteBackupOpen').addEventListener('click',open);if(location.hash==='#backup')open();window.addEventListener('hashchange',()=>{if(location.hash==='#backup')open();});})();
+</script></body></html>
