@@ -1,0 +1,47 @@
+name: InnerDivine browser regression tests
+
+on:
+  push:
+    branches:
+      - preview
+      - "innerdivine-*"
+  pull_request:
+    branches:
+      - preview
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-practice:
+    name: Daily Practice (${{ matrix.browser }} / ${{ matrix.viewport }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        viewport: [desktop, mobile]
+    env:
+      INNERDIVINE_BROWSER: ${{ matrix.browser }}
+      INNERDIVINE_VIEWPORT: ${{ matrix.viewport }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Run actual browser tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-${{ matrix.browser }}-${{ matrix.viewport }}
+          path: test-results/
+          if-no-files-found: ignore
