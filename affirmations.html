@@ -753,6 +753,42 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #exploreSection #exploreTopics{margin-top:18px}
 #personalWorkspace .personal-guidance-top{padding-top:12px}
 </style>
+<style id="contemplation-layout">
+#contemplationSection .explore-reader .document-om{margin:0 auto 12px}
+#contemplationSection .explore-reader .reader-eyebrow{text-align:center;margin:0 0 12px}
+#contemplationSection .explore-reader h3{text-align:center;color:#76536d;font:italic 600 clamp(1.5rem,2.2vw,2rem)/1.3 Georgia,serif;margin:0 0 20px}
+#contemplationSection .explore-standalone-frame{position:relative;max-width:1000px;margin:20px auto;padding:clamp(22px,4vw,48px);font:400 1.12rem/1.85 Georgia,serif;color:#4b2e49}
+#contemplationSection .explore-standalone-frame::before{content:"";position:absolute;top:12px;left:12px;width:30px;height:30px;border-top:2px solid #cba14d;border-left:2px solid #cba14d;pointer-events:none}
+#contemplationSection .explore-workspace{display:grid;grid-template-columns:minmax(290px,23%) minmax(0,1fr);gap:clamp(16px,1.7vw,31px);align-items:start;padding:0;border:0;background:transparent}
+#contemplationSection .explore-workspace::before{display:none}
+#contemplationSection .explore-results{position:sticky;top:calc(var(--id-nav-top) + 79px);max-height:calc(100vh - var(--id-nav-top) - 100px);overflow:auto;padding:20px 18px;border:1px solid #e6d5c9;border-radius:20px;background:linear-gradient(155deg,#fffaf5,#f9f0eb)}
+#contemplationSection .explore-result{padding:12px 14px;min-height:44px;border:0;border-radius:7px}
+#contemplationSection .explore-result-name{font:500 .98rem/1.35 Georgia,"Times New Roman",serif;color:#61465e}
+#contemplationSection .explore-result[aria-current="true"]{background:#efe4ed}
+#contemplationSection .explore-result[aria-current="true"] .explore-result-name{font-weight:700;color:#50324c}
+#contemplationSection .explore-reader{position:relative;background:linear-gradient(125deg,#fff5e9,#fffaf5 45%,#f8efec);border:1px solid #e2cfb8;border-radius:24px;padding:clamp(24px,3vw,40px) clamp(22px,3.5vw,47px)}
+#contemplationSection .explore-reader::before{content:"";position:absolute;top:12px;left:12px;width:30px;height:30px;border-top:2px solid #cba14d;border-left:2px solid #cba14d;pointer-events:none}
+#contemplationSection .explore-reader h3{font:italic 500 clamp(1.95rem,3vw,2.85rem)/1.22 Georgia,"Times New Roman",serif;text-align:center;color:#62415c}
+#contemplationSection .explore-view-selector{display:flex;justify-content:flex-end;gap:6px;margin:12px 0}
+#contemplationSection .explore-view-selector button{padding:9px 14px;border:1px solid #e2cfb8;border-radius:99px;background:#fffaf5;color:#76536d;font:600 .9rem Georgia,serif;cursor:pointer}
+#contemplationSection .explore-view-selector button[aria-pressed="true"]{background:#76536d;color:white}
+
+#contemplationSection{max-width:none;padding:0;margin:20px auto;border:0;background:none;box-shadow:none}
+#contemplationSection::before{display:none}
+#contemplationSection [hidden]{display:none!important}
+#contemplationSection .explore-workspace{display:grid;grid-template-columns:minmax(260px,23%) minmax(0,1fr);gap:24px;align-items:start;padding:0;background:none;border:0}
+#contemplationSection .explore-results{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto;padding:12px;border:1px solid #e2cfb8;border-radius:18px;background:#fffaf5}
+#contemplationSection .explore-result{display:block;text-align:left;padding:14px;border:1px solid transparent;border-bottom:1px solid #e2cfb8;background:transparent;color:#62415c;font:500 1rem/1.5 Georgia,serif;cursor:pointer}
+#contemplationSection .explore-result[aria-current=true]{background:#efe4ed;border-radius:10px;border-color:#dfccd5}
+#contemplationSection .explore-reader,#contemplationCards .trial-affirmation-card{min-width:0;box-sizing:border-box;background:linear-gradient(125deg,#fff5e9,#fffaf5 45%,#f8efec);border:1px solid #e2cfb8;border-radius:24px;padding:clamp(20px,3vw,40px)}
+#contemplationSection h3{font:italic 500 clamp(1.3rem,2.3vw,2rem)/1.4 Georgia,serif;text-align:center;color:#62415c}
+#contemplationSection .contemplation-actions{justify-content:center}
+#contemplationCards{display:grid;gap:18px;grid-template-columns:1fr}
+#contemplationCards[data-view=cards]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#contemplationCards .trial-affirmation-card h3{font-size:1.25rem}
+#contemplationSection .reflection-panel{overflow-wrap:anywhere}
+@media(max-width:820px){#contemplationSection .explore-workspace{grid-template-columns:1fr}#contemplationSection .explore-results{max-height:240px}#contemplationCards[data-view=cards]{grid-template-columns:1fr}}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -856,8 +892,19 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
   <div id="exploreTrialCards" hidden aria-label="Affirmation collection"></div>
   <div id="exploreReferenceLibrary" hidden aria-hidden="true"></div>
 </section>
-<section id="contemplationSection" role="tabpanel" aria-labelledby="contemplationMode" hidden class="document-boundary explore-standalone-frame" >
-<div class="document-om" aria-hidden="true">ॐ</div><h2 id="contemplationTitle">Deeper Reflections</h2><p class="document-invitation">Questions for deeper contemplation</p><ul>
+<section id="contemplationSection" role="tabpanel" aria-labelledby="contemplationMode" hidden>
+<div id="contemplationViewSelector" class="explore-view-selector" role="group" aria-label="Reflection view">
+<button type="button" data-view="panel" aria-pressed="true">Panel view</button>
+<button type="button" data-view="list" aria-pressed="false">List view</button>
+<button type="button" data-view="cards" aria-pressed="false">Card view</button>
+</div>
+<p class="explore-count">7 questions for deeper contemplation</p>
+<div id="contemplationWorkspace" class="explore-workspace">
+<aside id="contemplationResults" class="explore-results" aria-label="Contemplation questions"></aside>
+<article id="contemplationReader" class="explore-reader"></article>
+</div>
+<div id="contemplationCards" hidden></div>
+<div id="contemplationSource" hidden><ul>
 <li>Who am I when I set aside all my titles, roles, and responsibilities?</li>
 <li>Am I extending to myself the same compassion that I offer others?</li>
 <li>What does my soul need that my busy mind has been overlooking?</li>
@@ -865,7 +912,8 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 <li>Can I experience fulfillment without constantly accomplishing something?</li>
 <li>Am I living from my inner truth or from the expectations of others?</li>
 <li>What would it mean to be completely at peace with myself?</li>
-</ul></section>
+</ul></div>
+</section>
 <div id="personalWorkspace" class="personal-workspace personalize-hub" data-personalized-library hidden>
  <section id="createSection" class="id-create" role="tabpanel" aria-labelledby="createMode" hidden>
   
@@ -1374,7 +1422,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261207globalreflection" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261207reflectionviews" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
