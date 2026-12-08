@@ -21,13 +21,14 @@ const selfAffirmationTexts=new Set(withinCards.map(card=>card.querySelector('.se
 withinCards.forEach(card=>{
  const title=card.querySelector('h3')?.textContent?.trim();
  const affirmation=card.querySelector('.self-affirmation-text')?.textContent?.trim();
- if(title&&affirmation&&!pool.some(x=>x.affirmation===affirmation))pool.push({title,affirmation,sourceTitle:'Within Me · '+title,within:true});
+ const identity=card.dataset.legacyAffirmation||affirmation;
+ if(title&&affirmation&&!pool.some(x=>(x.identity||x.affirmation)===identity))pool.push({title,affirmation,identity,sourceTitle:'Within Me · '+title,within:true});
 });
 pool.forEach(item=>{
  if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}
 });
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
-pool.forEach((item,i)=>{item.id='aff-'+hash(item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7)item.tags.unshift('universal');if(selfAffirmationTexts.has(item.affirmation))item.tags.unshift('self');});
+pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7)item.tags.unshift('universal');if(selfAffirmationTexts.has(item.affirmation))item.tags.unshift('self');});
 const byId=new Map(pool.map(item=>[item.id,item]));
 function safeGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(error){return fallback;}}
 function safeSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(error){alert('This browser could not save your changes. Check available storage or private browsing settings.');return false;}}
@@ -168,7 +169,7 @@ function matchingMeaning(item){
   const text=card.querySelector(':scope > .self-affirmation-text')?.textContent||card.querySelector(':scope > p:not(.card-topic)')?.textContent;
   return text&&text.trim().replace(/\s+/g,' ')===item.affirmation.trim().replace(/\s+/g,' ');
  });
- const card=same||cards.find(card=>card.querySelector('h3')?.textContent.trim()===item.title);
+ const card=cards.find(card=>card.dataset.legacyAffirmation===item.identity&&card.dataset.legacyAffirmation)||cards.find(card=>card.querySelector('h3')?.textContent.trim()===item.title&&card.querySelector('.self-affirmation-text')?.textContent.trim()===item.affirmation)||same||cards.find(card=>card.querySelector('h3')?.textContent.trim()===item.title);
  const details=card?.querySelector('.core-meaning')||card?.querySelector('.within-reflection-details');
  return details?details.cloneNode(true):null;
 }
@@ -516,7 +517,7 @@ function decorateLibraryCards(){
  cards.forEach(card=>{
   const raw=card.querySelector(':scope > .self-affirmation-text')?.textContent||card.querySelector(':scope > p:not(.card-topic)')?.textContent||'';
   const normalized=raw.trim().replace(/\s+/g,' ');
-  const item=pool.find(x=>x.affirmation.replace(/\s+/g,' ')===normalized)
+  const item=pool.find(x=>card.dataset.legacyAffirmation&&x.identity===card.dataset.legacyAffirmation)||pool.find(x=>x.title===card.querySelector('h3')?.textContent?.trim()&&x.affirmation.replace(/\s+/g,' ')===normalized)||pool.find(x=>x.affirmation.replace(/\s+/g,' ')===normalized)
    ||pool.find(x=>x.title===card.querySelector('h3')?.textContent?.trim());
   if(!item)return;
   let buttons=card.querySelector('.innerdivine-card-actions');
