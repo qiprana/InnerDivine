@@ -20,15 +20,17 @@
 }
 </style>
 <style id="site-unified-library-toolbar">
-body .site-library-access{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#fffaf5;border-bottom:1px solid #e2cfb8;color:#76536d;position:relative;z-index:31}
-body .site-library-access .site-library-search{display:flex;align-items:center;gap:8px;flex:1;max-width:650px;min-width:200px;margin:0}
-body .site-library-access .site-library-search input{box-sizing:border-box;min-width:0;flex:1;width:100%;border:1px solid #dfccd5;border-radius:9px;padding:10px 12px;background:#fffdf9;font:400 1rem Georgia,serif;color:#62415c}
-body .site-library-access .site-library-control{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:9px 15px;border:1px solid #dfccd5;border-radius:99px;background:#fffaf5;color:#76536d;text-decoration:none;font:600 .95rem Georgia,serif;cursor:pointer;white-space:nowrap;margin:0}
+body .site-library-access{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;padding:6px max(22px,calc((100vw - 1390px)/2));background:rgba(246,238,230,.96);color:#76536d;position:relative;z-index:31}
+body .site-library-access .site-library-search{display:flex;align-items:center;gap:0;flex:0 1 300px;min-width:160px;margin:0;position:relative}
+body .site-library-access .site-library-search input{box-sizing:border-box;min-width:0;flex:1;width:100%;height:34px;border:1px solid #dfccd5;border-radius:7px;padding:6px 34px 6px 11px;background:#fffaf5;font:400 .88rem Georgia,serif;color:#62415c}
+body .site-library-access .site-library-search button.site-library-control{position:absolute;right:3px;top:2px;width:30px;height:30px;min-height:0;padding:0}
+body .site-library-access .site-library-control{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;min-height:30px;padding:5px 4px;border:0;border-radius:5px;background:transparent;color:#76536d;text-decoration:none;font:500 .88rem Georgia,serif;cursor:pointer;white-space:nowrap;margin:0}
 body .site-library-access .site-library-control:hover,body .site-library-access .site-library-control[aria-pressed=true]{background:#efe4ed}
-body .site-library-access .explore-list-actions{display:flex;gap:10px;align-items:center;position:relative;flex-wrap:wrap}
+body .site-library-access .site-library-control:focus-visible{outline:2px solid #a17c39;outline-offset:2px}
+body .site-library-access .explore-list-actions{display:flex;gap:14px;align-items:center;position:relative;flex-wrap:wrap}
 body .site-library-access .explore-lists-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:45;width:min(340px,85vw)}
 body .site-library-access [hidden]{display:none!important}
-@media(max-width:600px){body .site-library-access{gap:8px;padding:10px 12px}body .site-library-access .site-library-search{flex-basis:100%;max-width:none}body .site-library-access .site-library-control{padding:8px 12px;font-size:.87rem}}
+@media(max-width:600px){body .site-library-access{gap:8px 12px;padding:7px 12px;justify-content:center}body .site-library-access .site-library-search{flex:1 1 100%;max-width:none}body .site-library-access .site-library-control{font-size:.85rem}}
 </style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
@@ -40,7 +42,7 @@ body .site-library-access [hidden]{display:none!important}
 <a href="acknowledgements.html">Gratitude</a>
 </nav>
 <div class="site-library-access" aria-label="Search and saved affirmations">
-<form class="site-library-search" action="affirmations.html#search" method="get" role="search"><input type="search" name="q" placeholder="Search affirmations…" aria-label="Search affirmations"><button type="submit" class="site-library-control">Search</button></form>
+<form class="site-library-search" action="affirmations.html#search" method="get" role="search"><input type="search" name="q" placeholder="Search affirmations…" aria-label="Search affirmations"><button type="submit" class="site-library-control" aria-label="Search" title="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></form>
 <div class="explore-list-actions"><a class="site-library-control" href="affirmations.html#favorites">♡ Favorites</a><a class="site-library-control" href="affirmations.html#lists">My lists ▾</a></div>
 <a class="site-library-control" href="affirmations.html#backup">Save &amp; Backup</a>
 </div>
