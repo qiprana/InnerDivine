@@ -40,5 +40,14 @@ function openEmotion(i){active=i;overview.hidden=true;detail.hidden=false;render
 library.forEach((entry,i)=>{const b=btn('',()=>openEmotion(i),'em-overview-card');b.append(el('h3','',entry[0]),el('p','',themes[i]));overview.append(b);});
 
 function renderLibrary(){const rail=$('emLibraryTitles'),reader=$('emLibraryReader');rail.replaceChildren();library.forEach((entry,i)=>{const b=btn(entry[0],()=>{active=i;renderLibrary();},'dr-title');b.setAttribute('aria-current',String(active===i));rail.append(b);});const [title,description,...questions]=library[active],card=el('article','dr-card');card.append(btn('← All emotions',()=>{detail.hidden=true;overview.hidden=false;},'em-back-link'),el('div','dr-om','ॐ'),el('p','dr-card-tag','Emotions'),el('h2','',title),el('p','em-intro',description));questions.forEach(q=>card.append(el('p','dr-question',q)));const field=el('textarea');field.placeholder='What do these questions bring up for me?';field.setAttribute('aria-label','Reflection on '+title);field.maxLength=10000;field.value=drafts.get(title)||'';field.addEventListener('input',()=>drafts.set(title,field.value));const status=el('p','dr-status');status.setAttribute('role','status');const actions=el('div','dr-actions');actions.append(btn('Save reflection',()=>{if(!field.value.trim()){status.textContent='Write a reflection first.';return;}try{saveEntry({id:uid(),affirmationId:'emotion-'+title.toLowerCase(),kind:'emotion-library',title,text:field.value.trim(),createdAt:new Date().toISOString()});drafts.delete(title);field.value='';confirmSave(status);renderHistory();}catch(e){status.textContent='Could not save.';}},'dr-action dr-primary'));card.append(field,actions,status);reader.replaceChildren(card);}
+function selectEmotionSection(section){
+ $('emCheckinSection').hidden=section!=='checkin';
+ $('drEmotionLibrary').hidden=section!=='library';
+ $('emHistorySection').hidden=section!=='history';
+ document.querySelectorAll('[data-emotion-section]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.emotionSection===section)));
+ if(section==='history')renderHistory();
+}
+document.querySelectorAll('[data-emotion-section]').forEach(b=>b.addEventListener('click',()=>selectEmotionSection(b.dataset.emotionSection)));
 renderChips();renderPrompts();renderLibrary();renderHistory();
+selectEmotionSection('checkin');
 })();
