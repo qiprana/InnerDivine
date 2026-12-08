@@ -143,8 +143,13 @@
           titleInput.value = entry.title;
           textInput.value = entry.text;
           situationInput.value = entry.situation || "";
-          intentionInput.value = entry.intention || "";
-          actionInput.value = entry.action || "";
+          if (intentionInput.dataset.combined === "true") {
+            intentionInput.value = [entry.intention, entry.action].filter(Boolean).join("\n");
+            actionInput.value = "";
+          } else {
+            intentionInput.value = entry.intention || "";
+            actionInput.value = entry.action || "";
+          }
           if (contextDetails) contextDetails.open = !!(entry.situation || entry.intention || entry.action);
           saveButton.textContent = "Save changes";
           cancelButton.hidden = false;
