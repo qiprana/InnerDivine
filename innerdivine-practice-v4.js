@@ -384,25 +384,17 @@ function filteredItems(){
 }
 function renderExploreList(){
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
- const selfFeatured=selectedTopic==='self'&&favoriteFilter==='all'&&!search;
  $('universalFeature').hidden=!gratitudeFeatured;
- $('selfFeature').hidden=!selfFeatured;
- const sankalpaFeatured=selectedTopic==='sankalpa';
- const special=sankalpaFeatured;
- if($('sankalpaFeature'))$('sankalpaFeature').hidden=!sankalpaFeatured;
+ $('selfFeature').hidden=true;
+ const special=selectedTopic==='sankalpa';
+ $('sankalpaFeature').hidden=!special;
  document.querySelector('#exploreSection .explore-tools').hidden=special;
  $('exploreMatchCount').hidden=special;
- const trial=selectedTopic==='all'&&!special;
- const collectionView=trial&&exploreView!=='panel';
- if($('exploreViewSelector'))$('exploreViewSelector').hidden=!trial;
- if($('exploreTrialCards'))$('exploreTrialCards').hidden=!collectionView;
- $('exploreWorkspace').hidden=gratitudeFeatured||selfFeatured||special||collectionView;
+ const collectionView=!special&&exploreView!=='panel';
+ $('exploreViewSelector').hidden=special;
+ $('exploreTrialCards').hidden=!collectionView;
+ $('exploreWorkspace').hidden=special||collectionView;
  if(special){$('exploreReader').hidden=true;return;}
- if(gratitudeFeatured||selfFeatured){
-  $('exploreMatchCount').textContent=gratitudeFeatured?'7 Gratitude Affirmations':withinCards.length+' Self-Affirmations and reflections';
-  $('exploreReader').hidden=true;
-  return;
- }
  const items=filteredItems();$('exploreMatchCount').textContent=items.length+' affirmations';
  if(collectionView){renderTrialCards(items);return;}
  const list=$('exploreResults'),scrollTop=list.scrollTop;list.replaceChildren();
