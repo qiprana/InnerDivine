@@ -113,3 +113,13 @@ body nav.dr-tabs>button:focus-visible{outline:2px solid #bf9648;outline-offset:-
 .dr-journal-generator>p{text-align:center;color:#76536d;margin:0 0 12px}
 .dr-generator-actions{display:flex;justify-content:center;margin-top:10px}
 @media(max-width:760px){body nav.dr-tabs{padding:0 8px}body nav.dr-tabs>button{min-height:51px;padding:9px 4px 8px;font-size:.83rem}#dailyReflections .dr-category{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#dailyReflections #drPromptCategories{flex-wrap:wrap;overflow:visible;justify-content:center}}
+
+#dailyReflections #drWrite{max-width:none;width:100%;min-width:0}
+#drJournalTitles{box-sizing:border-box;display:grid;gap:5px;padding:16px;background:#fffaf5;border:1px solid #e2cfb8;border-radius:18px;align-content:start;max-height:680px;overflow:auto}
+#drWrite .dr-prompt-form,#drPersonalPrompts,#drSaved{max-width:900px;margin-left:auto;margin-right:auto}
+#dailyReflections .dr-prompt-nav{display:flex;justify-content:flex-end;margin:0}
+#dailyReflections .dr-prompt-nav .dr-action{font-size:.9rem;padding:6px 12px}
+#drReader,#drDailyPrompt,#drExploreCount{scroll-margin-top:calc(var(--id-global-nav-height,76px) + 72px);min-width:0}
+#dailyReflections #drPromptCategories{margin-bottom:10px}
+#drReader .dr-card-tag,#drDailyPrompt .dr-card-tag{text-align:center}
+@media(max-width:760px){#drJournalTitles{display:flex;overflow-x:auto;padding:8px}#drJournalTitles .dr-title{width:auto;flex:0 0 auto;white-space:nowrap}#dailyReflections .dr-prompt-nav{justify-content:center}}
