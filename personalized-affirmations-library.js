@@ -56,9 +56,9 @@
     const list = root.querySelector("[data-pa-items]");
     const count = root.querySelector("[data-pa-count]");
     const feedback = root.querySelector("[data-pa-feedback]");
-    const downloadButton = root.querySelector("[data-pa-download]");
-    const jsonDownloadButton = root.querySelector("[data-pa-download-json]");
-    const restoreInput = root.querySelector("[data-pa-restore]");
+    const downloadButton = root.querySelector("[data-pa-download]") || document.querySelector("#siteBackupDialog [data-pa-download]");
+    const jsonDownloadButton = root.querySelector("[data-pa-download-json]") || document.querySelector("#siteBackupDialog [data-pa-download-json]");
+    const restoreInput = root.querySelector("[data-pa-restore]") || document.querySelector("#siteBackupDialog [data-pa-restore]");
     if (![form, titleInput, textInput, situationInput, intentionInput, actionInput, saveButton, cancelButton, list, count, feedback, downloadButton, restoreInput].every(Boolean)) return;
 
     let editingId = null;
@@ -71,6 +71,12 @@
       });
       return notes;
     };
+    function backupStatus(message, error) {
+      const target = document.getElementById("personalBackupStatus");
+      if (!target) { status(message, error); return; }
+      target.textContent = message || "";
+      target.dataset.error = error ? "true" : "false";
+    }
     function status(message, error) {
       feedback.textContent = message || "";
       feedback.dataset.error = error ? "true" : "false";
@@ -230,9 +236,9 @@
       try {
         if (!window.InnerDivinePdfBackup) throw new Error("PDF export script unavailable");
         await window.InnerDivinePdfBackup.download(entries);
-        status("PDF downloaded. Keep the original PDF for restoring later.", false);
+        backupStatus("PDF downloaded. Keep the original PDF for restoring later.", false);
       } catch (err) {
-        status("Could not prepare the PDF backup in this browser. You can use the advanced JSON backup instead.", true);
+        backupStatus("Could not prepare the PDF backup in this browser. You can use the advanced JSON backup instead.", true);
       }
     });
     if (jsonDownloadButton) jsonDownloadButton.addEventListener("click", function () {
@@ -247,7 +253,7 @@
       a.click();
       a.remove();
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      status("JSON backup downloaded. Keep it in a safe place.", false);
+      backupStatus("JSON backup downloaded. Keep it in a safe place.", false);
     });
     restoreInput.addEventListener("change", async function () {
       const file = restoreInput.files && restoreInput.files[0];
@@ -255,7 +261,7 @@
       if (!file) return;
       const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
       if (file.size > (isPdf ? 35 : 8) * 1024 * 1024) {
-        status("This backup is too large to import into browser storage.", true);
+        backupStatus("This backup is too large to import into browser storage.", true);
         return;
       }
       try {
@@ -266,7 +272,7 @@
         if (!Array.isArray(array)) throw new Error("Invalid format");
         const incoming = array.map(normalized).filter(Boolean);
         if (!incoming.length) {
-          status("This file does not contain any valid affirmations.", true);
+          backupStatus("This file does not contain any valid affirmations.", true);
           return;
         }
         const current = readEntries();
@@ -280,10 +286,10 @@
         if (!saveEntries(current.concat(incoming))) throw new Error("Storage full");
         clearEditor();
         render();
-        status("Imported " + incoming.length + " affirmations into this browser.", false);
+        backupStatus("Imported " + incoming.length + " affirmations into this browser.", false);
         document.dispatchEvent(new CustomEvent("innerdivine:personal-saved"));
       } catch (err) {
-        status(isPdf
+        backupStatus(isPdf
           ? "Could not restore this PDF. Please select the original PDF backup downloaded from InnerDivine, not an ordinary or scanned PDF."
           : "Could not import that backup. Please select a valid InnerDivine JSON backup file.", true);
       }
