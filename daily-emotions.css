@@ -31,3 +31,15 @@
 #drEmotions .em-flow-heading{margin:12px 0 4px}
 #drEmotions .em-step label{font-weight:700}
 @media(max-width:760px){#drEmotionLibrary .em-library-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){#drEmotionLibrary .em-library-overview{grid-template-columns:1fr}}
+
+#drEmotionLibrary .em-learning-principles{text-align:center;border-bottom:1px solid #e2cfb8;margin:10px 0 16px;padding:4px 12px 12px;color:#76536d}
+#drEmotionLibrary .em-learning-principles strong{color:#97702e;font:600 1rem/1.6 Georgia,serif}
+#drEmotionLibrary .em-learning-principles p{margin:5px 0 0;font:.95rem/1.55 Georgia,serif}
+#drEmotionLibrary .em-lesson{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#drEmotionLibrary .em-lesson-part{background:#fffaf5;border:1px solid #e2cfb8;border-radius:10px;padding:12px}
+#drEmotionLibrary .em-lesson-part h3,#drEmotionLibrary .em-reflection-heading{font:700 1rem/1.4 Georgia,serif;color:#62415c;margin:0 0 5px}
+#drEmotionLibrary .em-lesson-part p{font:.95rem/1.55 Georgia,serif;color:#503d4d;margin:0}
+#drEmotionLibrary .em-reflection-heading{text-align:center;margin:12px 0 0}
+#drEmotionLibrary .em-prompt-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#drEmotionLibrary .em-prompt-controls .dr-action{font-size:.9rem;padding:6px 12px}
+@media(max-width:760px){#drEmotionLibrary .em-lesson{grid-template-columns:1fr}}
