@@ -19,7 +19,7 @@
       createdAt: typeof value.createdAt === "string" ? value.createdAt : new Date().toISOString()
     };
     ["situation", "intention", "action"].forEach(function (field) {
-      if (typeof value[field] === "string" && value[field].trim()) entry[field] = value[field].trim().slice(0, 3000);
+      if (typeof value[field] === "string" && value[field].trim()) entry[field] = value[field].trim().slice(0, field === "intention" ? 6000 : 3000);
     });
     return entry;
   }
@@ -67,7 +67,7 @@
       const notes = {};
       Object.keys(fields).forEach(function (name) {
         const value = fields[name].value.trim();
-        if (value) notes[name] = value.slice(0, 3000);
+        if (value) notes[name] = value.slice(0, name === "intention" ? 6000 : 3000);
       });
       return notes;
     };
@@ -78,7 +78,7 @@
     function clearEditor() {
       editingId = null;
       form.reset();
-      if (contextDetails) contextDetails.open = false;
+      if (contextDetails) contextDetails.open = true;
       saveButton.textContent = "Add affirmation";
       cancelButton.hidden = true;
     }
@@ -150,7 +150,7 @@
             intentionInput.value = entry.intention || "";
             actionInput.value = entry.action || "";
           }
-          if (contextDetails) contextDetails.open = !!(entry.situation || entry.intention || entry.action);
+          if (contextDetails) contextDetails.open = true;
           saveButton.textContent = "Save changes";
           cancelButton.hidden = false;
           form.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -175,7 +175,8 @@
         });
         actions.append(edit, remove);
         article.append(heading, text);
-        if (optionalFields.length) article.appendChild(notes);
+        // Creation context is displayed through the Reflect action, not in the affirmation list.
+        if (optionalFields.length && !intentionInput.dataset.combined) article.appendChild(notes);
         article.appendChild(actions);
         list.appendChild(article);
       });
