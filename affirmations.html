@@ -647,9 +647,13 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #exploreSection #exploreMatchCount{margin-bottom:12px}
 </style>
 <style id="personal-guidance-placement">
-#personalWorkspace .personal-guidance-top{margin:0 auto 24px;max-width:1100px;display:flex;flex-direction:column;gap:12px}
-#personalWorkspace .personal-guidance-top .create-examples-disclosure{margin:0}
-#personalWorkspace .personal-guidance-top .writing-guide-link{align-self:flex-start;margin:0;padding:4px 0}
+#personalWorkspace .personal-guidance-top{margin:0 auto 24px;max-width:1100px}
+#personalWorkspace .personal-guidance-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-bottom:1px solid #e2cfb8;margin-bottom:16px;background:rgba(255,250,245,.7)}
+#personalWorkspace .personal-guidance-tabs button,#personalWorkspace .personal-guidance-tabs a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:12px 14px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#62415c;font:500 1.05rem/1.4 Georgia,"Times New Roman",serif;text-decoration:none;cursor:pointer}
+#personalWorkspace .personal-guidance-tabs button:hover,#personalWorkspace .personal-guidance-tabs a:hover,#personalWorkspace .personal-guidance-tabs button[aria-expanded="true"]{border-bottom-color:#cba14d;color:#50324c}
+#personalWorkspace .personal-guidance-tabs button[aria-expanded="true"]{font-weight:700}
+#personalWorkspace #personalExamplesPanel[hidden]{display:none!important}
+@media(max-width:600px){#personalWorkspace .personal-guidance-tabs button,#personalWorkspace .personal-guidance-tabs a{font-size:.88rem;padding:10px 6px}}
 </style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
@@ -776,9 +780,11 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
    <p>Find the words that support your intention, then save and revisit them here.</p>
   </header>
 <div class="personal-guidance-top" aria-label="Affirmation examples and writing guidance">
-<details class="create-examples-disclosure">
-   <summary>Examples &amp; guidance <span>Ways to Apply and Customize</span></summary>
-   <div class="custom-page personalized-examples" id="personalizedExamples" aria-label="Personalized affirmation examples">
+<nav class="personal-guidance-tabs" aria-label="Personalized affirmation guidance">
+<button type="button" id="personalExamplesTab" aria-expanded="false" aria-controls="personalExamplesPanel">Examples &amp; Guidance</button>
+<a class="writing-guide-link" href="custom-affirmations.html#custom-how">Detailed Writing Guide &amp; Real-Life Examples</a>
+</nav>
+<div id="personalExamplesPanel" hidden><div class="custom-page personalized-examples" id="personalizedExamples" aria-label="Personalized affirmation examples">
 <section class="section" id="custom-examples">
 <p class="page-kicker">Examples</p>
 <h2>Ways to Apply and Customize</h2>
@@ -924,16 +930,16 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </section>
 
 
+</div></div>
 </div>
-
-
-
-
-
-
-  </details>
-  <a class="writing-guide-link" href="custom-affirmations.html#custom-how">Read the detailed writing guide and real-life examples →</a>
-</div>
+<script>
+(function(){
+ const button=document.getElementById('personalExamplesTab'),panel=document.getElementById('personalExamplesPanel');
+ button.addEventListener('click',function(){
+  const open=panel.hidden;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+ });
+})();
+</script>
 <section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
 <p class="page-kicker">The key idea</p>
 <h2 id="personalizedKeyIdeaTitle">Affirmations That Inspire Action</h2>
