@@ -147,6 +147,17 @@ function renderNotesPanel(host,item){
  const heading=$node('div','reflection-heading');
  heading.append($node('strong','','My reflections'),$node('span','reflection-subtitle','Saved privately in this browser'));
  host.append(heading);
+ if(item.personal){
+  const stored=safeGet(STORE.personal,[]).find(x=>'personal-'+x.id===item.id);
+  if(stored&&(stored.situation||stored.intention||stored.action)){
+   const context=$node('details','pa-saved-context');context.open=true;
+   context.append($node('summary','','My original reflection'));
+   for(const [label,value] of [['Situation',stored.situation],['Needed quality or action',[stored.intention,stored.action].filter(Boolean).join('\n')]]){
+    if(value){const section=$node('div','pa-saved-context-row');section.append($node('strong','',label),$node('p','',value));context.append(section);}
+   }
+   host.append(context);
+  }
+ }
  const textarea=$node('textarea','reflection-textarea');
  textarea.rows=4;textarea.maxLength=10000;textarea.placeholder='What stood out to you? What would you like to remember?';
  textarea.setAttribute('aria-label','Write a personal reflection on '+item.title);
