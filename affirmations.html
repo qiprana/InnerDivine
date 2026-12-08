@@ -540,6 +540,55 @@ body .site-nav .brand{margin-right:auto;border:0}
 <link rel="stylesheet" href="personalization-hub.css?v=20261207unified">
 <link rel="stylesheet" href="practice-redesign.css?v=20261207c">
 <link rel="stylesheet" href="innerdivine-practice-v4.css?v=20261207selfgratitude">
+<style id="shared-gratitude-frame">
+/* Shared Gratitude frame: preserve existing player and navigation. */
+#exploreSection .explore-workspace,
+#exploreSection #selfSection .self-affirmations-section,
+#exploreSection .core-cards-section,
+#journeySection .day-content,
+#personalWorkspace #createSection {
+ position:relative; border:1px solid #e2cfb8; border-radius:24px;
+ background:linear-gradient(125deg,#fff5e9,#fffaf5 45%,#f8efec);
+ padding:clamp(18px,2.2vw,30px); max-width:none; box-shadow:none;
+}
+#exploreSection .explore-workspace::before,
+#exploreSection #selfSection .self-affirmations-section::before,
+#exploreSection .core-cards-section::before,
+#journeySection .day-content::before,
+#personalWorkspace #createSection::before {
+ content:"";position:absolute;top:12px;left:12px;width:30px;height:30px;
+ border-top:2px solid #cba14d;border-left:2px solid #cba14d;pointer-events:none;
+}
+#exploreSection .explore-reader,#exploreSection .explore-results {
+ background:#fffaf5;border:1px solid #e2cfb8;border-radius:19px;min-width:0;box-shadow:none;
+}
+#exploreSection .explore-reader .document-om{margin:0 auto 12px}
+#exploreSection .explore-reader .reader-eyebrow{text-align:center;margin:0 0 12px}
+#exploreSection .explore-reader h3{text-align:center;color:#76536d;font:italic 600 clamp(1.5rem,2.2vw,2rem)/1.3 Georgia,serif;margin:0 0 20px}
+#exploreSection #exploreWords{font:400 1.12rem/1.65 Georgia,serif;color:#4b2e49}
+#exploreSection #selfSection .self-theme-card,
+#exploreSection .core-cards-section .grid-2>article.card {
+ background:#fffaf5!important;border:1px solid #e2cfb8!important;border-radius:19px;
+ padding:24px 25px;min-width:0;box-shadow:none;align-self:start;
+}
+#exploreSection #selfSection .self-theme-card h3,
+#exploreSection .core-cards-section .grid-2>article.card h3{
+ font:italic 600 1.35rem/1.3 Georgia,"Times New Roman",serif;color:#76536d;margin:0 0 11px;
+}
+#exploreSection #selfSection .self-theme-card>.self-affirmation-text,
+#exploreSection .core-cards-section .grid-2>article.card>p{
+ font:400 1.08rem/1.63 Georgia,"Times New Roman",serif;color:#4b2e49;
+}
+#exploreSection #selfSection .self-theme-card summary,
+#exploreSection .core-cards-section .grid-2>article.card summary{font:600 1rem/1.4 Georgia,serif;color:#76536d}
+#exploreSection .reader-action-row{padding-top:17px;border-top:1px solid #e9dcd9}
+#exploreSection .reader-action-row button{font:600 .83rem/1.25 Georgia,serif;padding:8px 11px;min-height:36px}
+#exploreSection .reader-action-row button.primary-practice-action:not([aria-pressed="true"]){background:#fffaf8;color:#76576e;border-color:#e5d8de;margin-left:0}
+@media(max-width:700px){
+ #exploreSection .explore-workspace,#exploreSection #selfSection .self-affirmations-section,#exploreSection .core-cards-section,#personalWorkspace #createSection{padding:16px 12px}
+ #exploreSection #selfSection .self-theme-card,#exploreSection .core-cards-section .grid-2>article.card{padding:18px}
+}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -611,6 +660,7 @@ body .site-nav .brand{margin-right:auto;border:0}
   <div class="explore-workspace" id="exploreWorkspace" hidden>
     <aside id="exploreResults" class="explore-results" aria-label="Matching affirmations"></aside>
     <article id="exploreReader" class="explore-reader">
+      <div class="document-om" aria-hidden="true">ॐ</div>
       <p id="exploreSource" class="reader-eyebrow"></p>
       <h3 id="exploreTitle"></h3>
       <p id="exploreWords"></p>
@@ -630,6 +680,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <div id="personalWorkspace" class="personal-workspace personalize-hub" data-personalized-library hidden>
  <section id="createSection" class="id-create" role="tabpanel" aria-labelledby="createMode" hidden>
   <header class="practice-section-head">
+   <div class="document-om" aria-hidden="true">ॐ</div>
    <p class="practice-eyebrow">Personalize your practice</p>
    <h2>Create Personalized Affirmations</h2>
    <p>Find the words that support your intention, then save and revisit them here.</p>
@@ -988,7 +1039,8 @@ body .site-nav .brand{margin-right:auto;border:0}
 </article>
 <article class="card self-card self-theme-card">
 <span class="core-number" aria-label="Theme 6">6</span>
-<h3>I honor my inner silence.</h3>
+<h3>Honoring Inner Silence</h3>
+<p class="self-affirmation-text">I honor my inner silence.</p>
 
 <div class="self-reflection-block">
 
@@ -999,7 +1051,8 @@ body .site-nav .brand{margin-right:auto;border:0}
 </article>
 <article class="card self-card self-theme-card">
 <span class="core-number" aria-label="Theme 7">7</span>
-<h3>I honor my Dharma.</h3>
+<h3>Honoring My Dharma</h3>
+<p class="self-affirmation-text">I honor my Dharma.</p>
 
 <div class="self-reflection-block">
 
@@ -1010,7 +1063,8 @@ body .site-nav .brand{margin-right:auto;border:0}
 </article>
 <article class="card self-card self-theme-card">
 <span class="core-number" aria-label="Theme 8">8</span>
-<h3>I honor my boundaries.</h3>
+<h3>Honoring My Boundaries</h3>
+<p class="self-affirmation-text">I honor my boundaries.</p>
 
 <div class="self-reflection-block">
 
@@ -1042,7 +1096,8 @@ body .site-nav .brand{margin-right:auto;border:0}
 </article>
 <article class="card self-card self-theme-card">
 <span class="core-number" aria-label="Theme 10">10</span>
-<h3>I honor my evolution.</h3>
+<h3>Honoring My Evolution</h3>
+<p class="self-affirmation-text">I honor my evolution.</p>
 
 <div class="self-reflection-block">
 
@@ -1053,7 +1108,8 @@ body .site-nav .brand{margin-right:auto;border:0}
 </article>
 <article class="card self-card self-theme-card">
 <span class="core-number" aria-label="Theme 11">11</span>
-<h3>I honor my existence beyond my accomplishments.</h3>
+<h3>Honoring My Existence</h3>
+<p class="self-affirmation-text">I honor my existence beyond my accomplishments.</p>
 
 <div class="self-reflection-block">
 
