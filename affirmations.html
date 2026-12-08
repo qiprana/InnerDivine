@@ -1481,7 +1481,7 @@ const core=player('core');})();
    card.appendChild(button);
  });
  function restoreTransferredDraft(){
-   if(!['#create','#personalize'].includes(location.hash))return;
+   if(!['#create','#personalize','#write'].includes(location.hash))return;
    try{
      const raw=sessionStorage.getItem(draftKey);
      if(!raw)return;
