@@ -514,7 +514,7 @@ function renderTopics(){
  TOPICS.forEach(topic=>{
   const button=$node('button','explore-topic',topic.name);button.type='button';button.dataset.topic=topic.id;
   button.setAttribute('aria-pressed',String(topic.id===selectedTopic));
-  button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';renderFavoriteFilters();renderTopics();renderExploreList();});
+  button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
   host.append(button);
  });
 }
@@ -737,20 +737,20 @@ function switchView(name,updateHash=true,scroll=false){
  const requested=String(name||'journey').replace(/^#/,'');
  const aliases={
   today:'journey','21-day':'journey',journey:'journey',
-  collection:'explore',around:'explore',within:'explore',self:'explore',core:'explore',
+  contemplation:'explore',collection:'explore',around:'explore',within:'explore',self:'explore',core:'explore',
   favorites:'explore',lists:'explore',search:'explore',
   personalize:'create',personalized:'create',write:'create',my:'create',
   saved:'create',savedAffirmations:'create','saved-affirmations':'create','personalized-library':'create',
   'personalizedKeyIdea':'create','custom-examples':'create'
  };
- mode=['journey','explore','create','contemplation'].includes(requested)?requested:(aliases[requested]||'journey');
- for(const key of ['journey','explore','create','contemplation']){
+ mode=['journey','explore','create'].includes(requested)?requested:(aliases[requested]||'journey');
+ for(const key of ['journey','explore','create']){
   const tab=$(key+'Mode');
   if(tab)tab.setAttribute('aria-selected',String(key===mode));
  }
  $('journeySection').hidden=mode!=='journey';
  $('exploreSection').hidden=mode!=='explore';
- $('contemplationSection').hidden=mode!=='contemplation';
+ $('contemplationSection').hidden=true;
  $('personalWorkspace').hidden=mode!=='create';
  $('createSection').hidden=mode!=='create';
  if(requested==='favorites'||requested==='lists'||requested==='search'){selectedTopic='all';favoriteFilter=requested==='favorites'?'any':'all';search=new URLSearchParams(location.search).get('q')||'';$('exploreSearch').value=search;renderTopics();}
@@ -764,7 +764,7 @@ function switchView(name,updateHash=true,scroll=false){
  }
  if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToVisibleSection(content,true)));
 }
-['journey','explore','create','contemplation'].forEach(name=>{
+['journey','explore','create'].forEach(name=>{
  $(name+'Mode').addEventListener('click',event=>{event.preventDefault();switchView(name,true,true);});
 });
 window.addEventListener('hashchange',()=>switchView(location.hash.slice(1),false,true));
