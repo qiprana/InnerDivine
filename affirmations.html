@@ -621,14 +621,16 @@ body .site-nav .brand{margin-right:auto;border:0}
       <input id="exploreSearch" type="search" placeholder="Search affirmations or intentions…" autocomplete="off">
     </label>
     <div class="explore-list-actions">
-      <label class="favorite-filter-label">
-        <span class="sr-only">Show favorites and saved lists</span>
-        <select id="exploreFavoritesFilter" aria-label="Show favorites or a saved list"></select>
-      </label>
-      <button id="favoritesManageToggle" class="favorites-manage-toggle" type="button" aria-expanded="false" aria-controls="favoritesManagePanel" hidden>Manage lists</button>
+      <button id="exploreFavoritesButton" class="explore-favorites-pill" type="button" aria-pressed="false">♡ Favorites</button>
+      <button id="exploreListsButton" class="explore-lists-pill" type="button" aria-controls="exploreListsPanel" aria-expanded="false">My lists ▾</button>
+      <div id="exploreListsPanel" class="explore-lists-panel" hidden>
+        <p class="explore-lists-heading">Saved collections</p>
+        <div id="exploreListsChoices" class="explore-lists-choices"></div>
+        <button id="favoritesManageToggle" class="favorites-manage-toggle" type="button" aria-expanded="false" aria-controls="favoritesManagePanel">Manage or create lists</button>
+        <div id="favoritesManagePanel" class="favorites-manage-panel" hidden></div>
+      </div>
     </div>
   </div>
-  <div id="favoritesManagePanel" class="favorites-manage-panel" hidden></div>
   <p id="exploreMatchCount" class="explore-count" aria-live="polite"></p>
   <section id="universalFeature" class="universal-feature" aria-label="Seven Universal Affirmations"></section>
   <div class="explore-workspace" id="exploreWorkspace" hidden>
