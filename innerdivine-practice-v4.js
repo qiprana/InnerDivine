@@ -286,26 +286,14 @@ const AFFIRMATION_EMPHASIS={
   "well rested, calm, and vibrant",
   "magnificent creation"
  ],
- "The Divine Within": [
-  "reflection of the cosmic divine",
-  "divine within me"
- ],
- "The Healer Within": [
-  "recognize, honor, and invoke",
-  "healer within me"
- ],
+ "The Divine Within": ["true reflection of the divine","divine within me"],
+ "The Healer Within": ["healing and well-being of others","my own body, mind, and soul","compassion, nourishment, and care"],
  "Body, Mind, and Soul": [
   "body, mind, and soul",
   "sacred expressions of universal consciousness"
  ],
- "Love and Self-Acceptance": [
-  "love, compassion, gratitude, and acceptance"
- ],
- "Honoring My Journey": [
-  "my journey",
-  "my imperfections",
-  "continuous evolution"
- ],
+ "Love and Self-Acceptance": ["permission to be human","continue learning","at peace with myself"],
+ "Honoring My Journey": ["every experience, every struggle, every sacrifice, and every blessing","embrace my journey with gratitude","without judgment or regret"],
  "Honoring Inner Silence": [
   "sacred space within me",
   "rest in that silence"
@@ -320,9 +308,7 @@ const AFFIRMATION_EMPHASIS={
   "without abandoning myself",
   "rest, rejuvenate, and simply be"
  ],
- "Inner Wisdom": [
-  "deeper intelligence and healing wisdom"
- ],
+ "Inner Wisdom": ["deeper intelligence that guides my journey","not everything needs to be controlled"],
  "Honoring My Evolution": [
   "release the need",
   "new dimensions of myself",
