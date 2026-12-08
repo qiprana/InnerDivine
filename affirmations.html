@@ -801,6 +801,32 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 @media(max-width:600px){#exploreSection .collection-view-toolbar .explore-view-selector button,#contemplationSection .collection-view-toolbar .explore-view-selector button{width:42px;height:42px}}
 </style>
 <style id="personal-create-tab-style">#personalWorkspace #personalCreatePanel[hidden],#personalWorkspace #personalExamplesPanel[hidden],#personalWorkspace #personalGuidePanel[hidden]{display:none!important}#personalWorkspace .personal-guidance-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}</style>
+<style id="journey-views-personal-cleanup">
+#journeySection [hidden]{display:none!important}
+#journeySection .journey-view-toolbar{display:flex;align-items:center;justify-content:space-between;margin:12px 0 16px;gap:12px}
+#journeySection .journey-view-toolbar p{margin:0;color:#867482}
+#journeyViewSelector{display:inline-flex;gap:2px;padding:3px;border:1px solid #dfccd5;border-radius:9px;background:#fffaf5}
+#journeyViewSelector button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:36px;padding:0;border:0;border-radius:5px;background:transparent;color:#76536d;cursor:pointer}
+#journeyViewSelector button[aria-pressed=true]{background:#76536d;color:white}
+#journeyCollection{display:grid;gap:20px;grid-template-columns:1fr}
+#journeyCollection[data-view=cards]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#journeyCollection article{min-width:0;background:linear-gradient(125deg,#fff5e9,#fffaf5 45%,#f8efec);border:1px solid #e2cfb8;border-radius:24px;padding:clamp(20px,3vw,36px);text-align:center}
+#journeyCollection .trial-words{font:500 clamp(1.1rem,1.5vw,1.4rem)/1.65 Georgia,serif;color:#62415c}
+#journeyCollection h3{font:italic 500 1.45rem/1.4 Georgia,serif;color:#62415c}
+#journeyCollection .reflection-panel,#journeyCollection .favorite-editor{text-align:left}
+#journeyCollectionTools{display:flex;justify-content:center;gap:12px;margin:20px 0;flex-wrap:wrap}
+#journeyCollectionTools button{border:1px solid #dfccd5;border-radius:99px;background:#fffaf5;color:#76536d;padding:9px 16px;cursor:pointer}
+#personalCreatePanel{max-width:900px;margin:auto}
+#personalCreatePanel .personal-key-guide{border:1px solid #e2cfb8;background:#fffaf5;border-radius:12px;margin:0 0 18px;padding:14px 20px;color:#76536d}
+#personalCreatePanel .personal-key-guide summary{cursor:pointer;font:600 1rem/1.5 Georgia,serif}
+#personalCreatePanel .personal-key-guide .personalized-key-idea{margin:14px 0 0;box-shadow:none}
+#personalCreatePanel #personalized-library,#personalCreatePanel .id-saved-list{max-width:none;margin:0 auto 20px}
+#personalCreatePanel #savedAffirmationsHeading{font:italic 500 1.5rem/1.4 Georgia,serif;color:#76536d;margin:24px 0 12px}
+#personalCreatePanel .personalized-entry-form{gap:12px}
+#personalCreatePanel .pa-context-details{margin:0 0 8px}
+#personalCreatePanel .personalized-privacy{font-size:.9rem}
+@media(max-width:820px){#journeyCollection[data-view=cards]{grid-template-columns:1fr}#journeyViewSelector button{width:42px;height:42px}}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -840,7 +866,12 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </nav>
 <main class="daily-shell">
 <section id="journeySection" class="id-journey" role="tabpanel" aria-labelledby="journeyMode">
-<div class="journey-workspace journey-grace-layout">
+<div class="collection-view-toolbar journey-view-toolbar"><p id="journeyViewCount" class="explore-count" aria-live="polite">0 of 21 days complete</p><div id="journeyViewSelector" class="explore-view-selector" role="group" aria-label="Journey view">
+<button type="button" data-view="panel" aria-pressed="true" aria-label="Panel view" title="Panel view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+<button type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg></button>
+<button type="button" data-view="cards" aria-pressed="false" aria-label="Card view" title="Card view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+</div></div>
+<div id="journeyWorkspace" class="journey-workspace journey-grace-layout">
 <button class="journey-mobile-toggle" id="journeySidebarToggle" type="button" aria-controls="journeySidebar" aria-expanded="false">View all 21 days <span aria-hidden="true">⌄</span></button>
 <aside class="journey-sidebar day-rail" id="journeySidebar" aria-label="Your 21-day journey">
 <h3>21-Day Journey</h3>
@@ -859,6 +890,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 <nav class="journey-reader-foot" aria-label="Navigate through your journey"><button id="journeyPrevious" type="button">← Previous Day</button><span>Your practice is saved privately in this browser</span></nav>
 </article>
 </div>
+<div id="journeyCollection" hidden></div><div id="journeyCollectionTools" hidden><button type="button" id="journeyCollectionShuffle">Reshuffle remaining</button><button type="button" id="journeyCollectionReset">Start a new journey</button></div>
 <details class="practice-history" id="practiceHistory"><summary>Practice History <span>Revisit your practices and reflections</span></summary><div id="practiceHistoryList" class="practice-history-list"></div></details>
 </section>
 <section id="exploreSection" class="id-explore" role="tabpanel" aria-labelledby="exploreMode" hidden>
@@ -1022,7 +1054,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </div>
 
 <div id="personalCreatePanel">
-<section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
+<details class="personal-key-guide"><summary>How to create a meaningful affirmation</summary><section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
 <p class="page-kicker">The key idea</p>
 <h2 id="personalizedKeyIdeaTitle">Affirmations That Inspire Action</h2>
 <p class="intro">A custom affirmation brings together intention, gratitude, and meaningful action. Start with what is happening, consider the quality or action that would help, and express gratitude for being guided toward it.</p>
@@ -1033,36 +1065,18 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </div>
 <div class="callout"><strong>Simple pattern:</strong> Situation → What would help? → The action or inner quality → Gratitude-based affirmation.</div>
 
-</section>
-  <section class="pa-writing-helper" id="create" aria-labelledby="pa-writing-title">
-<p class="page-kicker">Make it your own</p>
-<h2 id="pa-writing-title">Create your own affirmation</h2>
-<p class="pa-helper-intro">Begin with your situation, name a quality you would like to nurture, and consider a small action that could support it. This is a starting point, not a prescribed affirmation.</p>
-<div class="pa-helper-grid">
-<label for="pa-helper-situation"><strong>1 · My situation</strong><small>What am I experiencing? This stays in your writing space.</small><textarea id="pa-helper-situation" rows="2" placeholder="Something I am working through…"></textarea></label>
-<label for="pa-helper-quality"><strong>2 · My intention</strong><small>What quality would I like to develop?</small><input id="pa-helper-quality" type="text" maxlength="220" placeholder="e.g. patience, confidence, understanding"></label>
-<label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
-</div>
-<div class="pa-context-next">
-<p>These three notes are optional. You can include them with an affirmation you save below.</p>
-<button type="button" id="pa-helper-continue" class="pa-helper-btn">Continue to my affirmation</button>
-<p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
-</div>
-</section>
+</section></details>
+  
 
 
 
 
 
   <section class="personalized-library id-create-editor" id="personalized-library">
-   <h2>Write &amp; save your affirmation</h2>
+   <h2>Create your own affirmation</h2>
    <form class="personalized-entry-form" data-pa-form>
-<label for="personalized-title">Title (optional)</label>
-<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
-<label for="personalized-text">Your affirmation</label>
-<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
 <details class="pa-context-details" data-pa-context>
-<summary>Optional notes to save with this affirmation</summary>
+<summary>Reflect on your situation, intention and action (optional)</summary>
 <p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
 <div class="pa-context-inputs">
 <label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
@@ -1070,7 +1084,12 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 <label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
 </div>
 </details>
-<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
+<label for="personalized-title">Title (optional)</label>
+<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
+<label for="personalized-text">Your affirmation</label>
+<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
+
+<div class="personalized-form-actions"><button type="submit" data-pa-save>Save affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
 </form>
    
 <p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
@@ -1078,11 +1097,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
    <p class="saved-link-note">Your saved affirmations appear below. <a href="#my" data-open-my>View my saved affirmations ↓</a></p>
   </section>
 <section id="savedAffirmations" class="id-saved" aria-labelledby="savedAffirmationsHeading">
-  <header class="practice-section-head">
-   <p class="practice-eyebrow">Your personal collection</p>
-   <h2 id="savedAffirmationsHeading">My Saved Affirmations</h2>
-   <p>The affirmations you have written and saved. Return to them, edit them, or add a reflection.</p>
-  </header>
+  <h2 id="savedAffirmationsHeading">My Saved Affirmations</h2>
   <section class="personalized-library id-saved-list" aria-label="My saved affirmations">
    <p class="personalized-privacy"><strong>Private to this browser.</strong> Your affirmations, favorite lists, practice notes, and progress are stored on this device; they are not synchronized to other devices. Make a backup before clearing browser data.</p>
    <div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
@@ -1435,14 +1450,14 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261207reflectiontitles" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261207journeyviews" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
  const root=document.getElementById('personalWorkspace');
  if(!root)return;
  const input=id=>document.getElementById(id);
- const feedback=input('pa-helper-feedback');
+ 
  const library=root.querySelector('#personalized-library');
  const draftKey='innerdivine.personalizedDraft.v1';
  function fillEditor(data){
@@ -1467,21 +1482,16 @@ const core=player('core');})();
    const context=library.querySelector('[data-pa-context]');
    if(context&&['situation','intention','action'].some(function(name){return !!incoming[name];}))context.open=true;
    const status=library.querySelector('[data-pa-feedback]');
-   if(status)status.textContent='Your notes are ready. Write or review your affirmation, then choose Add affirmation to save it.';
+   if(status)status.textContent='Your notes are ready. Write or review your affirmation, then choose Save affirmation to save it.';
+   document.getElementById('personalCreateTab').click();
    library.scrollIntoView({behavior:'smooth',block:'start'});
    fields.text.focus({preventScroll:true});
    return true;
  }
  function forward(exampleText){
-   const data={
-     situation:input('pa-helper-situation').value.trim(),
-     intention:input('pa-helper-quality').value.trim(),
-     action:input('pa-helper-action').value.trim(),
-     text:(exampleText||'').trim()
-   };
-   if(fillEditor(data))feedback.textContent='Your notes are ready in My Personalized Affirmations below.';
+   document.getElementById('personalCreateTab').click();
+   fillEditor({text:(exampleText||'').trim()});
  }
- input('pa-helper-continue').addEventListener('click',function(){forward('');});
  root.querySelectorAll('#personalizedExamples .template-card').forEach(function(card){
    const paragraph=card.querySelector('p');
    if(!paragraph)return;
