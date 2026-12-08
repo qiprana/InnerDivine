@@ -33,13 +33,13 @@
     });
   }
   const groups=[
-    {container:document.querySelector('#coreSection .core-cards-section'),label:'Foundational affirmations'},
+    {container:document.querySelector('#coreSection .core-cards-section'),label:'Gratitude Affirmations'},
     {container:document.querySelector('#customSection'),label:'Additional affirmations'},
     {container:document.querySelector('#selfSection .self-affirmations-section'),label:'Affirmations within me'}
   ];
   groups.forEach((group,i)=>{
-    // Universal Affirmations retain their original seven-card two-column presentation.
-    if(i===0)return;
+    // Gratitude and Self-Affirmations retain their original full two-column grids.
+    if(i===0||i===2)return;
     const root=group.container;
     if(!root)return;
     const grid=i===2?within:root.querySelector('.grid-2');
@@ -69,8 +69,8 @@
       left.className='core-library-title';
       const kicker=root.querySelector(':scope > .page-kicker');
       const heading=root.querySelector(':scope > h2');
-      if(kicker){kicker.textContent='SEVEN FOUNDATIONAL AFFIRMATIONS';left.appendChild(kicker);}
-      if(heading){heading.textContent='Universal Affirmations';left.appendChild(heading);}
+      if(kicker){kicker.textContent='SEVEN GRATITUDE AFFIRMATIONS';left.appendChild(kicker);}
+      if(heading){heading.textContent='Gratitude Affirmations';left.appendChild(heading);}
       const hint=document.createElement('p');
       hint.className='core-library-caption';
       hint.textContent='Choose one affirmation to read and reflect on.';
