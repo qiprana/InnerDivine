@@ -1123,6 +1123,20 @@ body #personalWorkspace #personalizedKeyIdea .callout{background:none!important;
 <style id="combined-intention-prompts">#personalCreatePanel .pa-step-examples{font:400 .92rem/1.55 Georgia,serif;color:#76536d;margin:4px 0 9px}#personalCreatePanel .pa-step-examples strong{color:#62415c}#personalCreatePanel .pa-combined-context input[type=hidden]{display:none!important}</style>
 <style id="ask-reflection-context">.example-ask{margin:8px 0 12px;padding:8px 12px;border-left:2px solid #c39b57;background:#fcf5ed;color:#62415c}.example-ask>strong{font:600 .78rem/1.4 Georgia,serif;letter-spacing:.06em;color:#97702e}.example-ask>p{font:400 .95rem/1.5 Georgia,serif;margin:4px 0 0}.pa-saved-context-row p{white-space:pre-wrap;overflow-wrap:anywhere}</style>
 <style id="footer-data-link-style">body footer.site-footer .footer-data-link{margin-top:4px;font:400 .82rem/1.5 Georgia,serif}body footer.site-footer .footer-data-link a{color:#76536d;text-decoration:underline;text-decoration-color:#b99c71;text-underline-offset:3px}body footer.site-footer .footer-data-link a:focus-visible{outline:2px solid #bf9648;outline-offset:3px}</style>
+<style id="central-backup-layout">
+#siteBackupDialog{box-sizing:border-box;width:min(700px,calc(100vw - 28px));max-height:85vh;overflow:auto;padding:20px clamp(14px,3vw,28px);color:#62415c}
+#siteBackupDialog .backup-group{margin:14px 0 0;padding:14px 0 0;border:0;border-top:1px solid #e2cfb8;background:none;box-shadow:none}
+#siteBackupDialog .backup-group h3,#siteBackupDialog .backup-privacy-info h3{font:500 1.15rem/1.35 Georgia,serif;color:#62415c;margin:0 0 6px}
+#siteBackupDialog .backup-group p,#siteBackupDialog .backup-privacy-info p{font:400 .95rem/1.5 Georgia,serif;margin:4px 0 10px;color:#503d4d}
+#siteBackupDialog .backup-control-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+#siteBackupDialog .backup-control-row button{font:500 .92rem/1.4 Georgia,serif;padding:9px 13px;border:1px solid #cdb9c6;border-radius:9px;background:#fffaf5;color:#62415c;cursor:pointer}
+#siteBackupDialog .backup-control-row button:disabled{opacity:.55;cursor:default}
+#siteBackupDialog .backup-file-label{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%;font:500 .92rem/1.4 Georgia,serif}
+#siteBackupDialog .backup-file-label input{max-width:100%;font-size:.85rem}
+#siteBackupDialog .backup-help{font-size:.85rem!important;color:#76536d!important;margin-top:10px!important}
+#siteBackupDialog [role=status]:empty{display:none}
+#siteBackupDialog [data-error=true]{color:#9b3636!important}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1404,11 +1418,7 @@ body #personalWorkspace #personalizedKeyIdea .callout{background:none!important;
    
    <div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
 <div class="personalized-items" data-pa-items></div>
-<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
-</details>
+
 
   </section>
   
@@ -1733,7 +1743,7 @@ const core=player('core');})();
 })();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
-<script src="personalized-affirmations-library.js?v=20261208privacy" defer></script>
+<script src="personalized-affirmations-library.js?v=20261208centralbackup" defer></script>
 <script src="innerdivine-practice-v4.js?v=20261208privacy" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
@@ -1802,11 +1812,16 @@ const core=player('core');})();
  else restoreTransferredDraft();
 })();
 </script>
-<script id="innerdivine-practice-sticky-offset">(function(){const nav=document.querySelector('.site-nav');if(!nav)return;const set=()=>document.documentElement.style.setProperty('--innerdivine-header-height',Math.ceil(nav.getBoundingClientRect().height)+'px');set();window.addEventListener('resize',set,{passive:true});if('ResizeObserver' in window)new ResizeObserver(set).observe(nav);})();</script><dialog id="siteBackupDialog" class="site-backup-dialog" aria-labelledby="siteBackupTitle"><form method="dialog" class="backup-close"><button aria-label="Close backup">×</button></form><div class="document-om" aria-hidden="true">ॐ</div><h2 id="siteBackupTitle">Save &amp; Backup</h2><div class="backup-privacy-info"><h3>Private to your browser</h3><p>Your affirmations, favorite lists, practice notes, and progress are stored locally on this device. They are not synchronized across devices.</p><p>Download a backup before clearing browser data or changing devices.</p></div><section class="practice-backup" aria-label="Backup and restore all practice data">
-   <h3>Keep your practice safe</h3>
-   <p>Export or restore your journey, favorites, reflection notes, and saved personal affirmations together.</p>
-   <div class="practice-backup-buttons"><button id="practiceExport" type="button">Download practice backup (JSON)</button><label>Restore practice backup <input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
-   <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
-  </section></dialog><script>
+<script id="innerdivine-practice-sticky-offset">(function(){const nav=document.querySelector('.site-nav');if(!nav)return;const set=()=>document.documentElement.style.setProperty('--innerdivine-header-height',Math.ceil(nav.getBoundingClientRect().height)+'px');set();window.addEventListener('resize',set,{passive:true});if('ResizeObserver' in window)new ResizeObserver(set).observe(nav);})();</script><dialog id="siteBackupDialog" class="site-backup-dialog" aria-labelledby="siteBackupTitle"><form method="dialog" class="backup-close"><button aria-label="Close backup">×</button></form><div class="document-om" aria-hidden="true">ॐ</div><h2 id="siteBackupTitle">Save &amp; Backup</h2><div class="backup-privacy-info"><h3>Private to your browser</h3><p>Your affirmations, favorite lists, practice notes, and progress are stored locally on this device. They are not synchronized across devices.</p><p>Download a backup before clearing browser data or changing devices.</p></div><section class="practice-backup backup-group" aria-label="Backup and restore all practice data">
+<h3>All practice data</h3><p>Journey progress, favorites, reflections and personalized affirmations together.</p>
+<div class="backup-control-row"><button id="practiceExport" type="button">Download full backup (JSON)</button><label class="backup-file-label">Restore full backup<input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
+<p id="practiceBackupStatus" role="status" aria-live="polite"></p>
+</section>
+<section class="backup-group" aria-label="Personalized affirmation backups">
+<h3>Personalized affirmations only</h3><p>Keep a readable PDF of your affirmations and creation notes, or export a JSON copy.</p>
+<div class="backup-control-row"><button type="button" data-pa-download>Download PDF</button><button type="button" data-pa-download-json>Download JSON</button><label class="backup-file-label">Restore affirmations<input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
+<p class="backup-help">Restore using an original InnerDivine PDF or a compatible personal affirmation JSON backup. Ordinary or scanned PDFs cannot be imported. Existing entries are kept.</p>
+<p id="personalBackupStatus" role="status" aria-live="polite"></p>
+</section></dialog><script>
 (function(){const dialog=document.getElementById('siteBackupDialog');const open=()=>{if(!dialog.open)dialog.showModal();};document.getElementById('siteBackupOpen').addEventListener('click',open);document.getElementById('footerPrivacyOpen').addEventListener('click',event=>{event.preventDefault();open();});if(location.hash==='#backup')open();window.addEventListener('hashchange',()=>{if(location.hash==='#backup')open();});})();
 </script><script>document.getElementById('globalSearchSubmit').addEventListener('click',function(){const field=document.getElementById('exploreSearch');field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();});</script></body></html>
