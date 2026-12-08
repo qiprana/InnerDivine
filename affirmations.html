@@ -1026,7 +1026,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 #coreSection .core-guided-summary-text small{font:400 .94rem/1.4 Georgia,serif;color:#76536d}
 #coreSection .core-guided-chevron{width:9px;height:9px;border-right:2px solid #76536d;border-bottom:2px solid #76536d;transform:rotate(45deg);margin:0 5px 5px}
 #coreSection #coreGuidedPractice[open] .core-guided-chevron{transform:rotate(225deg);margin-top:8px}
-#coreSection #coreGuidedPractice:not([open])>.core-practice-row{display:none!important}
+
 #coreSection #coreGuidedPractice .core-practice-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0 14px 14px;max-width:none;align-items:start}
 #coreSection #coreGuidedPractice #corePracticeGuide{position:static;max-width:none;width:100%;padding:0;margin:0;border:0;background:transparent;box-sizing:border-box}
 #coreSection #coreGuidedPractice #corePracticeGuide .core-guide-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -1037,6 +1037,10 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 #coreSection #coreGuidedPractice .core-guided-steps strong{font-weight:600;color:#62415c}
 #coreSection #coreGuidedPractice .core-guided-steps .core-guide-arrow{color:#a17c39}
 @media(max-width:600px){#coreSection #coreGuidedPractice>.core-guided-summary{padding:11px;gap:9px}#coreSection #coreGuidedPractice .core-practice-row{padding:0 10px 10px}#coreSection #coreGuidedPractice #corePracticeGuide .core-guide-choices{grid-template-columns:1fr;gap:7px}#coreSection #coreGuidedPractice .core-guided-steps{font-size:.86rem}}
+</style>
+<style id="always-visible-guided-player">
+#coreSection #coreGuidedPractice{border:0;background:transparent;border-radius:0;max-width:1050px}
+#coreSection #coreGuidedPractice .core-practice-row{display:grid; padding:0; gap:12px}
 </style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
@@ -1534,8 +1538,8 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 </section>
 <div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
 <section class="section core-overall-section"><div class="document-boundary"><div class="document-om">ॐ</div><h2>Pillars of Inner Divine</h2>
-<details class="core-guided-practice" id="coreGuidedPractice">
-<summary class="core-guided-summary"><span class="core-guided-play-icon" aria-hidden="true">▷</span><span class="core-guided-summary-text"><strong>Guided Affirmation Practice</strong><small>Practice all seven or focus on one.</small></span><span class="core-guided-chevron" aria-hidden="true"></span></summary>
+<div class="core-guided-practice" id="coreGuidedPractice">
+
 <div class="core-practice-row">
 <div class="core-practice-guide" id="corePracticeGuide" aria-label="How to use the Pillars of Inner Divine player">
 <div class="core-guide-choices">
@@ -1546,7 +1550,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 <div class="experience-player-shell" id="corePlayerShell"><button type="button" class="player-fullscreen" data-target="corePlayerShell" aria-label="Open Core player in full screen" title="Full screen">⛶</button><div class="experience-embed" aria-label="Original Affirmations Experience player"><iframe src="affirmations-experience.html" title="Affirmations Experience — original interactive practice player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="eager"></iframe></div></div>
 <p class="core-guide-steps core-guided-steps"><strong>How to begin</strong><span>Open Settings</span><span class="core-guide-arrow" aria-hidden="true">→</span><span>Choose affirmation &amp; repetitions</span><span class="core-guide-arrow" aria-hidden="true">→</span><span>Touch to begin</span></p>
 </div><!-- /core-practice-row -->
-</details>
+</div>
 <div class="practice-layout"><div class="video-wrap"><video id="coreAllVideo" playsinline preload="metadata" controls poster="videos/posters/core_continuous_clean_v2.jpg?v=df270a9" src="videos/core_continuous_clean_v2.mp4?v=df270a9" aria-label="Continuous Gratitude Affirmations with synchronized spoken words"></video><p class="video-note">The complete continuous Core recording with synchronized words and its original background music.</p></div>
 <aside class="practice-panel" aria-label="Daily practice player"><div class="panel-head"><span class="panel-lotus" aria-hidden="true">❀</span><div><h3>Practice Player</h3><p>Listen, repeat, and make it a daily practice.</p></div></div>
 <div class="action-row"><button id="coreAllPlay" type="button">▶ Begin Practice</button><button id="coreAllStop" type="button" disabled>■ Stop</button><button id="coreFullScreen" type="button">⛶ Full Screen</button></div>
