@@ -25,7 +25,7 @@ withinCards.forEach(card=>{
  const title=card.querySelector('h3')?.textContent?.trim();
  const affirmation=card.querySelector('.self-affirmation-text')?.textContent?.trim();
  const identity=card.dataset.legacyAffirmation||affirmation;
- if(title&&affirmation&&!pool.some(x=>(x.identity||x.affirmation)===identity))pool.push({title,affirmation,identity,sourceTitle:'Within Me · '+title,within:true});
+ if(title&&affirmation&&!pool.some(x=>(x.identity||x.affirmation)===identity))pool.push({title,affirmation,identity,sourceUnverified:card.dataset.sourceUnverified==='true',sourceTitle:'Within Me · '+title,within:true});
 });
 pool.forEach(item=>{
  if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}
@@ -42,8 +42,8 @@ function shuffle(items){const arr=items.slice();for(let i=arr.length-1;i>0;i--){
 function balancedSequence(locked){
  const fixed=locked||{};
  const used=new Set(Object.values(fixed));
- const within=shuffle(pool.map((_,i)=>i).filter(i=>pool[i].within&&!used.has(i)));
- const around=shuffle(pool.map((_,i)=>i).filter(i=>!pool[i].within&&!used.has(i)));
+ const within=shuffle(pool.map((_,i)=>i).filter(i=>pool[i].within&&!used.has(i)&&!pool[i].sourceUnverified));
+ const around=shuffle(pool.map((_,i)=>i).filter(i=>!pool[i].within&&!used.has(i)&&!pool[i].sourceUnverified));
  const seq=Array(DAY_COUNT);
  for(let i=0;i<DAY_COUNT;i++){
   if(Object.prototype.hasOwnProperty.call(fixed,i)){seq[i]=fixed[i];continue;}
@@ -71,6 +71,19 @@ function loadJourney(){
  safeSet(STORE.journey,fresh);return fresh;
 }
 let journey=loadJourney();
+/* Preserve day numbers and completion records; replace only unverified text slots. */
+if(journey.sequence.some(i=>pool[i]?.sourceUnverified)){
+ const used=new Set(journey.sequence.filter(i=>!pool[i]?.sourceUnverified));
+ journey.sequence=journey.sequence.map(i=>{
+  if(!pool[i]?.sourceUnverified)return i;
+  const replacement=pool.findIndex((item,index)=>!item.sourceUnverified&&!used.has(index)&&item.within);
+  const next=replacement>=0?replacement:pool.findIndex((item,index)=>!item.sourceUnverified&&!used.has(index));
+  if(next<0)return i;
+  used.add(next);return next;
+ });
+ safeSet(STORE.journey,journey);
+}
+
 let selectedDay=journey.selectedDay,selectedExploreId=pool[0]?.id||'',selectedTopic='universal',search='',favoriteFilter='all',mode='journey',notesOpen={};
 let exploreView='panel';
 if(journey.completed[selectedDay]&&journey.completed[selectedDay]!==dateKey(new Date())){
@@ -167,16 +180,7 @@ function renderNotesPanel(host,item){
  cancel.addEventListener('click',()=>{editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='';});
  redraw();
 }
-function matchingMeaning(item){
- const cards=[...document.querySelectorAll('#coreSection article.card,#customSection article.card,#selfSection article.self-theme-card,#selfSection article.card')];
- const same=cards.find(card=>{
-  const text=card.querySelector(':scope > .self-affirmation-text')?.textContent||card.querySelector(':scope > p:not(.card-topic)')?.textContent;
-  return text&&text.trim().replace(/\s+/g,' ')===item.affirmation.trim().replace(/\s+/g,' ');
- });
- const card=cards.find(card=>card.dataset.legacyAffirmation===item.identity&&card.dataset.legacyAffirmation)||cards.find(card=>card.querySelector('h3')?.textContent.trim()===item.title&&card.querySelector('.self-affirmation-text')?.textContent.trim()===item.affirmation)||same||cards.find(card=>card.querySelector('h3')?.textContent.trim()===item.title);
- const details=card?.querySelector('.core-meaning')||card?.querySelector('.within-reflection-details');
- return details?details.cloneNode(true):null;
-}
+function matchingMeaning(item){return null;}
 function refreshAffirmationButtons(){
  const dayItem=pool[journey.sequence[selectedDay-1]],exploreItem=getItem(selectedExploreId);
  const values=[['journey',dayItem],['explore',exploreItem]];
@@ -618,7 +622,7 @@ function filteredItems(){
  if(favoriteFilter==='any')items=items.filter(x=>favoriteCount(x.id)>0);
  else if(favoriteFilter!=='all')items=items.filter(x=>favoriteIn(x.id,favoriteFilter));
  const q=search.toLocaleLowerCase();
- return items.filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||[item.title,item.affirmation].some(value=>String(value||'').toLocaleLowerCase().includes(q))));
+ return items.filter(item=>!item.sourceUnverified).filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||[item.title,item.affirmation].some(value=>String(value||'').toLocaleLowerCase().includes(q))));
 }
 function renderExploreList(){
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
