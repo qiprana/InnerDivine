@@ -648,7 +648,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </style>
 <style id="personal-guidance-placement">
 #personalWorkspace .personal-guidance-top{margin:0 auto 24px;max-width:1100px}
-#personalWorkspace .personal-guidance-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;border-bottom:1px solid #e2cfb8;margin-bottom:16px;background:rgba(255,250,245,.7)}
+#personalWorkspace .personal-guidance-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-bottom:1px solid #e2cfb8;margin-bottom:16px;background:rgba(255,250,245,.7)}
 #personalWorkspace .personal-guidance-tabs button,#personalWorkspace .personal-guidance-tabs a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:12px 14px;margin:0;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#62415c;font:500 1.05rem/1.4 Georgia,"Times New Roman",serif;text-decoration:none;cursor:pointer}
 #personalWorkspace .personal-guidance-tabs button:hover,#personalWorkspace .personal-guidance-tabs a:hover,#personalWorkspace .personal-guidance-tabs button[aria-expanded="true"]{border-bottom-color:#cba14d;color:#50324c}
 #personalWorkspace .personal-guidance-tabs button[aria-expanded="true"]{font-weight:700}
@@ -753,7 +753,6 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #exploreSection #exploreTopics{margin-top:18px}
 #personalWorkspace .personal-guidance-top{padding-top:12px}
 </style>
-<style id="personal-create-tab-style">#personalWorkspace #personalCreatePanel[hidden]{display:none!important}#personalWorkspace .personal-guidance-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -872,7 +871,6 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
   
 <div class="personal-guidance-top" aria-label="Affirmation examples and writing guidance">
 <nav class="personal-guidance-tabs" aria-label="Personalized affirmation guidance">
-<button type="button" id="personalCreateTab" aria-expanded="true" aria-controls="personalCreatePanel">Affirmations That Inspire Action</button>
 <button type="button" id="personalExamplesTab" aria-expanded="false" aria-controls="personalExamplesPanel">Examples &amp; Guidance</button>
 <button type="button" id="personalGuideTab" aria-expanded="false" aria-controls="personalGuidePanel">Detailed Writing Guide &amp; Real-Life Examples</button>
 </nav>
@@ -963,8 +961,18 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </section>
 <p class="practice-note">Ready to write or revisit your own? <a href="affirmations.html#write">Create Personalized Affirmations</a>.</p></div>
 </div>
-
-<div id="personalCreatePanel">
+<script>
+(function(){
+ const examples=document.getElementById('personalExamplesTab'),guide=document.getElementById('personalGuideTab');
+ const ep=document.getElementById('personalExamplesPanel'),gp=document.getElementById('personalGuidePanel');
+ function select(button,panel,other,otherPanel){
+  const open=panel.hidden;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+  otherPanel.hidden=true;other.setAttribute('aria-expanded','false');
+ }
+ examples.addEventListener('click',()=>select(examples,ep,guide,gp));
+ guide.addEventListener('click',()=>select(guide,gp,examples,ep));
+})();
+</script>
 <section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
 <p class="page-kicker">The key idea</p>
 <h2 id="personalizedKeyIdeaTitle">Affirmations That Inspire Action</h2>
@@ -1040,21 +1048,9 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
   
  </section>
   
- </div>
-</section>
+ </section>
 
 </div>
-<script>
-(function(){
- const pairs=[['personalCreateTab','personalCreatePanel'],['personalExamplesTab','personalExamplesPanel'],['personalGuideTab','personalGuidePanel']].map(([b,p])=>[document.getElementById(b),document.getElementById(p)]);
- function select(id){pairs.forEach(([button,panel])=>{const active=button.id===id;button.setAttribute('aria-expanded',String(active));panel.hidden=!active;});}
- pairs.forEach(([button])=>button.addEventListener('click',()=>select(button.id)));
- function followHash(){if(['#write','#my','#create','#personalize','#personalized','#saved','#savedAffirmations','#saved-affirmations','#personalized-library','#personalizedKeyIdea'].includes(location.hash))select('personalCreateTab');}
- window.addEventListener('hashchange',followHash);
- document.addEventListener('click',event=>{if(event.target.closest('[data-open-my],a[href="#my"],a[href="#write"]'))select('personalCreateTab');});
- followHash();
-})();
-</script>
 <section id="selfSection" role="region" aria-labelledby="self-heading" hidden>
 <section class="section self-affirmations-section" aria-labelledby="self-heading">
 <div class="document-om" aria-hidden="true">ॐ</div>
