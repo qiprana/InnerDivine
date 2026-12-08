@@ -9,7 +9,6 @@ const TOPICS=[
  {id:'self',name:'Self-Affirmations'},
  {id:'all',name:'All Affirmations'},
  {id:'sankalpa',name:'My Daily Sankalpa'},
- {id:'contemplation',name:'Deeper Reflections'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
  {id:'love',name:'Love & Relationships',test:/love|kind|relationship|friend|family|dignity|respect|compassion|care|heart/i},
  {id:'wellbeing',name:'Health & Well-being',test:/heal|health|sleep|rest|body|well.being|vibrant|resilien/i},
@@ -71,6 +70,7 @@ function loadJourney(){
 }
 let journey=loadJourney();
 let selectedDay=journey.selectedDay,selectedExploreId=pool[0]?.id||'',selectedTopic='universal',search='',favoriteFilter='all',mode='journey',notesOpen={};
+let exploreView='panel';
 if(journey.completed[selectedDay]&&journey.completed[selectedDay]!==dateKey(new Date())){
  const next=Array.from({length:DAY_COUNT},(_,i)=>i+1).find(n=>n>=selectedDay&&!journey.completed[n]);
  if(next)selectedDay=next;
@@ -388,13 +388,15 @@ function renderExploreList(){
  $('universalFeature').hidden=!gratitudeFeatured;
  $('selfFeature').hidden=!selfFeatured;
  const sankalpaFeatured=selectedTopic==='sankalpa';
- const contemplationFeatured=selectedTopic==='contemplation';
- const special=sankalpaFeatured||contemplationFeatured;
+ const special=sankalpaFeatured;
  if($('sankalpaFeature'))$('sankalpaFeature').hidden=!sankalpaFeatured;
- if($('contemplationFeature'))$('contemplationFeature').hidden=!contemplationFeatured;
  document.querySelector('#exploreSection .explore-tools').hidden=special;
  $('exploreMatchCount').hidden=special;
- $('exploreWorkspace').hidden=gratitudeFeatured||selfFeatured||special;
+ const trial=selectedTopic==='all'&&!special;
+ const collectionView=trial&&exploreView!=='panel';
+ if($('exploreViewSelector'))$('exploreViewSelector').hidden=!trial;
+ if($('exploreTrialCards'))$('exploreTrialCards').hidden=!collectionView;
+ $('exploreWorkspace').hidden=gratitudeFeatured||selfFeatured||special||collectionView;
  if(special){$('exploreReader').hidden=true;return;}
  if(gratitudeFeatured||selfFeatured){
   $('exploreMatchCount').textContent=gratitudeFeatured?'7 Gratitude Affirmations':withinCards.length+' Self-Affirmations and reflections';
@@ -402,19 +404,45 @@ function renderExploreList(){
   return;
  }
  const items=filteredItems();$('exploreMatchCount').textContent=items.length+' affirmations';
- const list=$('exploreResults');list.replaceChildren();
+ if(collectionView){renderTrialCards(items);return;}
+ const list=$('exploreResults'),scrollTop=list.scrollTop;list.replaceChildren();
  if(!items.length){list.append($node('p','explore-empty','No matches. Try a different theme or search.'));$('exploreReader').hidden=true;return;}
  if(!items.some(x=>x.id===selectedExploreId))selectedExploreId=items[0].id;
  items.forEach(item=>{
   const b=$node('button','explore-result'),top=$node('div','explore-result-top');
   b.type='button';b.dataset.affirmationId=item.id;b.setAttribute('aria-current',String(item.id===selectedExploreId));
   top.append($node('span','explore-result-name',item.title),$node('span','explore-result-heart',favoriteCount(item.id)?'♥':''));
-  b.append(top,$node('span','explore-result-snippet',item.affirmation));
+  b.append(top);
   b.addEventListener('click',()=>{selectedExploreId=item.id;renderExploreList();renderExploreReader();if(innerWidth<770)$('exploreReader').scrollIntoView({behavior:'smooth',block:'start'});});
   list.append(b);
  });
+ list.scrollTop=scrollTop;
  $('exploreReader').hidden=false;renderExploreReader();
 }
+function renderTrialCards(items){
+ const host=$('exploreTrialCards');host.replaceChildren();host.dataset.view=exploreView;
+ if(!items.length){host.append($node('p','explore-empty','No matches. Try a different theme or search.'));return;}
+ items.forEach(item=>{
+  const card=$node('article','trial-affirmation-card document-boundary');
+  card.append($node('h3','',item.title),$node('p','trial-words',item.affirmation));
+  if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
+  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','','✓ Mark Practiced');
+  const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
+  [fav,list,note,done].forEach(b=>b.type='button');
+  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));const practiced=isPracticedOutsideJourney(item.id);done.textContent=practiced?'✓ Practiced today':'✓ Mark Practiced';done.setAttribute('aria-pressed',String(practiced));};
+  refresh();
+  fav.addEventListener('click',()=>toggleFavorite(item.id,'default'));
+  list.addEventListener('click',()=>{lists.hidden=!lists.hidden;if(!lists.hidden)renderFavoriteListPicker(lists,item);});
+  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderNotesPanel(notesBox,item);});
+  done.addEventListener('click',()=>{markPracticeOutsideJourney(item);refresh();});
+  actions.append(fav,list,note,done);card.append(actions,lists,notesBox);host.append(card);
+ });
+}
+document.querySelectorAll('#exploreViewSelector button').forEach(button=>button.addEventListener('click',()=>{
+ exploreView=button.dataset.view;
+ document.querySelectorAll('#exploreViewSelector button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ renderExploreList();
+}));
 function renderExploreReader(){
  const item=getItem(selectedExploreId);if(!item)return;
  $('exploreTitle').textContent=item.title;
@@ -496,13 +524,14 @@ function switchView(name,updateHash=true,scroll=false){
   saved:'create',savedAffirmations:'create','saved-affirmations':'create','personalized-library':'create',
   'personalizedKeyIdea':'create','custom-examples':'create'
  };
- mode=['journey','explore','create'].includes(requested)?requested:(aliases[requested]||'journey');
- for(const key of ['journey','explore','create']){
+ mode=['journey','explore','create','contemplation'].includes(requested)?requested:(aliases[requested]||'journey');
+ for(const key of ['journey','explore','create','contemplation']){
   const tab=$(key+'Mode');
   if(tab)tab.setAttribute('aria-selected',String(key===mode));
  }
  $('journeySection').hidden=mode!=='journey';
  $('exploreSection').hidden=mode!=='explore';
+ $('contemplationSection').hidden=mode!=='contemplation';
  $('personalWorkspace').hidden=mode!=='create';
  $('createSection').hidden=mode!=='create';
  if(mode==='explore'){renderFavoriteFilters();renderExploreList();}
@@ -515,7 +544,7 @@ function switchView(name,updateHash=true,scroll=false){
  }
  if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToVisibleSection(content,true)));
 }
-['journey','explore','create'].forEach(name=>{
+['journey','explore','create','contemplation'].forEach(name=>{
  $(name+'Mode').addEventListener('click',event=>{event.preventDefault();switchView(name,true,true);});
 });
 window.addEventListener('hashchange',()=>switchView(location.hash.slice(1),false,true));
