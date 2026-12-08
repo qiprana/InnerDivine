@@ -452,27 +452,53 @@ function decoratePersonalItems(){
 }
 const personalList=document.querySelector('[data-pa-items]');
 if(personalList){new MutationObserver(()=>decoratePersonalItems()).observe(personalList,{childList:true});decoratePersonalItems();}
-document.addEventListener('innerdivine:edit-personal',()=>switchView('create'));
-document.addEventListener('innerdivine:personal-saved',()=>{decoratePersonalItems();renderExploreList();renderHistory();});
-function switchView(name,hash=true,scroll=false){
- const aliases={today:'journey','21-day':'journey','21day':'journey',collection:'explore',around:'explore',within:'explore',self:'explore',core:'explore',personalize:'create',personalized:'create',write:'create',my:'my',favorites:'explore',notes:'journey'};
- mode=['journey','explore','my','create'].includes(name)?name:aliases[name]||'journey';
- ['journey','explore','my','create'].forEach(x=>{
-  const section=$(x+'Section');if(section)section.hidden=x!==mode;
-  const tab=$(x+'Mode');if(tab)tab.setAttribute('aria-selected',String(x===mode));
- });
- $('personalWorkspace').hidden=!(mode==='my'||mode==='create');
- $('mySection').hidden=mode!=='my';$('createSection').hidden=mode!=='create';
-
- if(mode==='explore'){renderFavoriteFilters();renderExploreList();}
- if(mode==='my')decoratePersonalItems();
- if(hash)history.replaceState(null,'',location.pathname+'#'+(mode==='create'?'write':mode));
- if(scroll)requestAnimationFrame(()=>$('dailyPracticeNav').scrollIntoView({behavior:'smooth',block:'start'}));
-}
-['journey','explore','my','create'].forEach(name=>{
- $(name+'Mode').addEventListener('click',e=>{e.preventDefault();switchView(name,true,true);});
+document.addEventListener('innerdivine:edit-personal',()=>switchView('create',true,true));
+document.addEventListener('innerdivine:personal-saved',event=>{
+ decoratePersonalItems();renderExploreList();renderHistory();
+ if(event.detail?.source==='editor')requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToVisibleSection($('savedAffirmations'),true)));
 });
-window.addEventListener('hashchange',()=>switchView(location.hash.slice(1),false));
+function scrollToVisibleSection(target,smooth){
+ if(!target)return;
+ const siteBar=document.querySelector('.site-nav');
+ const tabBar=$('dailyPracticeNav');
+ const topOffset=(siteBar?siteBar.getBoundingClientRect().height:0)
+                +(tabBar?tabBar.getBoundingClientRect().height:0)+18;
+ const absoluteTop=Math.max(0,window.scrollY+target.getBoundingClientRect().top-topOffset);
+ window.scrollTo({top:absoluteTop,behavior:smooth?'smooth':'instant'});
+}
+function switchView(name,updateHash=true,scroll=false){
+ const requested=String(name||'journey').replace(/^#/,'');
+ const aliases={
+  today:'journey','21-day':'journey',journey:'journey',
+  collection:'explore',around:'explore',within:'explore',self:'explore',core:'explore',
+  favorites:'explore',
+  personalize:'create',personalized:'create',write:'create',my:'create',
+  saved:'create',savedAffirmations:'create','saved-affirmations':'create','personalized-library':'create',
+  'personalizedKeyIdea':'create','custom-examples':'create'
+ };
+ mode=['journey','explore','create'].includes(requested)?requested:(aliases[requested]||'journey');
+ for(const key of ['journey','explore','create']){
+  const tab=$(key+'Mode');
+  if(tab)tab.setAttribute('aria-selected',String(key===mode));
+ }
+ $('journeySection').hidden=mode!=='journey';
+ $('exploreSection').hidden=mode!=='explore';
+ $('personalWorkspace').hidden=mode!=='create';
+ $('createSection').hidden=mode!=='create';
+ if(mode==='explore'){renderFavoriteFilters();renderExploreList();}
+ if(mode==='create')decoratePersonalItems();
+ const toSaved=['my','saved','savedAffirmations','saved-affirmations'].includes(requested);
+ const content=toSaved?$('savedAffirmations'):(mode==='create'?$('createSection'):$(mode+'Section'));
+ if(updateHash){
+  const canonical=mode==='create'?(toSaved?'my':'write'):mode;
+  history.replaceState(null,'',location.pathname+'#'+canonical);
+ }
+ if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToVisibleSection(content,true)));
+}
+['journey','explore','create'].forEach(name=>{
+ $(name+'Mode').addEventListener('click',event=>{event.preventDefault();switchView(name,true,true);});
+});
+window.addEventListener('hashchange',()=>switchView(location.hash.slice(1),false,true));
 const nav=document.querySelector('.site-nav');
 const syncHeader=()=>{if(nav)document.documentElement.style.setProperty('--id-global-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');};
 syncHeader();addEventListener('resize',syncHeader,{passive:true});
@@ -551,5 +577,5 @@ $('practiceRestore').addEventListener('change',async e=>{
 });
 const originalHash=location.hash.slice(1);
 renderJourney();renderTopics();renderFavoriteFilters();renderExploreList();
-switchView(originalHash||'journey',false);
+switchView(originalHash||'journey',false,Boolean(originalHash));
 })();
