@@ -78,6 +78,19 @@ body .site-library-access .explore-lists-panel{position:absolute;top:calc(100% +
 body .site-library-access [hidden]{display:none!important}
 @media(max-width:600px){body .site-library-access{gap:8px 12px;padding:7px 12px;justify-content:center}body .site-library-access .site-library-search{flex:1 1 100%;max-width:none}body .site-library-access .site-library-control{font-size:.85rem}}
 </style>
+<style id="site-single-row-menu">
+body nav.site-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:5px;padding:10px 16px;overflow:visible;z-index:40}
+body nav.site-nav>.brand{margin-right:auto;flex-shrink:0}
+body nav.site-nav>a:not(.brand){white-space:nowrap;padding:8px 10px;font-size:.78rem}
+body nav.site-nav>.site-library-access{display:flex;flex:0 1 auto;justify-content:flex-end;align-items:center;gap:9px;padding:0 0 0 10px;margin:0;background:transparent;border:0;border-left:1px solid #dfccd5;position:relative;z-index:auto}
+body nav.site-nav .site-library-search{flex:0 1 190px;min-width:125px;width:190px}
+body nav.site-nav .site-library-access .explore-list-actions{gap:7px}
+body nav.site-nav .site-library-access .site-library-control{padding:5px 3px;font:500 .82rem/1.3 Georgia,serif;background:transparent;border:0;color:#76536d;text-transform:none}
+body nav.site-nav .site-library-access .site-library-control:hover{background:#efe4ed;color:#62415c}
+body nav.site-nav .site-library-search button.site-library-control{padding:0}
+@media(max-width:1100px){body nav.site-nav>.site-library-access{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:700px){body nav.site-nav{gap:5px;padding:8px;justify-content:center}body nav.site-nav>.brand{flex:1 0 100%;margin:0;justify-content:center}body nav.site-nav>.site-library-access{flex:1 0 100%;justify-content:center;border-left:0;padding:5px 0 0}body nav.site-nav .site-library-search{flex:1 1 150px;max-width:240px}}
+</style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation">
@@ -87,12 +100,12 @@ body .site-library-access [hidden]{display:none!important}
 <a href="why-affirmations.html">Why Affirmations?</a>
 <a href="about.html">About</a>
 <a href="acknowledgements.html">Gratitude</a>
-</nav>
 <div class="site-library-access" aria-label="Search and saved affirmations">
 <form class="site-library-search" action="affirmations.html#search" method="get" role="search"><input type="search" name="q" placeholder="Search affirmations…" aria-label="Search affirmations"><button type="submit" class="site-library-control" aria-label="Search" title="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></form>
 <div class="explore-list-actions"><a class="site-library-control" href="affirmations.html#favorites">♡ Favorites</a><a class="site-library-control" href="affirmations.html#lists">My lists ▾</a></div>
 <a class="site-library-control" href="affirmations.html#backup">Save &amp; Backup</a>
 </div>
+</nav>
 <header class="hero">
 <h1>Affirmations</h1>
 <p class="theme-line">Connecting to My Higher Self</p>
