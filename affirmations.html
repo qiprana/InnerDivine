@@ -1042,6 +1042,27 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 #coreSection #coreGuidedPractice{border:0;background:transparent;border-radius:0;max-width:1050px}
 #coreSection #coreGuidedPractice .core-practice-row{display:grid; padding:0; gap:12px}
 </style>
+<style id="standard-practice-card-heading">
+#journeySection .practice-card-tags,#exploreSection .practice-card-tags{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 6px;width:100%;margin:2px auto 8px;padding:0;box-sizing:border-box}
+#journeySection .practice-card-tags[hidden],#exploreSection .practice-card-tags[hidden]{display:none!important}
+#journeySection .practice-topic-tag,#exploreSection .practice-topic-tag{display:inline-block;max-width:100%;padding:3px 9px;border:1px solid #e5d5c0;border-radius:6px;background:#fffaf5;color:#79582c;font:400 .79rem/1.45 Georgia,"Times New Roman",serif;letter-spacing:0;text-transform:none;white-space:normal}
+#journeySection #journeyReader .day-header{padding-left:0;padding-right:0}
+#journeySection #journeyReader .day-heading{width:100%}
+#journeySection #journeyReader #journeyNext{position:static;transform:none;flex-shrink:0;align-self:center}
+#journeySection #journeyReader .day-header{gap:10px}
+#journeySection #journeyReader .day-heading{flex:1;min-width:0}
+#journeySection #journeyReader .day-header::before{content:"";width:106px;flex:0 0 106px}
+#exploreSection #exploreReader #exploreSource{margin:2px auto 8px}
+#exploreSection .core-afterword{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-top:18px;border:1px solid #e2cfb8;border-radius:14px;background:#fffaf5}
+#exploreSection .core-afterword[hidden]{display:none!important}
+#exploreSection .core-afterword h2{font:italic 400 1.3rem/1.3 Georgia,serif;margin:0 0 5px;color:#62415c;text-align:left}
+#exploreSection .core-afterword p.intro{margin:0;color:#62415c;font:400 .98rem/1.5 Georgia,serif;text-align:left}
+#exploreSection .core-afterword .journey-actions{margin:0;flex:0 0 auto}
+#exploreSection .practice-explore-link{display:inline-flex;align-items:center;gap:10px;color:#76536d;font:500 1rem/1.4 Georgia,serif;text-decoration:none;padding:8px 2px;border-bottom:1px solid #c39b57}
+#exploreSection .practice-explore-link:hover{color:#50324c;border-bottom-color:#76536d}
+#exploreSection .practice-explore-link:focus-visible{outline:2px solid #bf9648;outline-offset:4px}
+@media(max-width:650px){#journeySection #journeyReader .day-header::before{display:none}#journeySection #journeyReader .day-header{flex-direction:column;gap:8px}#journeySection .practice-topic-tag,#exploreSection .practice-topic-tag{font-size:.78rem;padding:3px 7px}#exploreSection .core-afterword{padding:14px}}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1092,7 +1113,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 </aside>
 <article id="journeyReader" class="journey-reader day-content">
 <div class="document-om" aria-hidden="true">ॐ</div>
-<header class="day-header"><div class="day-heading"><p id="journeyDayLabel" class="reader-eyebrow"></p><h2 id="journeyDayTitle"></h2></div><button id="journeyNext" type="button" class="journey-header-next">Next Day →</button></header>
+<header class="day-header"><div class="day-heading"><div id="journeyCardTags" class="practice-card-tags"></div><p id="journeyDayLabel" class="reader-eyebrow"></p><h2 id="journeyDayTitle"></h2></div><button id="journeyNext" type="button" class="journey-header-next">Next Day →</button></header>
 <div class="journey-reading affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div>
 <div id="journeyMeaning" class="reader-meaning" aria-label="Explanation of this affirmation"></div>
 <div class="reader-action-row journey-quiet-actions"><button id="journeyFavorite" type="button" aria-pressed="false">♡ Favorite</button><button id="journeyLists" type="button">+ List</button><button id="journeyReflect" type="button">✎ My Reflection</button><button id="journeyComplete" class="primary-practice-action" type="button">✓ Mark Practiced</button></div>
@@ -1130,7 +1151,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
     <aside id="exploreResults" class="explore-results" aria-label="Matching affirmations"></aside>
     <article id="exploreReader" class="explore-reader">
       <div class="document-om" aria-hidden="true">ॐ</div>
-      <p id="exploreSource" class="reader-eyebrow"></p>
+      <div id="exploreSource" class="practice-card-tags"></div>
       <h3 id="exploreTitle"></h3>
       <p id="exploreWords"></p>
       <div id="exploreMeaning" class="reader-meaning"></div>
@@ -1563,7 +1584,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 </div></details><p class="play-status" id="coreStatus" role="status" aria-live="polite">Ready for your morning practice.</p>
 </aside></div></div></section>
 <section class="section core-cards-section"><p class="page-kicker">Core 1–7</p><h2>Pillars of Inner Divine</h2><div class="grid-2"><article class="card"><span class="core-number">1</span><h3>Divine Alignment</h3><p>I am grateful to you for the divine grace and conscious awareness that align my daily choices, words, and actions with my highest spiritual purpose.</p></article><article class="card"><span class="core-number">2</span><h3>An Instrument of Love</h3><p>I am grateful to you for making me an instrument of your love and grace to all the kind, caring, and loving souls you have surrounded me with.</p></article><article class="card"><span class="core-number">3</span><h3>A Channel of Grace</h3><p>I am grateful to you for making me your channel to stream your love and blessings to everyone around me.</p></article><article class="card"><span class="core-number">4</span><h3>Healthy Body, Loving Mind</h3><p>I am grateful to you for the gift of this healthy resilient body; a pure loving mind always aware that we are all connected; and an eye that sees the divinity and serenity in everyone around me.</p></article><article class="card"><span class="core-number">5</span><h3 class="core-card-title-soft">Pure Thoughts, Sweet Words, Selfless Deeds</h3><p>I am grateful to you for shaping me such that my thoughts are always pure and loving; my words are always sweet, polite and respectful; and my deeds are always selfless and noble.</p></article><article class="card"><span class="core-number">6</span><h3>Love, Dignity &amp; Respect</h3><p>I am grateful to you for shaping me such that I respond to everyone with love, dignity, and respect.</p></article><article class="card"><span class="core-number">7</span><h3>Radiating Love &amp; Blessings</h3><p>I am grateful to you for bestowing upon me the ability to radiate love and blessings to everyone I think about and/or interact with.</p></article></div>
-</section><section class="section foundation core-afterword"><div><h2>Continue Exploring</h2><p class="intro">Explore additional affirmations about relationships, gratitude, and everyday life.</p></div><div class="journey-actions"><a class="secondary-btn" href="#more-around-heading">Explore More Affirmations ↓</a></div></section></div>
+</section><section class="section foundation core-afterword"><div><h2>Continue Exploring</h2><p class="intro">Explore additional affirmations about relationships, gratitude, and everyday life.</p></div><div class="journey-actions"><a class="practice-explore-link" href="#more-around-heading"><span>Explore more affirmations</span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></section></div>
 <div id="customSection" role="region" aria-labelledby="more-around-heading" hidden>
 <section class="section">
 <div class="document-om" aria-hidden="true">ॐ</div>
@@ -1665,7 +1686,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261208explorelanding" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261208cardtags" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
