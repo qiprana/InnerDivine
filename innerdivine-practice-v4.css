@@ -1,28 +1,11 @@
 /* InnerDivine Daily Practice: one cohesive layout for journey, exploration and writing. */
 :root{--id-ink:#4f3d4d;--id-plum:#61455b;--id-gold:#b38b4d;--id-border:#e7ddd7;--id-muted:#867482;--id-paper:#fffdf9;--id-cream:#faf6f1;--id-nav-top:var(--id-global-nav-height,76px)}
 body{overflow-x:hidden}
-body .hero.affirmations-hero{
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
- gap:5px!important;min-height:0!important;padding:clamp(29px,3.6vw,47px) 24px clamp(27px,3.4vw,42px)!important;
- margin:0!important;text-align:center!important;border-bottom:1px solid #e7d8cd!important;
- background:linear-gradient(110deg,#fff2e4 0%,#fff9f5 51%,#f6ecf2 100%)!important;
-}
-body .hero.affirmations-hero .eyebrow{
- margin:0 auto 7px!important;font:600 .7rem/1.3 Arial,Helvetica,sans-serif!important;
- letter-spacing:.17em!important;text-transform:uppercase!important;color:#b48e4f!important;
-}
-body .hero.affirmations-hero h1{
- margin:0 auto 5px!important;max-width:800px!important;font:italic 500 clamp(2.3rem,4.2vw,3.65rem)/1.12 Georgia,"Times New Roman",serif!important;
- text-align:center!important;color:#5d4056!important;
-}
-body .hero.affirmations-hero .theme-line{
- margin:0 auto 2px!important;max-width:800px!important;font:italic 400 clamp(1.02rem,1.6vw,1.23rem)/1.5 Georgia,serif!important;
- text-align:center!important;color:#b18b4d!important;
-}
-body .hero.affirmations-hero .subtitle{
- margin:2px auto 0!important;max-width:800px!important;font:400 clamp(.98rem,1.3vw,1.04rem)/1.55 Georgia,serif!important;
- text-align:center!important;color:#725c6c!important;
-}
+
+
+
+
+
 .daily-shell{max-width:1280px;margin:0 auto 58px!important;padding:0 clamp(14px,2.7vw,36px)!important;box-sizing:border-box}
 .daily-shell *{box-sizing:border-box}
 .daily-shell [hidden],#personalWorkspace[hidden],#journeyNotesPanel[hidden],#journeyFavoritePanel[hidden],#exploreNotesPanel[hidden],#exploreFavoritePanel[hidden]{display:none!important}
@@ -117,8 +100,7 @@ body .practice-choice-panel,nav.practice-choice-panel{
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
  overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;
  white-space:nowrap!important;border:0!important}
-body .hero.affirmations-hero > *{display:block;position:relative;max-width:820px;
- margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+
 .explore-search-label:focus-within{border-color:#b28d67;box-shadow:0 0 0 3px rgba(178,141,103,.12)}
 .explore-list-actions{position:relative;display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;gap:9px}
 .explore-favorites-pill,.explore-lists-pill{
@@ -266,7 +248,7 @@ body:not(.id-ready) #coreSection,body:not(.id-ready) #selfSection,body:not(.id-r
  .explore-reader{padding:28px 23px}
 }
 @media (max-width:700px){
- body .affirmations-hero{padding:25px 15px 16px!important}
+
  .daily-shell{padding:0 10px!important}
  nav.practice-choice-panel{padding:0 5px!important;margin-bottom:20px!important}
  #affirmationTabs.practice-choice-inner{min-height:53px!important;justify-content:flex-start!important;gap:19px!important;padding:0 7px!important}
@@ -299,7 +281,7 @@ body:not(.id-ready) #coreSection,body:not(.id-ready) #selfSection,body:not(.id-r
  .explore-topic-strip{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:0 5px 11px;scrollbar-width:thin}
  .explore-topic{flex:none}
  .explore-search-label{min-width:0;max-width:none}
- body .hero.affirmations-hero{padding:29px 17px 30px!important}
+
  #affirmationTabs.practice-choice-inner{overflow-x:auto!important;overflow-y:hidden!important}
 
  .explore-results{max-height:250px;width:100%}
