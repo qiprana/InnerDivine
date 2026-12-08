@@ -25,7 +25,7 @@ body nav.practice-choice-panel#dailyPracticeNav{
  box-sizing:border-box;
 }
 body #affirmationTabs.practice-choice-inner{
- display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
  align-items:stretch!important;justify-content:stretch!important;
  width:100%!important;max-width:none!important;
  min-height:53px!important;gap:0!important;
@@ -229,6 +229,71 @@ body #affirmationTabs.practice-choice-inner>button:focus-visible{
 @media(max-width:700px){.universal-feature .core-cards-section>.grid-2{grid-template-columns:1fr}}
 .universal-feature .core-afterword{margin:12px auto 0!important}
 #exploreReferenceLibrary[hidden],#universalFeature[hidden],#exploreWorkspace[hidden],#exploreListsPanel[hidden]{display:none!important}
+
+/* One personal writing flow: thoughtful guidance, drafting, then the saved library. */
+#personalWorkspace .personalized-key-idea{
+ width:100%;max-width:1120px;margin:0 auto 25px;padding:clamp(23px,3.1vw,40px);
+ border:1px solid #e7d6c8;border-radius:23px;background:#fffaf6;
+ box-shadow:0 6px 24px rgba(74,48,61,.045);color:#4b3549;
+}
+#personalWorkspace .personalized-key-idea .page-kicker{
+ display:block;margin:0 0 12px;color:#986a27;
+ font:700 .84rem/1.4 Georgia,"Times New Roman",serif;letter-spacing:.09em;text-transform:uppercase;
+}
+#personalWorkspace .personalized-key-idea h2{
+ margin:0 0 17px;color:#593c55;
+ font:italic 600 clamp(1.8rem,2.65vw,2.4rem)/1.2 Georgia,"Times New Roman",serif;
+ letter-spacing:-.014em;
+}
+#personalWorkspace .personalized-key-idea .intro{
+ max-width:900px;margin:0 0 18px;
+ color:#574657;font:400 clamp(1.02rem,1.3vw,1.18rem)/1.64 Georgia,"Times New Roman",serif;
+}
+#personalWorkspace .personalized-key-idea .action-flow{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:23px 0;
+}
+#personalWorkspace .personalized-key-idea .action-flow>div{
+ min-width:0;min-height:135px;padding:22px 20px;border:1px solid #e7d4c7;
+ border-radius:17px;background:#fffdf9;
+}
+#personalWorkspace .personalized-key-idea .action-flow>div:nth-child(2){background:#fcf3f5}
+#personalWorkspace .personalized-key-idea .action-flow>div:nth-child(3){background:#f9f4e9}
+#personalWorkspace .personalized-key-idea .action-flow strong{
+ display:block;margin:0 0 10px;color:#694867;
+ font:700 1.12rem/1.35 Georgia,"Times New Roman",serif;
+}
+#personalWorkspace .personalized-key-idea .action-flow span{
+ display:block;color:#594959;font:400 1.05rem/1.55 Georgia,"Times New Roman",serif;
+}
+#personalWorkspace .personalized-key-idea .callout{
+ margin:0;padding:16px 20px;border:0;border-left:4px solid #b88e43;
+ border-radius:0 12px 12px 0;background:#f7eddf;color:#584557;
+ font:400 1.04rem/1.6 Georgia,"Times New Roman",serif;
+}
+#personalWorkspace #savedAffirmations{
+ max-width:1120px;margin:10px auto 27px;padding-top:17px;
+ border-top:1px solid #e8d7d0;
+ scroll-margin-top:calc(var(--id-global-nav-height,76px) + 92px);
+}
+#personalWorkspace #savedAffirmations .practice-section-head{
+ padding:5px 0 16px;margin:0 auto 12px;
+}
+#personalWorkspace #savedAffirmations .practice-section-head h2{margin-bottom:6px}
+#personalWorkspace .id-create-editor{scroll-margin-top:calc(var(--id-global-nav-height,76px) + 92px)}
+#personalWorkspace .pa-writing-helper{scroll-margin-top:calc(var(--id-global-nav-height,76px) + 92px)}
+#journeySection,#exploreSection,#createSection{scroll-margin-top:calc(var(--id-global-nav-height,76px) + 92px)}
+#personalWorkspace .saved-link-note{margin:14px 0 0;color:#786472;font:400 .94rem/1.45 Georgia,serif}
+#personalWorkspace .saved-link-note a{font-weight:600}
+@media(max-width:770px){
+ #personalWorkspace .personalized-key-idea .action-flow{grid-template-columns:1fr;gap:10px}
+ #personalWorkspace .personalized-key-idea .action-flow>div{min-height:auto;padding:18px}
+ body #affirmationTabs.practice-choice-inner>button{white-space:normal!important;min-height:65px!important}
+}
+@media(max-width:480px){
+ #personalWorkspace .personalized-key-idea{padding:23px 17px}
+ #personalWorkspace .personalized-key-idea h2{font-size:1.78rem}
+ body #affirmationTabs.practice-choice-inner>button{min-height:67px!important;padding:10px 5px!important;font-size:.83rem!important;line-height:1.25!important}
+}
 
 /* Explore is intentionally theme-first, not an Around Me / Within Me toggle. */
 .explore-tools{
