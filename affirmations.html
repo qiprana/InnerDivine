@@ -1121,6 +1121,7 @@ body #personalWorkspace #personalizedKeyIdea .callout{background:none!important;
 @media(max-width:600px){body #personalWorkspace #personalCreatePanel #personalizedKeyIdea{padding:12px!important}body #personalWorkspace #personalizedKeyIdea .action-flow{gap:6px!important}}
 </style>
 <style id="combined-intention-prompts">#personalCreatePanel .pa-step-examples{font:400 .92rem/1.55 Georgia,serif;color:#76536d;margin:4px 0 9px}#personalCreatePanel .pa-step-examples strong{color:#62415c}#personalCreatePanel .pa-combined-context input[type=hidden]{display:none!important}</style>
+<style id="ask-reflection-context">.example-ask{margin:8px 0 12px;padding:8px 12px;border-left:2px solid #c39b57;background:#fcf5ed;color:#62415c}.example-ask>strong{font:600 .78rem/1.4 Georgia,serif;letter-spacing:.06em;color:#97702e}.example-ask>p{font:400 .95rem/1.5 Georgia,serif;margin:4px 0 0}.pa-saved-context-row p{white-space:pre-wrap;overflow-wrap:anywhere}</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1284,7 +1285,7 @@ body #personalWorkspace #personalizedKeyIdea .callout{background:none!important;
 <p><strong>For Loved Ones</strong><br>“I am grateful to you for the gift of bringing dear XXX’s friend(s) back to him/her.”</p>
 </article>
 
-<article class="template-card"><h3>Success in Studies</h3>
+<article class="template-card"><h3>Success in Studies</h3><div class="example-ask"><strong>ASK</strong><p>What would help me do better? Focus? Concentration? Consistent practice? Asking for help when I need it?</p></div>
 <p><strong>For Self</strong><br>“I am grateful to you for leading me to focus on and excel in studies.”</p>
 
 <p><strong>For Loved Ones</strong><br>“I am grateful to you for leading dear XXX to focus on and excel in studies.”</p>
@@ -1377,10 +1378,11 @@ body #personalWorkspace #personalizedKeyIdea .callout{background:none!important;
 <div class="pa-numbered-step"><h3><span>2</span> Needed quality or action</h3><p class="pa-step-prompt">What would actually help?</p><div class="pa-combined-context">
 <label for="personalized-intention">My intention and meaningful actions</label>
 <p class="pa-step-examples" id="pa-intention-prompts"><strong>Consider:</strong> What quality can I cultivate? How can I respond differently? What small step can I take today?<br><strong>For example:</strong> Patience, perseverance, staying present, taking one step at a time, listening with care, or asking for help.</p>
+<div class="example-ask"><strong>ASK · Example: Studies</strong><p>What would help me do better? Focus? Concentration? Consistent practice? Asking for help when I need it?</p></div>
 <textarea id="personalized-intention" data-pa-intention data-combined="true" aria-describedby="pa-intention-prompts" rows="3" maxlength="6000" placeholder="I want to cultivate... I can put this into practice by... (optional)"></textarea>
 <input type="hidden" id="personalized-action" data-pa-action>
 </div></div>
-<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
+<p class="pa-context-explainer">Your situation, intention and actions are saved with your affirmation. You can revisit them through Reflect. Leave any field blank if it does not apply.</p>
 </details>
 <div class="pa-numbered-step pa-final-step"><h3><span>3</span> Affirmation</h3><p class="pa-step-prompt">Frame gratitude around that action, quality, or way of being.</p>
 <label for="personalized-title">Title (optional)</label>
@@ -1730,8 +1732,8 @@ const core=player('core');})();
 })();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
-<script src="personalized-affirmations-library.js?v=20261208combined" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261208embody" defer></script>
+<script src="personalized-affirmations-library.js?v=20261208askcontext" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261208askcontext" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
