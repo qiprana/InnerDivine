@@ -8,6 +8,8 @@ const TOPICS=[
  {id:'universal',name:'Gratitude Affirmations'},
  {id:'self',name:'Self-Affirmations'},
  {id:'all',name:'All Affirmations'},
+ {id:'sankalpa',name:'My Daily Sankalpa'},
+ {id:'contemplation',name:'Deeper Reflections'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
  {id:'love',name:'Love & Relationships',test:/love|kind|relationship|friend|family|dignity|respect|compassion|care|heart/i},
  {id:'wellbeing',name:'Health & Well-being',test:/heal|health|sleep|rest|body|well.being|vibrant|resilien/i},
@@ -217,7 +219,8 @@ function renderJourney(){
   const x=pool[journey.sequence[i]],n=i+1,button=$node('button','journey-day-button day-btn');
   button.type='button';button.dataset.day=String(n);button.setAttribute('aria-current',String(n===selectedDay));
   if(journey.completed[n])button.classList.add('is-complete','done');
-  button.append($node('span','journey-index day-no',String(n)),$node('span','journey-list-title',x.title),$node('span','journey-list-done',journey.completed[n]?'✓':''));
+  button.setAttribute('aria-label','Day '+n+': '+x.title+(journey.completed[n]?', practiced':''));
+  button.append($node('span','journey-list-title',x.title),$node('span','journey-list-done',journey.completed[n]?'✓':''));
   button.addEventListener('click',()=>{selectedDay=n;renderJourney();if(innerWidth<770){$('journeySidebar').classList.remove('is-open');$('journeySidebarToggle').setAttribute('aria-expanded','false');$('journeyReader').scrollIntoView({behavior:'smooth',block:'start'});}});
   list.append(button);
  }
@@ -384,7 +387,15 @@ function renderExploreList(){
  const selfFeatured=selectedTopic==='self'&&favoriteFilter==='all'&&!search;
  $('universalFeature').hidden=!gratitudeFeatured;
  $('selfFeature').hidden=!selfFeatured;
- $('exploreWorkspace').hidden=gratitudeFeatured||selfFeatured;
+ const sankalpaFeatured=selectedTopic==='sankalpa';
+ const contemplationFeatured=selectedTopic==='contemplation';
+ const special=sankalpaFeatured||contemplationFeatured;
+ if($('sankalpaFeature'))$('sankalpaFeature').hidden=!sankalpaFeatured;
+ if($('contemplationFeature'))$('contemplationFeature').hidden=!contemplationFeatured;
+ document.querySelector('#exploreSection .explore-tools').hidden=special;
+ $('exploreMatchCount').hidden=special;
+ $('exploreWorkspace').hidden=gratitudeFeatured||selfFeatured||special;
+ if(special){$('exploreReader').hidden=true;return;}
  if(gratitudeFeatured||selfFeatured){
   $('exploreMatchCount').textContent=gratitudeFeatured?'7 Gratitude Affirmations':withinCards.length+' Self-Affirmations and reflections';
   $('exploreReader').hidden=true;
