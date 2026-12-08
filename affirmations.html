@@ -828,6 +828,17 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 @media(max-width:820px){#journeyCollection[data-view=cards]{grid-template-columns:1fr}#journeyViewSelector button{width:42px;height:42px}}
 </style>
 <style id="personal-guidance-visible">#personalCreatePanel .personal-key-guide{padding:0;border:0;background:none}#personalCreatePanel .personal-key-guide .personalized-key-idea{margin:0 0 18px}#personalCreatePanel .pa-context-details>summary{display:none}#personalCreatePanel .pa-context-details{display:block}</style>
+<style id="site-unified-library-toolbar">
+body .site-library-access{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#fffaf5;border-bottom:1px solid #e2cfb8;color:#76536d;position:relative;z-index:31}
+body .site-library-access .site-library-search{display:flex;align-items:center;gap:8px;flex:1;max-width:650px;min-width:200px;margin:0}
+body .site-library-access .site-library-search input{box-sizing:border-box;min-width:0;flex:1;width:100%;border:1px solid #dfccd5;border-radius:9px;padding:10px 12px;background:#fffdf9;font:400 1rem Georgia,serif;color:#62415c}
+body .site-library-access .site-library-control{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:9px 15px;border:1px solid #dfccd5;border-radius:99px;background:#fffaf5;color:#76536d;text-decoration:none;font:600 .95rem Georgia,serif;cursor:pointer;white-space:nowrap;margin:0}
+body .site-library-access .site-library-control:hover,body .site-library-access .site-library-control[aria-pressed=true]{background:#efe4ed}
+body .site-library-access .explore-list-actions{display:flex;gap:10px;align-items:center;position:relative;flex-wrap:wrap}
+body .site-library-access .explore-lists-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:45;width:min(340px,85vw)}
+body .site-library-access [hidden]{display:none!important}
+@media(max-width:600px){body .site-library-access{gap:8px;padding:10px 12px}body .site-library-access .site-library-search{flex-basis:100%;max-width:none}body .site-library-access .site-library-control{padding:8px 12px;font-size:.87rem}}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -837,28 +848,21 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 <a href="why-affirmations.html">Why Affirmations?</a>
 <a href="about.html">About</a>
 <a href="acknowledgements.html">Gratitude</a>
-<button type="button" id="siteBackupOpen" class="site-backup-open">Save &amp; Backup</button>
+
 </nav>
-<header class="hero affirmations-hero"><p class="eyebrow">Inner Divine</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A space to nurture awareness, gratitude, loving thoughts, and purposeful actions through reflection and daily practice.</p></header>
-<nav class="practice-choice-panel" id="dailyPracticeNav" aria-label="Daily Practice navigation">
- <div class="global-library-tools" aria-label="Search and saved affirmations"><div class="explore-tools">
-    <label class="explore-search-label">
-      <span class="sr-only">Search affirmations</span>
-      <span class="search-glyph" aria-hidden="true">⌕</span>
-      <input id="exploreSearch" type="search" placeholder="Search affirmations or intentions…" autocomplete="off">
-    </label>
-    <div class="explore-list-actions">
-      <button id="exploreFavoritesButton" class="explore-favorites-pill" type="button" aria-pressed="false">♡ Favorites</button>
-      <button id="exploreListsButton" class="explore-lists-pill" type="button" aria-controls="exploreListsPanel" aria-expanded="false">My lists ▾</button>
-      <div id="exploreListsPanel" class="explore-lists-panel" hidden>
+<div class="site-library-access" aria-label="Search and saved affirmations">
+<div class="site-library-search" role="search"><input id="exploreSearch" type="search" placeholder="Search affirmations…" aria-label="Search affirmations" autocomplete="off"><button type="button" id="globalSearchSubmit" class="site-library-control">Search</button></div>
+<div class="explore-list-actions"><button id="exploreFavoritesButton" class="site-library-control" type="button" aria-pressed="false">♡ Favorites</button><button id="exploreListsButton" class="site-library-control" type="button" aria-controls="exploreListsPanel" aria-expanded="false">My lists ▾</button><div id="exploreListsPanel" class="explore-lists-panel" hidden>
         <p class="explore-lists-heading">Saved collections</p>
         <div id="exploreListsChoices" class="explore-lists-choices"></div>
         <button id="favoritesManageToggle" class="favorites-manage-toggle" type="button" aria-expanded="false" aria-controls="favoritesManagePanel">Manage or create lists</button>
         <div id="favoritesManagePanel" class="favorites-manage-panel" hidden></div>
-      </div>
-    </div>
-  </div></div>
-<div class="practice-choice-inner" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
+      </div></div>
+<button type="button" id="siteBackupOpen" class="site-library-control">Save &amp; Backup</button>
+</div>
+<header class="hero affirmations-hero"><p class="eyebrow">Inner Divine</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A space to nurture awareness, gratitude, loving thoughts, and purposeful actions through reflection and daily practice.</p></header>
+<nav class="practice-choice-panel" id="dailyPracticeNav" aria-label="Daily Practice navigation">
+ <div class="practice-choice-inner" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
   <button id="journeyMode" role="tab" aria-controls="journeySection" aria-selected="true" type="button">My Journey</button>
   <button id="exploreMode" role="tab" aria-controls="exploreSection" aria-selected="false" type="button">Explore Affirmations</button>
   <button id="contemplationMode" role="tab" aria-controls="contemplationSection" aria-selected="false" type="button">Deeper Reflections</button>
@@ -1525,4 +1529,4 @@ const core=player('core');})();
    <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
   </section></dialog><script>
 (function(){const dialog=document.getElementById('siteBackupDialog');const open=()=>{if(!dialog.open)dialog.showModal();};document.getElementById('siteBackupOpen').addEventListener('click',open);if(location.hash==='#backup')open();window.addEventListener('hashchange',()=>{if(location.hash==='#backup')open();});})();
-</script></body></html>
+</script><script>document.getElementById('globalSearchSubmit').addEventListener('click',function(){const field=document.getElementById('exploreSearch');field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();});</script></body></html>
