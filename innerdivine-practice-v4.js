@@ -865,7 +865,10 @@ function setupContemplations(){
    if(!panel.firstChild){renderNotesPanel(panel,item);const field=panel.querySelector('textarea');if(field){field.value=drafts.get(item.id)||'';field.addEventListener('input',()=>drafts.set(item.id,field.value));}panel.addEventListener('click',()=>queueMicrotask(()=>{if(field)drafts.set(item.id,field.value);update();}));}
   }
   button.addEventListener('click',()=>{panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));button.textContent=panel.hidden?'Reflect':'Close reflection';if(!panel.hidden)openEditor();update();});
-  update();host.append(om,heading,title,row,panel);
+  const questionFrame=$node('div','contemplation-reading affirmation-words');questionFrame.append(title);
+  const header=$node('header','contemplation-heading');header.append(heading);
+  const foot=$node('div','contemplation-footer','Your reflections are saved privately in this browser');
+  update();host.append(om,header,questionFrame,row,panel,foot);
  }
  function renderReader(){reader.replaceChildren();questionCard(reader,questions[selected]);[...results.children].forEach((button,i)=>button.setAttribute('aria-current',String(i===selected)));}
  function render(){
