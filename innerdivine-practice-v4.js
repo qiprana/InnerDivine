@@ -452,7 +452,7 @@ function decoratePersonalItems(){
 }
 const personalList=document.querySelector('[data-pa-items]');
 if(personalList){new MutationObserver(()=>decoratePersonalItems()).observe(personalList,{childList:true});decoratePersonalItems();}
-document.addEventListener('innerdivine:edit-personal',()=>switchView('create',true,true));
+document.addEventListener('innerdivine:edit-personal',()=>switchView('create',true,false));
 document.addEventListener('innerdivine:personal-saved',event=>{
  decoratePersonalItems();renderExploreList();renderHistory();
  if(event.detail?.source==='editor')requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToVisibleSection($('savedAffirmations'),true)));
