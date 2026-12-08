@@ -1011,6 +1011,33 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
  outline:2px solid #76536d;outline-offset:2px;
 }
 </style>
+<style id="compact-guided-practice">
+#coreSection .core-overall-section{margin:0 auto 12px}
+#coreSection .core-overall-section>.document-boundary{padding:18px clamp(14px,2.5vw,30px)}
+#coreSection .core-overall-section>.document-boundary>.document-om{margin:0 auto 6px;font-size:2rem}
+#coreSection .core-overall-section>.document-boundary>h2{font-size:clamp(1.45rem,2vw,1.85rem);line-height:1.25;margin:0 auto 12px}
+#coreSection #coreGuidedPractice{width:100%;max-width:1050px;margin:0 auto;border:1px solid #e2cfb8;border-radius:15px;background:#fffaf5;padding:0;box-sizing:border-box}
+#coreSection #coreGuidedPractice>.core-guided-summary{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;list-style:none;text-align:left;color:#62415c;border-radius:14px}
+#coreSection #coreGuidedPractice>.core-guided-summary::-webkit-details-marker{display:none}
+#coreSection #coreGuidedPractice>.core-guided-summary:focus-visible{outline:2px solid #bf9648;outline-offset:2px}
+#coreSection .core-guided-play-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #c39b57;border-radius:50%;color:#a17c39;font:400 1.5rem/1 Georgia,serif}
+#coreSection .core-guided-summary-text{flex:1;min-width:0;display:grid;gap:3px}
+#coreSection .core-guided-summary-text strong{font:500 1.13rem/1.3 Georgia,serif;color:#62415c}
+#coreSection .core-guided-summary-text small{font:400 .94rem/1.4 Georgia,serif;color:#76536d}
+#coreSection .core-guided-chevron{width:9px;height:9px;border-right:2px solid #76536d;border-bottom:2px solid #76536d;transform:rotate(45deg);margin:0 5px 5px}
+#coreSection #coreGuidedPractice[open] .core-guided-chevron{transform:rotate(225deg);margin-top:8px}
+#coreSection #coreGuidedPractice:not([open])>.core-practice-row{display:none!important}
+#coreSection #coreGuidedPractice .core-practice-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0 14px 14px;max-width:none;align-items:start}
+#coreSection #coreGuidedPractice #corePracticeGuide{position:static;max-width:none;width:100%;padding:0;margin:0;border:0;background:transparent;box-sizing:border-box}
+#coreSection #coreGuidedPractice #corePracticeGuide .core-guide-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#coreSection #coreGuidedPractice #corePracticeGuide .core-guide-choice{padding:10px 12px;align-items:center;min-width:0}
+#coreSection #coreGuidedPractice #corePracticeGuide .core-guide-choice strong{font-size:1.05rem}
+#coreSection #coreGuidedPractice #corePracticeGuide .core-guide-choice p{font-size:.92rem;line-height:1.4}
+#coreSection #coreGuidedPractice .core-guided-steps{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0;color:#62415c;font:400 .92rem/1.5 Georgia,serif;text-align:center}
+#coreSection #coreGuidedPractice .core-guided-steps strong{font-weight:600;color:#62415c}
+#coreSection #coreGuidedPractice .core-guided-steps .core-guide-arrow{color:#a17c39}
+@media(max-width:600px){#coreSection #coreGuidedPractice>.core-guided-summary{padding:11px;gap:9px}#coreSection #coreGuidedPractice .core-practice-row{padding:0 10px 10px}#coreSection #coreGuidedPractice #corePracticeGuide .core-guide-choices{grid-template-columns:1fr;gap:7px}#coreSection #coreGuidedPractice .core-guided-steps{font-size:.86rem}}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1507,17 +1534,19 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 </section>
 <div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
 <section class="section core-overall-section"><div class="document-boundary"><div class="document-om">ॐ</div><h2>Pillars of Inner Divine</h2>
+<details class="core-guided-practice" id="coreGuidedPractice">
+<summary class="core-guided-summary"><span class="core-guided-play-icon" aria-hidden="true">▷</span><span class="core-guided-summary-text"><strong>Guided Affirmation Practice</strong><small>Practice all seven or focus on one.</small></span><span class="core-guided-chevron" aria-hidden="true"></span></summary>
 <div class="core-practice-row">
 <div class="core-practice-guide" id="corePracticeGuide" aria-label="How to use the Pillars of Inner Divine player">
-  <p class="core-guide-lead">Choose how you would like to practice today.</p>
-  <div class="core-guide-choices">
-    <div class="core-guide-choice"><span class="core-guide-icon" aria-hidden="true">✧</span><div><strong>All Seven</strong><p>Listen to the complete sequence of all seven Pillars of Inner Divine.</p></div></div>
-    <div class="core-guide-choice"><span class="core-guide-icon" aria-hidden="true">↻</span><div><strong>Focus on One</strong><p>Choose any affirmation and repeat it as many times as you wish.</p></div></div>
-  </div>
-  <p class="core-guide-steps"><strong>How to begin</strong><span>Open Settings</span><span class="core-guide-arrow" aria-hidden="true">→</span><span>Choose affirmation &amp; repetitions</span><span class="core-guide-arrow" aria-hidden="true">→</span><span>Touch to begin</span></p>
+<div class="core-guide-choices">
+<div class="core-guide-choice"><span class="core-guide-icon" aria-hidden="true">✧</span><div><strong>All Seven</strong><p>Listen to the complete sequence of all seven Pillars of Inner Divine.</p></div></div>
+<div class="core-guide-choice"><span class="core-guide-icon" aria-hidden="true">↻</span><div><strong>Focus on One</strong><p>Choose any affirmation and repeat it as many times as you wish.</p></div></div>
+</div>
 </div>
 <div class="experience-player-shell" id="corePlayerShell"><button type="button" class="player-fullscreen" data-target="corePlayerShell" aria-label="Open Core player in full screen" title="Full screen">⛶</button><div class="experience-embed" aria-label="Original Affirmations Experience player"><iframe src="affirmations-experience.html" title="Affirmations Experience — original interactive practice player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="eager"></iframe></div></div>
+<p class="core-guide-steps core-guided-steps"><strong>How to begin</strong><span>Open Settings</span><span class="core-guide-arrow" aria-hidden="true">→</span><span>Choose affirmation &amp; repetitions</span><span class="core-guide-arrow" aria-hidden="true">→</span><span>Touch to begin</span></p>
 </div><!-- /core-practice-row -->
+</details>
 <div class="practice-layout"><div class="video-wrap"><video id="coreAllVideo" playsinline preload="metadata" controls poster="videos/posters/core_continuous_clean_v2.jpg?v=df270a9" src="videos/core_continuous_clean_v2.mp4?v=df270a9" aria-label="Continuous Gratitude Affirmations with synchronized spoken words"></video><p class="video-note">The complete continuous Core recording with synchronized words and its original background music.</p></div>
 <aside class="practice-panel" aria-label="Daily practice player"><div class="panel-head"><span class="panel-lotus" aria-hidden="true">❀</span><div><h3>Practice Player</h3><p>Listen, repeat, and make it a daily practice.</p></div></div>
 <div class="action-row"><button id="coreAllPlay" type="button">▶ Begin Practice</button><button id="coreAllStop" type="button" disabled>■ Stop</button><button id="coreFullScreen" type="button">⛶ Full Screen</button></div>
