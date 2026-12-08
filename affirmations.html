@@ -729,6 +729,13 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #journeySection .history-chevron{color:#a17c39;font-size:1.5rem}
 @media(max-width:600px){#journeySection .practice-history>summary{padding:18px}#journeySection .practice-history-list{padding:0 16px 20px}#journeySection .history-row{gap:7px;grid-template-columns:18px minmax(0,1fr) auto 10px}}
 </style>
+<style id="global-library-tools-style">
+.daily-shell .global-library-tools{max-width:1190px;margin:18px auto 20px;position:relative;z-index:30}
+.daily-shell .global-library-tools .explore-tools{margin:0;max-width:none;width:100%}
+#contemplationSection .contemplation-actions{display:flex;align-items:center;gap:14px;margin:12px 0 4px}
+#contemplationSection .reflection-panel{margin:16px 0 8px;text-align:left;font-size:1rem}
+#contemplationSection .reflection-panel textarea{width:100%;box-sizing:border-box}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -749,6 +756,23 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
  </div>
 </nav>
 <main class="daily-shell">
+<div class="global-library-tools" aria-label="Search and saved affirmations"><div class="explore-tools">
+    <label class="explore-search-label">
+      <span class="sr-only">Search affirmations</span>
+      <span class="search-glyph" aria-hidden="true">⌕</span>
+      <input id="exploreSearch" type="search" placeholder="Search affirmations or intentions…" autocomplete="off">
+    </label>
+    <div class="explore-list-actions">
+      <button id="exploreFavoritesButton" class="explore-favorites-pill" type="button" aria-pressed="false">♡ Favorites</button>
+      <button id="exploreListsButton" class="explore-lists-pill" type="button" aria-controls="exploreListsPanel" aria-expanded="false">My lists ▾</button>
+      <div id="exploreListsPanel" class="explore-lists-panel" hidden>
+        <p class="explore-lists-heading">Saved collections</p>
+        <div id="exploreListsChoices" class="explore-lists-choices"></div>
+        <button id="favoritesManageToggle" class="favorites-manage-toggle" type="button" aria-expanded="false" aria-controls="favoritesManagePanel">Manage or create lists</button>
+        <div id="favoritesManagePanel" class="favorites-manage-panel" hidden></div>
+      </div>
+    </div>
+  </div></div>
 <section id="journeySection" class="id-journey" role="tabpanel" aria-labelledby="journeyMode">
 <div class="journey-workspace journey-grace-layout">
 <button class="journey-mobile-toggle" id="journeySidebarToggle" type="button" aria-controls="journeySidebar" aria-expanded="false">View all 21 days <span aria-hidden="true">⌄</span></button>
@@ -778,23 +802,6 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
     <p>Explore the Pillars of Inner Divine, connect with the divine within and around you, or discover a quality you wish to nurture.</p>
   </header>
   <div id="exploreTopics" class="explore-topic-strip" role="group" aria-label="Affirmation collections and themes"></div>
-  <div class="explore-tools">
-    <label class="explore-search-label">
-      <span class="sr-only">Search affirmations</span>
-      <span class="search-glyph" aria-hidden="true">⌕</span>
-      <input id="exploreSearch" type="search" placeholder="Search affirmations or intentions…" autocomplete="off">
-    </label>
-    <div class="explore-list-actions">
-      <button id="exploreFavoritesButton" class="explore-favorites-pill" type="button" aria-pressed="false">♡ Favorites</button>
-      <button id="exploreListsButton" class="explore-lists-pill" type="button" aria-controls="exploreListsPanel" aria-expanded="false">My lists ▾</button>
-      <div id="exploreListsPanel" class="explore-lists-panel" hidden>
-        <p class="explore-lists-heading">Saved collections</p>
-        <div id="exploreListsChoices" class="explore-lists-choices"></div>
-        <button id="favoritesManageToggle" class="favorites-manage-toggle" type="button" aria-expanded="false" aria-controls="favoritesManagePanel">Manage or create lists</button>
-        <div id="favoritesManagePanel" class="favorites-manage-panel" hidden></div>
-      </div>
-    </div>
-  </div>
   <div id="exploreViewSelector" class="explore-view-selector" role="group" aria-label="Affirmation view" hidden>
 <button type="button" data-view="panel" aria-pressed="true">Panel view</button>
 <button type="button" data-view="list" aria-pressed="false">List view</button>
@@ -1815,7 +1822,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261207pillars" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261207globalreflection" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
