@@ -384,14 +384,14 @@ function renderAffirmationWords(host,item){
   if(start>=0)ranges.push([start,start+phrase.length]);
  }
  ranges.sort((a,b)=>a[0]-b[0]);
- host.replaceChildren();let cursor=0;
+ const flow=$node('span','affirmation-text-flow');host.replaceChildren(flow);let cursor=0;
  for(const [start,end] of ranges){
   if(start<cursor)continue;
-  host.append(document.createTextNode(words.slice(cursor,start)));
+  flow.append(document.createTextNode(words.slice(cursor,start)));
   const span=$node('span','affirmation-emphasis',words.slice(start,end));
-  host.append(span);cursor=end;
+  flow.append(span);cursor=end;
  }
- host.append(document.createTextNode(words.slice(cursor)));
+ flow.append(document.createTextNode(words.slice(cursor)));
  return host;
 }
 function renderJourneyCollection(){
