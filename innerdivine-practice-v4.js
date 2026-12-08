@@ -9,6 +9,7 @@ const TOPICS=[
  {id:'self',name:'Divine Within'},
  {id:'around',name:'Divine Around Us'},
  {id:'all',name:'All Affirmations'},
+ {id:'personal',name:'My Affirmations'},
  {id:'sankalpa',name:'My Daily Sankalpa'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
  {id:'love',name:'Love & Relationships',test:/love|kind|relationship|friend|family|dignity|respect|compassion|care|heart/i},
@@ -409,13 +410,12 @@ document.addEventListener('click',event=>{
  if(controls&&!controls.contains(event.target))closeLists();
 });
 function filteredItems(){
- let items=search?[...pool,...personalEntries()]:pool.slice();
- if(favoriteFilter!=='all'){
-  if(favoriteFilter==='any')items=[...items,...personalEntries()].filter(x=>favoriteCount(x.id)>0);
-  else items=[...items,...personalEntries()].filter(x=>favoriteIn(x.id,favoriteFilter));
- }
+ const personal=personalEntries();
+ let items=selectedTopic==='personal'?personal:[...pool,...(search||favoriteFilter!=='all'?personal:[])];
+ if(favoriteFilter==='any')items=items.filter(x=>favoriteCount(x.id)>0);
+ else if(favoriteFilter!=='all')items=items.filter(x=>favoriteIn(x.id,favoriteFilter));
  const q=search.toLocaleLowerCase();
- return items.filter(item=>(selectedTopic==='all'||topicFor(item).includes(selectedTopic))&&(!q||(item.title+' '+item.affirmation).toLocaleLowerCase().includes(q)));
+ return items.filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||[item.title,item.affirmation].some(value=>String(value||'').toLocaleLowerCase().includes(q))));
 }
 function renderExploreList(){
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
@@ -434,7 +434,7 @@ function renderExploreList(){
  const items=filteredItems();$('exploreMatchCount').textContent=items.length+' affirmations';
  if(collectionView){renderTrialCards(items);return;}
  const list=$('exploreResults'),scrollTop=list.scrollTop;list.replaceChildren();
- if(!items.length){list.append($node('p','explore-empty','No matches. Try a different theme or search.'));$('exploreReader').hidden=true;return;}
+ if(!items.length){list.append($node('p','explore-empty',selectedTopic==='personal'&&!search?'Your saved personalized affirmations will appear here.':'No matches. Try a different theme or search.'));$('exploreReader').hidden=true;return;}
  if(!items.some(x=>x.id===selectedExploreId))selectedExploreId=items[0].id;
  items.forEach(item=>{
   const b=$node('button','explore-result'),top=$node('div','explore-result-top');
@@ -449,7 +449,7 @@ function renderExploreList(){
 }
 function renderTrialCards(items){
  const host=$('exploreTrialCards');host.replaceChildren();host.dataset.view=exploreView;
- if(!items.length){host.append($node('p','explore-empty','No matches. Try a different theme or search.'));return;}
+ if(!items.length){host.append($node('p','explore-empty',selectedTopic==='personal'&&!search?'Your saved personalized affirmations will appear here.':'No matches. Try a different theme or search.'));return;}
  items.forEach(item=>{
   const card=$node('article','trial-affirmation-card document-boundary');
   card.append($node('h3','',item.title),$node('p','trial-words',item.affirmation));
@@ -485,7 +485,7 @@ function renderExploreReader(){
  $('exploreFavoritePanel').hidden=true;$('exploreNotesPanel').hidden=true;
  refreshAffirmationButtons();
 }
-$('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(search||mode!=='explore'){selectedTopic='all';favoriteFilter='all';renderTopics();}if(mode!=='explore')switchView('explore',true,false);else renderExploreList();});
+$('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(mode!=='explore'||(search&&selectedTopic!=='personal')){selectedTopic='all';favoriteFilter='all';renderTopics();}if(mode!=='explore')switchView('explore',true,false);else renderExploreList();});
 
 
 bindAffirmationActions('explore',()=>getItem(selectedExploreId));
