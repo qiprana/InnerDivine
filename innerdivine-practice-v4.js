@@ -629,7 +629,8 @@ $('practiceRestore').addEventListener('change',async e=>{
  }catch(error){alert('This is not a valid InnerDivine practice backup.');}
 });
 function setupContemplations(){
- const questions=[...document.querySelectorAll('#contemplationSource li')].map(li=>{const question=li.textContent.trim();return {id:'contemplation-'+hash(question),title:question};});
+ const titles=['Beyond My Roles','Self-Compassion','Listening to My Soul','Letting Go','Fulfillment Beyond Achievement','Living My Inner Truth','Peace Within'];
+ const questions=[...document.querySelectorAll('#contemplationSource li')].map((li,i)=>{const question=li.textContent.trim();return {id:'contemplation-'+hash(question),title:question,shortTitle:titles[i]||question};});
  const selector=$('contemplationViewSelector'),workspace=$('contemplationWorkspace'),results=$('contemplationResults'),reader=$('contemplationReader'),cards=$('contemplationCards');
  if(!selector||!workspace||!results||!reader||!cards)return;
  let view='panel',selected=0;
@@ -651,7 +652,7 @@ function setupContemplations(){
   selector.querySelectorAll('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   workspace.hidden=view!=='panel';cards.hidden=view==='panel';
   if(view==='panel'){
-   results.replaceChildren();questions.forEach((item,i)=>{const b=$node('button','explore-result',item.title);b.type='button';b.addEventListener('click',()=>{selected=i;renderReader();});results.append(b);});
+   results.replaceChildren();questions.forEach((item,i)=>{const b=$node('button','explore-result',item.shortTitle);b.type='button';b.addEventListener('click',()=>{selected=i;renderReader();});results.append(b);});
    renderReader();
   }else{
    cards.replaceChildren();cards.dataset.view=view;questions.forEach(item=>{const card=$node('article','trial-affirmation-card document-boundary');questionCard(card,item);cards.append(card);});
