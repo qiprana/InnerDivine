@@ -589,6 +589,24 @@ body .site-nav .brand{margin-right:auto;border:0}
  #exploreSection #selfSection .self-theme-card,#exploreSection .core-cards-section .grid-2>article.card{padding:18px}
 }
 </style>
+<style id="practice-content-consistency">
+/* Consistent card typography across all affirmation collections. */
+#exploreSection #selfSection article.card > h3,
+#exploreSection #coreSection article.card > h3,
+#exploreSection #customSection article.card > h3,
+#exploreSection article.card > h3 {
+ font:italic 600 1.35rem/1.3 Georgia,"Times New Roman",serif!important;
+ color:#76536d!important;margin:0 0 11px!important;
+}
+#journeySection .day-grid .journey-day-button{padding:12px 14px;min-height:44px;border:0;border-radius:7px}
+#journeySection .day-grid .journey-day-button[aria-current="true"]{background:#efe4ed;color:#50324c}
+#journeySection .day-grid .journey-day-button:focus:not(:focus-visible){outline:none}
+#journeySection .day-grid .journey-day-button:focus-visible{outline:2px solid #bf9648;outline-offset:2px;border-radius:7px}
+#exploreSection .explore-standalone-frame{position:relative;max-width:1000px;margin:20px auto;padding:clamp(22px,4vw,48px);font:400 1.12rem/1.85 Georgia,serif;color:#4b2e49}
+#exploreSection .explore-standalone-frame::before{content:"";position:absolute;top:12px;left:12px;width:30px;height:30px;border-top:2px solid #cba14d;border-left:2px solid #cba14d;pointer-events:none}
+#exploreSection #contemplationFeature ul{max-width:760px;margin:24px auto;padding-left:24px}
+#exploreSection #contemplationFeature li{margin:12px 0;padding:0 0 12px;border-bottom:1px solid #e2cfb8}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -657,6 +675,26 @@ body .site-nav .brand{margin-right:auto;border:0}
   <p id="exploreMatchCount" class="explore-count" aria-live="polite"></p>
   <section id="universalFeature" class="universal-feature" aria-label="Seven Gratitude Affirmations"></section>
   <section id="selfFeature" class="self-feature" aria-label="Self-Affirmations and Reflections" hidden></section>
+  <section id="sankalpaFeature" hidden class="document-boundary explore-standalone-frame" aria-labelledby="dailySankalpaTitle" style="margin-top:24px;text-align:center">
+<div class="document-om" aria-hidden="true">ॐ</div><h2 id="dailySankalpaTitle">My Daily Sankalpa</h2>
+<p>I honor the life that flows through me.<br>I honor the body that carries me.<br>I honor the mind that enables me to learn and grow.<br>I honor the heart that allows me to love and serve.<br>I honor the soul that illuminates my journey.</p>
+<p>I release what no longer serves my higher purpose.<br>I embrace myself with compassion, gratitude, and acceptance.<br>I shall serve without losing myself, love without fear, and live with awareness.</p>
+<p>I am not merely what I do.<br>I am the consciousness through which life expresses itself.</p>
+<p>I bow to the divine within me.</p>
+<p lang="sa">ॐ अहं ब्रह्मास्मि</p><p>Om Aham Brahmāsmi</p>
+<p>I am Brahman — my deepest Self is not separate from the infinite reality.</p>
+<p>May I live with purpose, serve with compassion, and rest in the peace of my own being.</p><p>Om Shanti Shanti Shantiḥ.</p>
+</section>
+<section id="contemplationFeature" hidden class="document-boundary explore-standalone-frame" aria-labelledby="contemplationTitle">
+<div class="document-om" aria-hidden="true">ॐ</div><h2 id="contemplationTitle">Deeper Reflections</h2><p class="document-invitation">Questions for deeper contemplation</p><ul>
+<li>Who am I when I set aside all my titles, roles, and responsibilities?</li>
+<li>Am I extending to myself the same compassion that I offer others?</li>
+<li>What does my soul need that my busy mind has been overlooking?</li>
+<li>What am I carrying that I no longer need to carry?</li>
+<li>Can I experience fulfillment without constantly accomplishing something?</li>
+<li>Am I living from my inner truth or from the expectations of others?</li>
+<li>What would it mean to be completely at peace with myself?</li>
+</ul></section>
   <div class="explore-workspace" id="exploreWorkspace" hidden>
     <aside id="exploreResults" class="explore-results" aria-label="Matching affirmations"></aside>
     <article id="exploreReader" class="explore-reader">
@@ -1191,25 +1229,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 </div>
 
 </section>
-<section class="document-boundary" aria-labelledby="dailySankalpaTitle" style="margin-top:24px;text-align:center">
-<div class="document-om" aria-hidden="true">ॐ</div><h2 id="dailySankalpaTitle">My Daily Sankalpa</h2>
-<p>I honor the life that flows through me.<br>I honor the body that carries me.<br>I honor the mind that enables me to learn and grow.<br>I honor the heart that allows me to love and serve.<br>I honor the soul that illuminates my journey.</p>
-<p>I release what no longer serves my higher purpose.<br>I embrace myself with compassion, gratitude, and acceptance.<br>I shall serve without losing myself, love without fear, and live with awareness.</p>
-<p>I am not merely what I do.<br>I am the consciousness through which life expresses itself.</p>
-<p>I bow to the divine within me.</p>
-<p lang="sa">ॐ अहं ब्रह्मास्मि</p><p>Om Aham Brahmāsmi</p>
-<p>I am Brahman — my deepest Self is not separate from the infinite reality.</p>
-<p>May I live with purpose, serve with compassion, and rest in the peace of my own being.</p><p>Om Shanti Shanti Shantiḥ.</p>
-</section>
-<details class="document-boundary" style="margin-top:20px"><summary>Questions for deeper contemplation</summary><ul>
-<li>Who am I when I set aside all my titles, roles, and responsibilities?</li>
-<li>Am I extending to myself the same compassion that I offer others?</li>
-<li>What does my soul need that my busy mind has been overlooking?</li>
-<li>What am I carrying that I no longer need to carry?</li>
-<li>Can I experience fulfillment without constantly accomplishing something?</li>
-<li>Am I living from my inner truth or from the expectations of others?</li>
-<li>What would it mean to be completely at peace with myself?</li>
-</ul></details>
+
 </section>
 <div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
 <section class="section core-overall-section"><div class="document-boundary"><div class="document-om">ॐ</div><h2>Gratitude Affirmations</h2>
@@ -1549,7 +1569,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261207sourcewording" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261207standalonepractice" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
