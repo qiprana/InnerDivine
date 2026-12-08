@@ -145,7 +145,7 @@ function renderNotesPanel(host,item){
  host.replaceChildren();
  let editingId=null;
  const heading=$node('div','reflection-heading');
- heading.append($node('strong','','My reflections'),$node('span','reflection-subtitle','Saved privately in this browser'));
+ heading.append($node('strong','','My reflections'));
  host.append(heading);
  if(item.personal){
   const stored=safeGet(STORE.personal,[]).find(x=>'personal-'+x.id===item.id);
@@ -186,7 +186,7 @@ function renderNotesPanel(host,item){
    const entry=notes.find(n=>n.id===editingId);if(entry){entry.text=value;entry.updatedAt=time;}
   }else notes.push({id:uid(),affirmationId:item.id,text:value,createdAt:time,updatedAt:time});
   if(!saveNotes())return;
-  editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='Saved';redraw();refreshAffirmationButtons();renderHistory();
+  editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='Saved privately on this device.';setTimeout(()=>{if(feedback.textContent==='Saved privately on this device.')feedback.textContent='';},4500);redraw();refreshAffirmationButtons();renderHistory();
  });
  cancel.addEventListener('click',()=>{editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='';});
  redraw();
@@ -895,7 +895,7 @@ function setupContemplations(){
   button.addEventListener('click',()=>{panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));button.textContent=panel.hidden?'Reflect':'Close reflection';if(!panel.hidden)openEditor();update();});
   const questionFrame=$node('div','contemplation-reading affirmation-words');questionFrame.append(title);
   const header=$node('header','contemplation-heading');header.append(heading);
-  const foot=$node('div','contemplation-footer','Your reflections are saved privately in this browser');
+  const foot=$node('div','contemplation-footer');foot.hidden=true;
   update();host.append(om,header,questionFrame,row,panel,foot);
  }
  function renderReader(){reader.replaceChildren();questionCard(reader,questions[selected]);[...results.children].forEach((button,i)=>button.setAttribute('aria-current',String(i===selected)));}
