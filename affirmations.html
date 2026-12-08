@@ -537,9 +537,9 @@ body .site-nav .brand{margin-right:auto;border:0}
 }
 </style>
 
-<link rel="stylesheet" href="personalization-hub.css?v=20261207restored">
+<link rel="stylesheet" href="personalization-hub.css?v=20261207unified">
 <link rel="stylesheet" href="practice-redesign.css?v=20261207c">
-<link rel="stylesheet" href="innerdivine-practice-v4.css?v=20261207grid">
+<link rel="stylesheet" href="innerdivine-practice-v4.css?v=20261207unified">
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -555,8 +555,7 @@ body .site-nav .brand{margin-right:auto;border:0}
  <div class="practice-choice-inner" id="affirmationTabs" role="tablist" aria-label="Daily Practice">
   <button id="journeyMode" role="tab" aria-controls="journeySection" aria-selected="true" type="button">My Journey</button>
   <button id="exploreMode" role="tab" aria-controls="exploreSection" aria-selected="false" type="button">Explore</button>
-  <button id="myMode" role="tab" aria-controls="mySection" aria-selected="false" type="button">My Affirmations</button>
-  <button id="createMode" role="tab" aria-controls="createSection" aria-selected="false" type="button">Create</button>
+  <button id="createMode" role="tab" aria-controls="createSection" aria-selected="false" type="button">Create Personalized Affirmations</button>
  </div>
 </nav>
 <main class="daily-shell">
@@ -629,6 +628,23 @@ body .site-nav .brand{margin-right:auto;border:0}
 </section>
 <div id="personalWorkspace" class="personal-workspace personalize-hub" data-personalized-library hidden>
  <section id="createSection" class="id-create" role="tabpanel" aria-labelledby="createMode" hidden>
+  <header class="practice-section-head">
+   <p class="practice-eyebrow">Personalize your practice</p>
+   <h2>Create Personalized Affirmations</h2>
+   <p>Find the words that support your intention, then save and revisit them here.</p>
+  </header>
+<section class="section action-principle personalized-key-idea" id="personalizedKeyIdea" aria-labelledby="personalizedKeyIdeaTitle">
+<p class="page-kicker">The key idea</p>
+<h2 id="personalizedKeyIdeaTitle">Affirmations That Inspire Action</h2>
+<p class="intro">A custom affirmation brings together intention, gratitude, and meaningful action. Start with what is happening, consider the quality or action that would help, and express gratitude for being guided toward it.</p>
+<div class="action-flow">
+<div><strong>1 · Situation</strong><span>What is happening?</span></div>
+<div><strong>2 · Needed quality or action</strong><span>What would actually help?</span></div>
+<div><strong>3 · Affirmation</strong><span>Frame gratitude around that action, quality, or way of being.</span></div>
+</div>
+<div class="callout"><strong>Simple pattern:</strong> Situation → What would help? → The action or inner quality → Gratitude-based affirmation.</div>
+
+</section>
   <section class="pa-writing-helper" id="create" aria-labelledby="pa-writing-title">
 <p class="page-kicker">Make it your own</p>
 <h2 id="pa-writing-title">Create your own affirmation</h2>
@@ -670,8 +686,32 @@ body .site-nav .brand{margin-right:auto;border:0}
    
 <p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
 
-   <p class="saved-link-note">Once saved, find your affirmation in <a href="#my" data-open-my>My Affirmations</a>.</p>
+   <p class="saved-link-note">Your saved affirmations appear below. <a href="#my" data-open-my>View my saved affirmations ↓</a></p>
   </section>
+<section id="savedAffirmations" class="id-saved" aria-labelledby="savedAffirmationsHeading">
+  <header class="practice-section-head">
+   <p class="practice-eyebrow">Your personal collection</p>
+   <h2 id="savedAffirmationsHeading">My Saved Affirmations</h2>
+   <p>The affirmations you have written and saved. Return to them, edit them, or add a reflection.</p>
+  </header>
+  <section class="personalized-library id-saved-list" aria-label="My saved affirmations">
+   <p class="personalized-privacy"><strong>Private to this browser.</strong> Your affirmations, favorite lists, practice notes, and progress are stored on this device; they are not synchronized to other devices. Make a backup before clearing browser data.</p>
+   <div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
+<div class="personalized-items" data-pa-items></div>
+<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
+<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
+<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
+<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
+</details>
+
+  </section>
+  <section class="practice-backup" aria-label="Backup and restore all practice data">
+   <h3>Keep your practice safe</h3>
+   <p>Export or restore your journey, favorites, reflection notes, and saved personal affirmations together.</p>
+   <div class="practice-backup-buttons"><button id="practiceExport" type="button">Download practice backup (JSON)</button><label>Restore practice backup <input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
+   <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
+  </section>
+ </section>
   <details class="create-examples-disclosure">
    <summary>Examples &amp; guidance <span>Ways to Apply and Customize</span></summary>
    <div class="custom-page personalized-examples" id="personalizedExamples" aria-label="Personalized affirmation examples">
@@ -830,30 +870,7 @@ body .site-nav .brand{margin-right:auto;border:0}
   </details>
   <a class="writing-guide-link" href="custom-affirmations.html#custom-how">Read the detailed writing guide and real-life examples →</a>
  </section>
- <section id="mySection" class="id-my" role="tabpanel" aria-labelledby="myMode" hidden>
-  <header class="practice-section-head">
-   <p class="practice-eyebrow">Your personal collection</p>
-   <h2>My Affirmations</h2>
-   <p>The affirmations you have written and saved. Return to them, edit them, or add a reflection.</p>
-  </header>
-  <section class="personalized-library id-saved-list" aria-label="My saved affirmations">
-   <p class="personalized-privacy"><strong>Private to this browser.</strong> Your affirmations, favorite lists, practice notes, and progress are stored on this device; they are not synchronized to other devices. Make a backup before clearing browser data.</p>
-   <div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
-<div class="personalized-items" data-pa-items></div>
-<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
-</details>
 
-  </section>
-  <section class="practice-backup" aria-label="Backup and restore all practice data">
-   <h3>Keep your practice safe</h3>
-   <p>Export or restore your journey, favorites, reflection notes, and saved personal affirmations together.</p>
-   <div class="practice-backup-buttons"><button id="practiceExport" type="button">Download practice backup (JSON)</button><label>Restore practice backup <input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
-   <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
-  </section>
- </section>
 </div>
 <section id="selfSection" role="tabpanel" aria-labelledby="selfMode" hidden>
 <section class="section self-affirmations-section" aria-labelledby="self-heading">
@@ -1404,7 +1421,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207grid" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261207v4" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261207v4" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261207unified" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
@@ -1464,7 +1481,7 @@ const core=player('core');})();
    card.appendChild(button);
  });
  function restoreTransferredDraft(){
-   if(!['#create','#personalize'].includes(location.hash))return;
+   if(!['#create','#personalize','#write'].includes(location.hash))return;
    try{
      const raw=sessionStorage.getItem(draftKey);
      if(!raw)return;
