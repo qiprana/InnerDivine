@@ -211,7 +211,7 @@
       clearEditor();
       render();
       status("Saved in this browser on this device.", false);
-      document.dispatchEvent(new CustomEvent("innerdivine:personal-saved"));
+      document.dispatchEvent(new CustomEvent("innerdivine:personal-saved", { detail: { source: "editor" } }));
     });
     cancelButton.addEventListener("click", function () {
       clearEditor();
