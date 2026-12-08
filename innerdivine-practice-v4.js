@@ -203,6 +203,197 @@ function bindAffirmationActions(prefix,getCurrent){
  $(prefix+'Reflect').addEventListener('click',()=>openNotes(prefix,getCurrent()));
 }
 let journeyView='panel';
+const AFFIRMATION_EMPHASIS={
+ "Divine Alignment": [
+  "divine grace",
+  "conscious awareness",
+  "highest spiritual purpose"
+ ],
+ "An Instrument of Love": [
+  "instrument of your love and grace",
+  "kind, caring, and loving souls"
+ ],
+ "A Channel of Grace": [
+  "your channel",
+  "your love and blessings"
+ ],
+ "Healthy Body, Loving Mind": [
+  "healthy resilient body",
+  "pure loving mind",
+  "we are all connected",
+  "divinity and serenity"
+ ],
+ "Pure Thoughts, Sweet Words, Selfless Deeds": [
+  "pure and loving",
+  "sweet, polite and respectful",
+  "selfless and noble"
+ ],
+ "Love, Dignity & Respect": [
+  "love, dignity, and respect"
+ ],
+ "Radiating Love & Blessings": [
+  "radiate love and blessings"
+ ],
+ "Connected to the Divine": [
+  "pure, loving, calm, peaceful, powerful soul",
+  "always connected to the divine"
+ ],
+ "Surrounded by Loving Souls": [
+  "kind, caring, and loving souls"
+ ],
+ "Inner Connection & Serenity": [
+  "connected with my inner self",
+  "serenity and divinity"
+ ],
+ "Healthy Relationships": [
+  "physically and mentally healthy",
+  "mutually loving and respectful"
+ ],
+ "Radiating Love": [
+  "radiate love and blessings"
+ ],
+ "Recognising Virtues & Joy": [
+  "recognise the virtues",
+  "share with them",
+  "very joyful"
+ ],
+ "Joy Through Connection": [
+  "Connecting with people",
+  "learning something from each other",
+  "enhances my happiness"
+ ],
+ "Healthy Body, Creative Mind": [
+  "healthy resilient human body",
+  "constructive creative loving mind"
+ ],
+ "Restful Sleep": [
+  "restful, rejuvenating sleep",
+  "well rested, calm, and vibrant",
+  "magnificent creation"
+ ],
+ "The Divine Within": [
+  "reflection of the cosmic divine",
+  "divine within me"
+ ],
+ "The Healer Within": [
+  "recognize, honor, and invoke",
+  "healer within me"
+ ],
+ "Body, Mind, and Soul": [
+  "body, mind, and soul",
+  "sacred expressions of universal consciousness"
+ ],
+ "Love and Self-Acceptance": [
+  "love, compassion, gratitude, and acceptance"
+ ],
+ "Honoring My Journey": [
+  "my journey",
+  "my imperfections",
+  "continuous evolution"
+ ],
+ "Honoring Inner Silence": [
+  "sacred space within me",
+  "rest in that silence"
+ ],
+ "Honoring My Dharma": [
+  "opportunity to serve",
+  "sincerity and dedication",
+  "without becoming attached"
+ ],
+ "Honoring My Boundaries": [
+  "compassionate without carrying everyone's burdens",
+  "without abandoning myself",
+  "rest, rejuvenate, and simply be"
+ ],
+ "Inner Wisdom": [
+  "deeper intelligence and healing wisdom"
+ ],
+ "Honoring My Evolution": [
+  "release the need",
+  "new dimensions of myself",
+  "openness, courage, and curiosity"
+ ],
+ "Honoring My Existence": [
+  "My worth is not determined",
+  "worthy simply because I exist"
+ ],
+ "The Divine in All Beings": [
+  "divine within me",
+  "divine in all beings"
+ ],
+ "Inner Silence": [
+  "sacred space within me",
+  "rest in that silence"
+ ],
+ "Purpose and Selfless Service": [
+  "opportunity to serve",
+  "sincerity and dedication",
+  "without becoming attached"
+ ],
+ "Compassionate Boundaries": [
+  "compassionate without carrying everyone's burdens",
+  "without abandoning myself",
+  "rest, rejuvenate, and simply be"
+ ],
+ "Worth Beyond Accomplishments": [
+  "My worth is not determined",
+  "worthy simply because I exist"
+ ],
+ "Releasing and Letting Go": [
+  "release what no longer serves",
+  "higher purpose"
+ ],
+ "Living with Awareness": [
+  "serve without losing myself",
+  "love without fear",
+  "live with awareness"
+ ],
+ "Life Expressing Through Me": [
+  "not merely what I do",
+  "consciousness through which life expresses itself"
+ ],
+ "Honoring My Life Journey": [
+  "every experience, every struggle, every sacrifice, and every blessing",
+  "embrace my journey with gratitude",
+  "without judgment or regret"
+ ],
+ "Honoring the Divine Within": [
+  "expression of universal consciousness",
+  "sacred presence within myself"
+ ],
+ "Honoring the Healer Within": [
+  "my own body, mind, and soul",
+  "compassion, nourishment, and care"
+ ],
+ "Honoring My Imperfections": [
+  "permission to be human",
+  "continue learning",
+  "at peace with myself"
+ ],
+ "Wisdom of My Soul": [
+  "deeper intelligence that guides my journey",
+  "not everything needs to be controlled"
+ ]
+};
+function renderAffirmationWords(host,item){
+ if(!host||!item)return host;
+ const words=item.affirmation;
+ const ranges=[];
+ for(const phrase of (item.personal?[]:(AFFIRMATION_EMPHASIS[item.title]||[]))){
+  const start=words.indexOf(phrase);
+  if(start>=0)ranges.push([start,start+phrase.length]);
+ }
+ ranges.sort((a,b)=>a[0]-b[0]);
+ host.replaceChildren();let cursor=0;
+ for(const [start,end] of ranges){
+  if(start<cursor)continue;
+  host.append(document.createTextNode(words.slice(cursor,start)));
+  const span=$node('span','affirmation-emphasis',words.slice(start,end));
+  host.append(span);cursor=end;
+ }
+ host.append(document.createTextNode(words.slice(cursor)));
+ return host;
+}
 function renderJourneyCollection(){
  const host=$('journeyCollection'),toolbar=$('journeyViewSelector');if(!host||!toolbar)return;
  const panel=journeyView==='panel';
@@ -214,7 +405,7 @@ function renderJourneyCollection(){
  journey.sequence.forEach((index,i)=>{
   const item=pool[index],day=i+1;if(!item)return;
   const card=$node('article','trial-affirmation-card document-boundary'),om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','trial-words',item.affirmation));
+  card.append(om,$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),renderAffirmationWords($node('p','trial-words'),item));
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','primary-practice-action');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
@@ -236,7 +427,7 @@ function renderJourney(){
  saveJourney();
  $('journeyDayLabel').textContent='Day '+selectedDay+' of 21 · '+(item.within?'Reflection':'Affirmation')+' · '+item.title;
  $('journeyDayTitle').textContent=item.title;
- $('journeyWords').textContent=item.affirmation;
+ renderAffirmationWords($('journeyWords'),item);
  $('journeyComplete').textContent=journey.completed[selectedDay]?'✓ Practiced · Undo':'✓ Mark Practiced';
  $('journeyComplete').setAttribute('aria-pressed',String(Boolean(journey.completed[selectedDay])));
  $('journeyNext').disabled=selectedDay===DAY_COUNT;
@@ -452,7 +643,7 @@ function renderTrialCards(items){
  if(!items.length){host.append($node('p','explore-empty',selectedTopic==='personal'&&!search?'Your saved personalized affirmations will appear here.':'No matches. Try a different theme or search.'));return;}
  items.forEach(item=>{
   const card=$node('article','trial-affirmation-card document-boundary');
-  card.append($node('h3','',item.title),$node('p','trial-words',item.affirmation));
+  card.append($node('h3','',item.title),renderAffirmationWords($node('p','trial-words'),item));
   if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','','✓ Mark Practiced');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
@@ -474,7 +665,7 @@ document.querySelectorAll('#exploreViewSelector button').forEach(button=>button.
 function renderExploreReader(){
  const item=getItem(selectedExploreId);if(!item)return;
  $('exploreTitle').textContent=item.title;
- $('exploreWords').textContent=item.affirmation;
+ renderAffirmationWords($('exploreWords'),item);
  $('exploreSource').textContent=item.personal?'My affirmation':(item.sourceTitle||'InnerDivine Collection');
  const completed=isPracticedOutsideJourney(item.id);
  $('exploreComplete').textContent=completed?'✓ Practiced today · Undo':'✓ Mark Practiced';
