@@ -342,9 +342,9 @@ function renderFavoriteFilters(){
  if(!button||!options||!listButton)return;
  const any=favoriteFilter==='any';
  button.setAttribute('aria-pressed',String(any));
- button.textContent=(any?'♥':'♡')+' Favorites';
+ button.setAttribute('aria-label','Favorites');button.title=any?'Show all affirmations':'Favorites';
  const named=favorites.lists.find(list=>list.id===favoriteFilter);
- listButton.textContent=named&&named.id!=='default'?'✓ '+named.name+' ▾':'My lists ▾';
+ listButton.title=named&&named.id!=='default'?'My lists: '+named.name:'My lists';listButton.setAttribute('aria-label',listButton.title);
  listButton.setAttribute('aria-pressed',String(Boolean(named)));
  options.replaceChildren();
  favorites.lists.forEach(list=>{
