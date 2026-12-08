@@ -1045,7 +1045,10 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 <style id="standard-practice-card-heading">
 #journeySection .practice-card-tags,#exploreSection .practice-card-tags{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 6px;width:100%;margin:2px auto 8px;padding:0;box-sizing:border-box}
 #journeySection .practice-card-tags[hidden],#exploreSection .practice-card-tags[hidden]{display:none!important}
-#journeySection .practice-topic-tag,#exploreSection .practice-topic-tag{display:inline-block;max-width:100%;padding:3px 9px;border:1px solid #e5d5c0;border-radius:6px;background:#fffaf5;color:#79582c;font:400 .79rem/1.45 Georgia,"Times New Roman",serif;letter-spacing:0;text-transform:none;white-space:normal}
+#journeySection .practice-topic-tag,#exploreSection .practice-topic-tag{display:inline;max-width:100%;padding:0;border:0;border-radius:0;background:none;color:#ad884b;font:600 .9rem/1.5 Georgia,"Times New Roman",serif;letter-spacing:.075em;text-transform:uppercase;white-space:normal}
+#journeySection .practice-topic-tag:not(:last-child)::after,#exploreSection .practice-topic-tag:not(:last-child)::after{content:" · ";color:#ad884b;white-space:pre;letter-spacing:.05em}
+#journeySection .practice-card-tags,#exploreSection .practice-card-tags{display:block;text-align:center;max-width:850px;margin:2px auto 8px;line-height:1.5}
+#journeyCollection .practice-topic-tag,#exploreTrialCards .practice-topic-tag{font-size:.78rem;letter-spacing:.055em}
 #journeySection #journeyReader .day-header{padding-left:0;padding-right:0}
 #journeySection #journeyReader .day-heading{width:100%}
 #journeySection #journeyReader #journeyNext{position:static;transform:none;flex-shrink:0;align-self:center}
@@ -1061,7 +1064,7 @@ body .why-simple .why-practice-grid .card:nth-child(n){background:#fffaf5;border
 #exploreSection .practice-explore-link{display:inline-flex;align-items:center;gap:10px;color:#76536d;font:500 1rem/1.4 Georgia,serif;text-decoration:none;padding:8px 2px;border-bottom:1px solid #c39b57}
 #exploreSection .practice-explore-link:hover{color:#50324c;border-bottom-color:#76536d}
 #exploreSection .practice-explore-link:focus-visible{outline:2px solid #bf9648;outline-offset:4px}
-@media(max-width:650px){#journeySection #journeyReader .day-header::before{display:none}#journeySection #journeyReader .day-header{flex-direction:column;gap:8px}#journeySection .practice-topic-tag,#exploreSection .practice-topic-tag{font-size:.78rem;padding:3px 7px}#exploreSection .core-afterword{padding:14px}}
+@media(max-width:650px){#journeySection #journeyReader .day-header::before{display:none}#journeySection #journeyReader .day-header{flex-direction:column;gap:8px}#journeySection .practice-topic-tag,#exploreSection .practice-topic-tag{font-size:.78rem;padding:0}#exploreSection .core-afterword{padding:14px}}
 </style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
