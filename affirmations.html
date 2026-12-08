@@ -1092,6 +1092,18 @@ body #personalizedKeyIdea .callout{margin:12px 0 0;padding:10px 4px 0;border:0;b
 body #personalizedKeyIdea .callout strong{color:#62415c;font-weight:600}
 @media(max-width:600px){body #personalizedKeyIdea .action-flow{grid-template-columns:1fr;gap:6px}body #personalizedKeyIdea .action-flow>div:nth-child(n){padding:10px 12px;gap:3px;text-align:left}body #personalizedKeyIdea .intro{text-align:left}body #personalCreatePanel #personalizedKeyIdea{padding:14px}}
 </style>
+<style id="personalized-numbered-steps">
+#personalCreatePanel .pa-numbered-step{box-sizing:border-box;min-width:0;margin:0 0 12px;padding:14px 16px;border:1px solid #e2cfb8;border-radius:12px;background:#fffaf5}
+#personalCreatePanel .pa-numbered-step h3{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:#62415c;font:500 1.13rem/1.35 Georgia,serif;text-align:left}
+#personalCreatePanel .pa-numbered-step h3 span{display:inline-grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:#f3e7d4;color:#97702e;font:600 .9rem Georgia,serif}
+#personalCreatePanel .pa-step-prompt{font:400 .96rem/1.5 Georgia,serif;color:#503d4d;margin:0 0 10px}
+#personalCreatePanel .pa-numbered-step label{display:block;margin:7px 0;font:500 .96rem/1.45 Georgia,serif;color:#62415c}
+#personalCreatePanel .pa-numbered-step textarea,#personalCreatePanel .pa-numbered-step input{display:block;box-sizing:border-box;width:100%;margin-top:5px}
+#personalCreatePanel .pa-numbered-step .pa-context-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#personalCreatePanel .pa-context-details{padding:0;border:0;background:transparent}
+#personalCreatePanel .pa-context-explainer{margin:0 0 12px}
+@media(max-width:600px){#personalCreatePanel .pa-numbered-step{padding:12px}#personalCreatePanel .pa-numbered-step .pa-context-inputs{grid-template-columns:1fr;gap:4px}}
+</style>
 </head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -1344,17 +1356,18 @@ body #personalizedKeyIdea .callout strong{color:#62415c;font-weight:600}
    <form class="personalized-entry-form" data-pa-form>
 <details class="pa-context-details" data-pa-context open>
 <summary>Reflect on your situation, intention and action (optional)</summary>
-<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
-<div class="pa-context-inputs">
-<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
+<div class="pa-numbered-step"><h3><span>1</span> Situation</h3><label for="personalized-situation">What is happening? <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label></div>
+<div class="pa-numbered-step"><h3><span>2</span> Needed quality or action</h3><p class="pa-step-prompt">What would actually help?</p><div class="pa-context-inputs">
 <label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
 <label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
-</div>
+</div></div>
+<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
 </details>
+<div class="pa-numbered-step pa-final-step"><h3><span>3</span> Affirmation</h3><p class="pa-step-prompt">Frame gratitude around that action, quality, or way of being.</p>
 <label for="personalized-title">Title (optional)</label>
 <input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
 <label for="personalized-text">Your affirmation</label>
-<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
+<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea></div>
 
 <div class="personalized-form-actions"><button type="submit" data-pa-save>Save affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
 </form>
