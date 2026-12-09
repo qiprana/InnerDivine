@@ -45,3 +45,8 @@ document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-show]').forEach(el=>el.addEventListener('change',()=>el.dataset.show.split(',').forEach(id=>$(id).type=el.checked?'text':'password')));
 $('dataLink').addEventListener('click',()=>{$('data').open=true;});
 $('timeout').addEventListener('change',()=>run(async()=>{await vault.set('lockMinutes',Number($('timeout').value));touch();status('Lock preference saved.');}));
+
+if(window.parent!==window&&new URLSearchParams(location.search).get('embedded')==='1'){
+ for(const a of document.querySelectorAll('a[href="index.html"]'))a.addEventListener('click',e=>{e.preventDefault();window.parent.postMessage({type:'innerdivine-close-space'},location.origin);});
+}
+if(location.hash==='#data')$('data').open=true;
