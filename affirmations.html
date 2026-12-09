@@ -715,19 +715,19 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 </style>
 <style>#personalWorkspace #personalGuidePanel[hidden]{display:none!important} #personalWorkspace #personalGuidePanel{max-width:none;padding:0}</style>
 <style id="practice-history-refinement">
-#journeySection .practice-history{position:relative;max-width:none;margin:24px auto 0;border:1px solid #e2cfb8;border-radius:24px;background:linear-gradient(125deg,#fff5e9,#fffaf5 45%,#f8efec);box-shadow:none}
-#journeySection .practice-history>summary{padding:22px 28px;color:#62415c;font:italic 600 1.35rem/1.4 Georgia,serif}
-#journeySection .practice-history>summary span{font:400 .95rem/1.4 Georgia,serif}
-#journeySection .practice-history-list{max-height:480px;padding:0 28px 24px;overflow:auto}
-#journeySection .history-summary{display:flex;flex-wrap:wrap;gap:10px 28px;padding:12px 0 20px;color:#76536d;border-bottom:1px solid #e2cfb8;font:500 1rem/1.5 Georgia,serif}
-#journeySection .history-date-heading{color:#a17c39;font:600 .9rem/1.4 Georgia,serif;margin:20px 0 7px}
-#journeySection .history-row{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) auto 14px;gap:12px;text-align:left;align-items:center;border:0;border-bottom:1px solid #e2cfb8;background:transparent;border-radius:0;padding:14px 4px;cursor:pointer}
-#journeySection .history-row:hover{background:#f4e9ed}
-#journeySection .history-description strong{font:italic 600 1.1rem/1.4 Georgia,serif;color:#62415c}
-#journeySection .history-description span,#journeySection .history-notes{font:400 .87rem/1.4 Georgia,serif;color:#867482}
-#journeySection .history-check{color:#64886e;font-size:1rem}
-#journeySection .history-chevron{color:#a17c39;font-size:1.5rem}
-@media(max-width:600px){#journeySection .practice-history>summary{padding:18px}#journeySection .practice-history-list{padding:0 16px 20px}#journeySection .history-row{gap:7px;grid-template-columns:18px minmax(0,1fr) auto 10px}}
+#practiceHistory{position:relative;max-width:none;margin:24px auto 0;border:1px solid #e2cfb8;border-radius:24px;background:linear-gradient(125deg,#fff5e9,#fffaf5 45%,#f8efec);box-shadow:none}
+#practiceHistory>summary{padding:22px 28px;color:#62415c;font:italic 600 1.35rem/1.4 Georgia,serif}
+#practiceHistory>summary span{font:400 .95rem/1.4 Georgia,serif}
+#practiceHistory .practice-history-list{max-height:480px;padding:0 28px 24px;overflow:auto}
+#practiceHistory .history-summary{display:flex;flex-wrap:wrap;gap:10px 28px;padding:12px 0 20px;color:#76536d;border-bottom:1px solid #e2cfb8;font:500 1rem/1.5 Georgia,serif}
+#practiceHistory .history-date-heading{color:#a17c39;font:600 .9rem/1.4 Georgia,serif;margin:20px 0 7px}
+#practiceHistory .history-row{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) auto 14px;gap:12px;text-align:left;align-items:center;border:0;border-bottom:1px solid #e2cfb8;background:transparent;border-radius:0;padding:14px 4px;cursor:pointer}
+#practiceHistory .history-row:hover{background:#f4e9ed}
+#practiceHistory .history-description strong{font:italic 600 1.1rem/1.4 Georgia,serif;color:#62415c}
+#practiceHistory .history-description span,#practiceHistory .history-notes{font:400 .87rem/1.4 Georgia,serif;color:#867482}
+#practiceHistory .history-check{color:#64886e;font-size:1rem}
+#practiceHistory .history-chevron{color:#a17c39;font-size:1.5rem}
+@media(max-width:600px){#practiceHistory>summary{padding:18px}#practiceHistory .practice-history-list{padding:0 16px 20px}#practiceHistory .history-row{gap:7px;grid-template-columns:18px minmax(0,1fr) auto 10px}}
 </style>
 <style id="global-library-tools-style">
 .daily-shell .global-library-tools{max-width:1190px;margin:18px auto 20px;position:relative;z-index:30}
@@ -1776,7 +1776,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261208centralbackup" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261208compactcollections" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261208sharedpractice" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
