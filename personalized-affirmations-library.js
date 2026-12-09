@@ -59,7 +59,7 @@
     const downloadButton = root.querySelector("[data-pa-download]") || document.querySelector("#siteBackupDialog [data-pa-download]");
     const jsonDownloadButton = root.querySelector("[data-pa-download-json]") || document.querySelector("#siteBackupDialog [data-pa-download-json]");
     const restoreInput = root.querySelector("[data-pa-restore]") || document.querySelector("#siteBackupDialog [data-pa-restore]");
-    if (![form, titleInput, textInput, situationInput, intentionInput, actionInput, saveButton, cancelButton, list, count, feedback, downloadButton, restoreInput].every(Boolean)) return;
+    if (![form, titleInput, textInput, situationInput, intentionInput, actionInput, saveButton, cancelButton, list, count, feedback, downloadButton].every(Boolean)) return;
 
     let editingId = null;
     const optionalContext = function () {
@@ -236,9 +236,9 @@
       try {
         if (!window.InnerDivinePdfBackup) throw new Error("PDF export script unavailable");
         await window.InnerDivinePdfBackup.download(entries);
-        backupStatus("PDF downloaded. Keep the original PDF for restoring later.", false);
+        backupStatus("PDF downloaded. For restoration, use the full JSON backup.", false);
       } catch (err) {
-        backupStatus("Could not prepare the PDF backup in this browser. You can use the advanced JSON backup instead.", true);
+        backupStatus("Could not prepare the PDF in this browser. Please try again.", true);
       }
     });
     if (jsonDownloadButton) jsonDownloadButton.addEventListener("click", function () {
@@ -255,7 +255,7 @@
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
       backupStatus("JSON backup downloaded. Keep it in a safe place.", false);
     });
-    restoreInput.addEventListener("change", async function () {
+    if(restoreInput) restoreInput.addEventListener("change", async function () {
       const file = restoreInput.files && restoreInput.files[0];
       restoreInput.value = "";
       if (!file) return;
