@@ -33,7 +33,7 @@
     for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
     return bytes;
   }
-  function renderPages(entries) {
+  function renderPages(entries, title) {
     const canvas = document.createElement("canvas");
     canvas.width = W * SCALE;
     canvas.height = H * SCALE;
@@ -58,7 +58,7 @@
       ctx.fillRect(MARGIN, 71, W - 2 * MARGIN, 1.5);
       ctx.fillStyle = "#5c4056";
       font(20, true);
-      ctx.fillText("My Personalized Affirmations", MARGIN, 108);
+      ctx.fillText(title || "My Personalized Affirmations", MARGIN, 108);
       ctx.fillStyle = "#7c6974";
       font(10, false);
       ctx.fillText("Saved from InnerDivine  |  " + new Date().toLocaleDateString(), MARGIN, 129);
@@ -69,7 +69,7 @@
       ctx.fillRect(MARGIN, 746, W - 2 * MARGIN, 1);
       font(9, false);
       ctx.fillStyle = "#7b6976";
-      ctx.fillText("Personal affirmation backup - keep this PDF in a safe place", MARGIN, 762);
+      ctx.fillText("Personal document - keep this PDF in a safe place", MARGIN, 762);
       ctx.textAlign = "right";
       ctx.fillText("Page " + (pages.length + 1), W - MARGIN, 762);
       ctx.textAlign = "left";
@@ -148,7 +148,7 @@
     const kidIds = [];
     for (let i = 0; i < jpegs.length; i++) kidIds.push(6 + 3 * i);
     objects[2] = [ascii("<< /Type /Pages /Kids [" + kidIds.map(function (x) { return x + " 0 R"; }).join(" ") + "] /Count " + kidIds.length + " >>")];
-    const storedBackup = ascii(PREFIX + payload);
+    const storedBackup = ascii(payload ? PREFIX + payload : "Personal document");
     objects[3] = [ascii("<< /Type /InnerDivineBackup /Length " + storedBackup.length + " >>\nstream\n"), storedBackup, ascii("\nendstream")];
     for (let i = 0; i < jpegs.length; i++) {
       const imgId = 4 + 3 * i, contentId = imgId + 1, pageId = imgId + 2;
@@ -226,13 +226,13 @@
   }
 
   window.InnerDivinePdfBackup = {
-    async download(entries) {
-      const pages = renderPages(entries);
-      const blob = makePdf(pages, encodePayload(entries));
+    async download(entries, options = {}) {
+      const pages = renderPages(entries, options.title);
+      const blob = makePdf(pages, null);
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "innerdivine-personal-affirmations.pdf";
+      a.download = options.filename || "innerdivine-personal-affirmations.pdf";
       document.body.appendChild(a);
       a.click();
       a.remove();
