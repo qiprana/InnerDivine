@@ -187,7 +187,7 @@ function renderNotesPanel(host,item){
    const entry=notes.find(n=>n.id===editingId);if(entry){entry.text=value;entry.updatedAt=time;}
   }else notes.push({id:uid(),affirmationId:item.id,text:value,createdAt:time,updatedAt:time});
   if(!saveNotes())return;
-  editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='Saved privately on this device.';setTimeout(()=>{if(feedback.textContent==='Saved privately on this device.')feedback.textContent='';},4500);redraw();refreshAffirmationButtons();renderHistory();
+  editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='Saved in this browser.';setTimeout(()=>{if(feedback.textContent==='Saved in this browser.')feedback.textContent='';},4500);redraw();refreshAffirmationButtons();renderHistory();
  });
  cancel.addEventListener('click',()=>{editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='';});
  redraw();
@@ -217,7 +217,8 @@ function renderReflectionPrompts(host,item){
  const themePrompts={purpose:'What intention can guide my next choice?',love:'How can I express kindness while honoring my boundaries?',wellbeing:'What small action would support my well-being?',peace:'What helps me return to a sense of inner steadiness?',gratitude:'What am I grateful for in this moment?',strength:'What quality can I draw on when facing a challenge?'};
  const prompts=REFLECTION_PROMPTS[item.title]||['What does this affirmation mean to me in my life right now?',...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id])];
  const list=$node('ul','affirmation-reflection-prompts');prompts.forEach(q=>list.append($node('li','',q)));host.append(list);
- host.append($node('p','reflection-subtitle','Take a moment to consider these questions. There is nothing to write or save here.'));
+ host.append($node('p','reflection-subtitle','Take a moment to consider these questions. Write your thoughts if you wish.'));
+ const editor=$node('div','affirmation-reflection-editor');host.append(editor);renderNotesPanel(editor,item);
 }
 function matchingMeaning(item){return null;}
 function refreshAffirmationButtons(){
