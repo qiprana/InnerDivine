@@ -1068,28 +1068,33 @@ function exportEverything(){
 $('practiceExport').addEventListener('click',exportEverything);
 $('practiceRestore').addEventListener('change',async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
- if(file.size>8*1024*1024){alert('That backup is too large.');return;}
+ const status=$('practiceBackupStatus');status.textContent='';delete status.dataset.error;
+ if(file.size>8*1024*1024){status.dataset.error='true';status.textContent='That backup is too large. Please choose a file under 8 MB.';return;}
+ e.target.disabled=true;
  try{
   const data=JSON.parse(await file.text());
   if(data.format!=='innerdivine-practice-backup'||data.version!==1)throw Error('Unrecognized backup');
-  if(!confirm('Restore your InnerDivine practice backup? The journey will be restored, and existing notes, favorite lists, and personally written affirmations will be merged.'))return;
-  if(data.journey&&validSequence(data.journey.sequence)){journey={...data.journey};selectedDay=Math.max(1,Math.min(DAY_COUNT,Number(journey.selectedDay)||1));saveJourney();}
-  if(Array.isArray(data.notes)){const map=new Map([...notes,...data.notes].filter(n=>n&&typeof n.id==='string'&&typeof n.text==='string').map(n=>[n.id,n]));notes=[...map.values()];saveNotes();}
-  if(Array.isArray(data.practiceLog)){const map=new Map([...practiceLog,...data.practiceLog].filter(n=>n&&typeof n.id==='string').map(n=>[n.id,n]));practiceLog=[...map.values()];saveLog();}
+  if(!await window.InnerDivineRestoreUI.confirm({fileName:file.name}))return;
+  let storageFailed=false;
+  const write=(key,value)=>{if(!safeSet(key,value))storageFailed=true;};
+  if(data.journey&&validSequence(data.journey.sequence)){journey={...data.journey};selectedDay=Math.max(1,Math.min(DAY_COUNT,Number(journey.selectedDay)||1));journey.selectedDay=selectedDay;write(STORE.journey,journey);}
+  if(Array.isArray(data.notes)){const map=new Map([...notes,...data.notes].filter(n=>n&&typeof n.id==='string'&&typeof n.text==='string').map(n=>[n.id,n]));notes=[...map.values()];write(STORE.notes,notes);}
+  if(Array.isArray(data.practiceLog)){const map=new Map([...practiceLog,...data.practiceLog].filter(n=>n&&typeof n.id==='string').map(n=>[n.id,n]));practiceLog=[...map.values()];write(STORE.log,practiceLog);}
   if(data.favorites&&Array.isArray(data.favorites.lists)&&data.favorites.items){
    data.favorites.lists.forEach(l=>{if(l&&typeof l.id==='string'&&typeof l.name==='string'&&!favorites.lists.some(x=>x.id===l.id))favorites.lists.push(l);});
    for(const [id,lists] of Object.entries(data.favorites.items))if(Array.isArray(lists))favorites.items[id]=[...new Set([...(favorites.items[id]||[]),...lists.filter(x=>favorites.lists.some(l=>l.id===x))])];
-   saveFavorites();
+   write(STORE.favorites,favorites);
   }
   if(Array.isArray(data.personalizedAffirmations)){
    const old=personalEntries(),existing=new Set(old.map(x=>x.id));
    const items=safeGet(STORE.personal,[]);
    data.personalizedAffirmations.forEach(p=>{if(p&&typeof p.id==='string'&&typeof p.text==='string'&&!existing.has('personal-'+p.id)){items.push(p);existing.add('personal-'+p.id);}});
-   safeSet(STORE.personal,items);
+   write(STORE.personal,items);
   }
-  renderJourney();renderFavoriteFilters();renderExploreList();decoratePersonalItems();
-  $('practiceBackupStatus').textContent='Practice data restored. Reload the page to refresh the saved-affirmations editor.';
- }catch(error){alert('This is not a valid InnerDivine practice backup.');}
+  if(storageFailed){status.dataset.error='true';status.textContent='Some entries could not be saved. Browser storage may be full. Keep your backup and try again.';return;}
+  window.InnerDivineRestoreUI.refresh();
+ }catch(error){status.dataset.error='true';status.textContent='Could not restore this backup. Please choose a valid InnerDivine JSON backup.';}
+ finally{e.target.disabled=false;}
 });
 function setupContemplations(){
  const titles=['Beyond My Roles','Self-Compassion','Listening to My Soul','Letting Go','Fulfillment Beyond Achievement','Living My Inner Truth','Peace Within'];
