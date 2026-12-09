@@ -1066,6 +1066,13 @@ function exportEverything(){
  a.href=url;a.download='innerdivine-my-practice-'+dateKey(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $('practiceExport').addEventListener('click',exportEverything);
+$('reflectionPdfExport')?.addEventListener('click',async()=>{
+ const status=$('reflectionPdfStatus');
+ const entries=notes.filter(n=>n&&typeof n.text==='string'&&n.text.trim()).slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(n=>({title:(getItem(n.affirmationId)?.title||n.title||'Reflection')+' · '+formatDate(n.createdAt||n.updatedAt),text:n.text}));
+ if(!entries.length){status.textContent='No saved reflections to download yet.';return;}
+ try{await window.InnerDivinePdfBackup.download(entries,{title:'My Saved Reflections',filename:'innerdivine-my-reflections-'+dateKey(new Date())+'.pdf'});status.textContent='Reflections PDF downloaded.';}catch(error){status.textContent='Could not prepare the PDF. Please try again.';}
+});
+
 $('practiceRestore').addEventListener('change',async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
  const status=$('practiceBackupStatus');status.textContent='';delete status.dataset.error;
