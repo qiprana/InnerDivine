@@ -652,7 +652,7 @@ function filteredItems(){
  return items.filter(item=>!item.sourceUnverified).filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||q.split(/\s+/).every(term=>searchable(item).includes(term))));
 }
 function renderExploreList(){
- const filterStatus=$('exploreCurrentFilter');if(filterStatus){filterStatus.replaceChildren();const named=favorites.lists.find(list=>list.id===favoriteFilter);const label=favoriteFilter==='any'?'Favorites':named?'My List: '+named.name:'';filterStatus.hidden=!label;if(label){filterStatus.append($node('span','','Viewing: '+label));const clear=$node('button','','Show all affirmations');clear.type='button';clear.addEventListener('click',()=>selectFavoriteFilter('all'));filterStatus.append(clear);}}
+ const filterStatus=$('exploreCurrentFilter');if(filterStatus){filterStatus.replaceChildren();const named=favorites.lists.find(list=>list.id===favoriteFilter);const label=favoriteFilter==='any'?'Favorites':named?'My List: '+named.name:'';filterStatus.hidden=!label;if(label){filterStatus.append($node('span','',label));}}
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
  $('universalFeature').hidden=!gratitudeFeatured;
  const continueExploring=document.querySelector('#exploreSection > .core-afterword');if(continueExploring)continueExploring.hidden=!gratitudeFeatured;
@@ -674,8 +674,8 @@ function renderExploreList(){
  items.forEach(item=>{
   const b=$node('button','explore-result'),top=$node('div','explore-result-top');
   b.type='button';b.dataset.affirmationId=item.id;b.setAttribute('aria-current',String(item.id===selectedExploreId));
-  const indicators=$node('span','explore-result-indicators');const check=$node('span','explore-result-practiced');indicators.append($node('span','explore-result-heart',favoriteCount(item.id)?'♥':''),check);top.append($node('span','explore-result-name',item.title),indicators);updatePracticeIndicator(b,item.id);
-  b.append(top);
+  const indicators=$node('span','explore-result-indicators');const check=$node('span','explore-result-practiced');indicators.append($node('span','explore-result-heart',favoriteCount(item.id)?'♥':''),check);top.append($node('span','explore-result-name',item.title),indicators);
+  b.append(top);updatePracticeIndicator(b,item.id);
   b.addEventListener('click',()=>{selectedExploreId=item.id;renderExploreList();renderExploreReader();if(innerWidth<770)$('exploreReader').scrollIntoView({behavior:'smooth',block:'start'});});
   list.append(b);
  });
