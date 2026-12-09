@@ -142,7 +142,7 @@ class DailyPractice(unittest.TestCase):
         expect(self.page.locator("#exploreMatchCount")).to_have_text("7 affirmations")
         self.page.locator("#exploreSearch").fill("Divine Alignment")
         expect(self.page.locator("#exploreTitle")).to_contain_text("Divine Alignment")
-        self.select_tab("My Journey", "#journeySection")
+        self.select_tab("21-Day Journey", "#journeySection")
         self.assert_journey()
 
     def test_07_shared_practice_history_and_repeats(self):
@@ -155,7 +155,7 @@ class DailyPractice(unittest.TestCase):
         expect(button).to_contain_text("Practiced today (2)")
         self.assertEqual(2, len(self.stored("innerDivinePracticeLogV1")))
         expect(self.page.locator("#exploreSection #practiceHistory")).to_be_visible()
-        self.select_tab("My Journey", "#journeySection")
+        self.select_tab("21-Day Journey", "#journeySection")
         expect(self.page.locator("#journeyCount")).to_have_text("0 of 21 days complete")
         self.page.locator("#journeyComplete").click()
         self.page.locator("#journeyComplete").click()
@@ -209,7 +209,7 @@ class DailyPractice(unittest.TestCase):
         self.page.locator("#journeyReflect").click()
         expect(self.page.locator("#journeyNotesPanel")).to_contain_text("A synthetic regression reflection.")
         self.assertEqual(1, len(self.stored(NOTES)))
-        self.select_tab("Explore", "#exploreSection")
+        self.select_tab("Universal Affirmations", "#exploreSection")
         self.page.locator("#exploreFavoritesButton").click()
         expect(self.page.locator("#exploreResults .explore-result").first).to_be_visible()
         self.page.locator("#exploreListsButton").click()
