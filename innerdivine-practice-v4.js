@@ -100,7 +100,7 @@ let notes=safeGet(STORE.notes,[]);
 if(!Array.isArray(notes))notes=[];
 let practiceLog=safeGet(STORE.log,[]);
 if(!Array.isArray(practiceLog))practiceLog=[];
-if(!practiceLog.length){
+if(!practiceLog.length && !safeGet('innerDivinePracticeHistoryClearedV1',false)){
  Object.entries(journey.completed).forEach(([n,date])=>{
   const index=journey.sequence[Number(n)-1],item=pool[index];
   if(item)practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:Number(n),date:String(date),recordedAt:String(date)+'T12:00:00'});
@@ -672,7 +672,7 @@ function renderHistory(){
  clear.addEventListener('click',()=>{
   if(!practiceLog.length)return;
   if(!confirm('Clear all practice history on this browser? This cannot be undone unless you have a backup. Your favorites, lists, affirmations, reflections and 21-day progress will stay.'))return;
-  practiceLog=[];saveLog();renderHistory();refreshPracticeIndicators();
+  practiceLog=[];safeSet('innerDivinePracticeHistoryClearedV1',true);saveLog();renderHistory();refreshPracticeIndicators();
  });
  summary.append(clear);parent.append(summary);
  if(!log.length){parent.append($node('p','history-empty','No practice history yet. Your completed practices will appear here.'));return;}
