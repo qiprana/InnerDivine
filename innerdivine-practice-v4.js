@@ -411,7 +411,7 @@ function renderJourneyCollection(){
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','primary-practice-action');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
-  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));note.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');done.textContent=journey.completed[day]?'✓ Practiced · Undo':'✓ Mark Practiced';done.setAttribute('aria-pressed',String(Boolean(journey.completed[day])));};
+  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));note.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');done.textContent=journey.completed[day]?'✓ Day complete · Practice again':practiceLabel(item.id);done.setAttribute('aria-pressed',String(Boolean(journey.completed[day])));};
   refresh();
   fav.addEventListener('click',()=>{toggleFavorite(item.id,'default');refresh();});
   list.addEventListener('click',()=>{lists.hidden=!lists.hidden;if(!lists.hidden)renderFavoriteListPicker(lists,item);});
@@ -431,7 +431,7 @@ function renderJourney(){
  renderCardTags($('journeyCardTags'),item);
  $('journeyDayTitle').textContent=item.title;
  renderAffirmationWords($('journeyWords'),item);
- $('journeyComplete').textContent=journey.completed[selectedDay]?'✓ Practiced · Undo':'✓ Mark Practiced';
+ $('journeyComplete').textContent=journey.completed[selectedDay]?'✓ Day complete · Practice again':practiceLabel(item.id);
  $('journeyComplete').setAttribute('aria-pressed',String(Boolean(journey.completed[selectedDay])));
  $('journeyNext').disabled=selectedDay===DAY_COUNT;
  $('journeyPrevious').disabled=selectedDay===1;
@@ -459,6 +459,7 @@ function renderHistory(){
  parent.replaceChildren();
  const log=practiceLog.slice().sort((a,b)=>String(b.recordedAt).localeCompare(String(a.recordedAt)));
  const summary=$node('div','history-summary');
+ const heading=$('practiceHistory')?.querySelector('summary');if(heading)heading.firstChild.textContent='Practice History ('+log.length+') ';
  summary.append($node('span','',''+log.length+' practices'),$node('span','',new Set(log.map(x=>x.date)).size+' active days'),$node('span','',notes.length+' saved reflections'));
  parent.append(summary);
  if(!log.length){parent.append($node('p','history-empty','Your completed practices will appear here.'));return;}
@@ -472,7 +473,7 @@ function renderHistory(){
   row.append($node('span','history-check','✓'),copy,$node('span','history-notes',count?count+' reflection'+(count===1?'':'s'):''),$node('span','history-chevron','›'));
   row.addEventListener('click',()=>{
    const index=journey.sequence.findIndex(i=>pool[i]?.id===entry.affirmationId);
-   if(index>=0){selectedDay=index+1;journeyView='panel';renderJourney();$('journeyReader').scrollIntoView({behavior:'smooth',block:'start'});}
+   if(entry.day&&index>=0){selectedDay=index+1;journeyView='panel';switchView('journey',true,false);renderJourney();scrollToVisibleSection($('journeyReader'),true);}
    else if(item){selectedExploreId=item.id;selectedTopic='all';favoriteFilter='all';search='';$('exploreSearch').value='';exploreView='panel';document.querySelectorAll('#exploreViewSelector button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view==='panel')));renderTopics();switchView('explore',true,true);}
   });
   group.append(row);
@@ -481,15 +482,9 @@ function renderHistory(){
 $('journeySidebarToggle').addEventListener('click',()=>{const open=$('journeySidebar').classList.toggle('is-open');$('journeySidebarToggle').setAttribute('aria-expanded',String(open));});
 $('journeyComplete').addEventListener('click',()=>{
  const item=pool[journey.sequence[selectedDay-1]];
- if(journey.completed[selectedDay]){
-  const date=journey.completed[selectedDay];delete journey.completed[selectedDay];
-  const index=practiceLog.findIndex(x=>x.affirmationId===item.id&&x.day===selectedDay&&x.date===date);
-  if(index>=0)practiceLog.splice(index,1);
- }else{
-  const now=new Date(),date=dateKey(now);
-  journey.completed[selectedDay]=date;
-  practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:selectedDay,date,recordedAt:now.toISOString()});
- }
+ const now=new Date(),date=dateKey(now);
+ if(!journey.completed[selectedDay])journey.completed[selectedDay]=date;
+ practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:selectedDay,date,recordedAt:now.toISOString()});
  saveLog();renderJourney();
 });
 $('journeyNext').addEventListener('click',()=>{if(selectedDay<DAY_COUNT){selectedDay++;renderJourney();}});
@@ -622,8 +617,10 @@ function filteredItems(){
  let items=selectedTopic==='personal'?personal:[...pool,...(search||favoriteFilter!=='all'?personal:[])];
  if(favoriteFilter==='any')items=items.filter(x=>favoriteCount(x.id)>0);
  else if(favoriteFilter!=='all')items=items.filter(x=>favoriteIn(x.id,favoriteFilter));
- const q=search.toLocaleLowerCase();
- return items.filter(item=>!item.sourceUnverified).filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||[item.title,item.affirmation].some(value=>String(value||'').toLocaleLowerCase().includes(q))));
+ const normalize=value=>String(value||'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const q=normalize(search);
+ const searchable=item=>[item.title,item.affirmation,item.sourceTitle,...TOPICS.filter(t=>(item.personal&&t.id==='personal')||topicFor(item).includes(t.id)||t.id==='all').map(t=>t.name)].map(normalize).join(' ');
+ return items.filter(item=>!item.sourceUnverified).filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||q.split(/\s+/).every(term=>searchable(item).includes(term))));
 }
 function renderExploreList(){
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
@@ -666,7 +663,7 @@ function renderTrialCards(items){
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','','✓ Mark Practiced');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
-  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));const practiced=isPracticedOutsideJourney(item.id);done.textContent=practiced?'✓ Practiced today':'✓ Mark Practiced';done.setAttribute('aria-pressed',String(practiced));};
+  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));const practiced=isPracticedOutsideJourney(item.id);done.textContent=practiceLabel(item.id);done.setAttribute('aria-pressed',String(practiced));};
   refresh();
   fav.addEventListener('click',()=>toggleFavorite(item.id,'default'));
   list.addEventListener('click',()=>{lists.hidden=!lists.hidden;if(!lists.hidden)renderFavoriteListPicker(lists,item);});
@@ -686,7 +683,7 @@ function renderExploreReader(){
  renderAffirmationWords($('exploreWords'),item);
  renderCardTags($('exploreSource'),item);
  const completed=isPracticedOutsideJourney(item.id);
- $('exploreComplete').textContent=completed?'✓ Practiced today · Undo':'✓ Mark Practiced';
+ $('exploreComplete').textContent=practiceLabel(item.id);
  $('exploreComplete').setAttribute('aria-pressed',String(completed));
  const explanation=$('exploreMeaning');explanation.replaceChildren();
  if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;explanation.append(meaning);}}
@@ -694,19 +691,18 @@ function renderExploreReader(){
  $('exploreFavoritePanel').hidden=true;$('exploreNotesPanel').hidden=true;
  refreshAffirmationButtons();
 }
-$('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(mode!=='explore'||(search&&selectedTopic!=='personal')){selectedTopic='all';favoriteFilter='all';renderTopics();}if(mode!=='explore')switchView('explore',true,false);else renderExploreList();});
+$('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(mode!=='explore'||search){selectedTopic='all';favoriteFilter='all';renderTopics();}if(mode!=='explore')switchView('explore',true,false);else renderExploreList();});
 
 
 bindAffirmationActions('explore',()=>getItem(selectedExploreId));
-function isPracticedOutsideJourney(id){return practiceLog.some(x=>x.affirmationId===id&&!x.day&&x.date===dateKey(new Date()));}
+function practiceCountToday(id){return practiceLog.filter(x=>x.affirmationId===id&&x.date===dateKey(new Date())).length;}
+function isPracticedOutsideJourney(id){return practiceCountToday(id)>0;}
+function practiceLabel(id){const count=practiceCountToday(id);return count?'✓ Practiced today ('+count+') · Practice again':'✓ Mark Practiced';}
 function markPracticeOutsideJourney(item){
  if(!item)return;
  const date=dateKey(new Date());
- if(isPracticedOutsideJourney(item.id)){
-  const index=practiceLog.findIndex(x=>x.affirmationId===item.id&&!x.day&&x.date===date);
-  if(index>=0)practiceLog.splice(index,1);
- }else practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:null,date,recordedAt:new Date().toISOString()});
- saveLog();renderHistory();renderExploreReader();decoratePersonalItems();decorateLibraryCards();
+ practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:null,date,recordedAt:new Date().toISOString()});
+ saveLog();renderHistory();if(exploreView==='panel')renderExploreReader();decoratePersonalItems();decorateLibraryCards();
 }
 $('exploreComplete').addEventListener('click',()=>markPracticeOutsideJourney(getItem(selectedExploreId)));
 function decoratePersonalItems(){
@@ -732,7 +728,7 @@ function decoratePersonalItems(){
   let practiced=actions.querySelector('[data-personal-practiced]');
   if(!practiced){practiced=$node('button');practiced.type='button';practiced.dataset.personalPracticed='1';actions.append(practiced);
    practiced.addEventListener('click',()=>markPracticeOutsideJourney(getItem(id)));}
-  practiced.textContent=isPracticedOutsideJourney(id)?'✓ Practiced today':'✓ Mark Practiced';
+  practiced.textContent=practiceLabel(id);
  });
 }
 const personalList=document.querySelector('[data-pa-items]');
@@ -774,6 +770,7 @@ function switchView(name,updateHash=true,scroll=false){
  if(requested==='favorites'||requested==='lists'||requested==='search'){selectedTopic='all';favoriteFilter=requested==='favorites'?'any':'all';search=new URLSearchParams(location.search).get('q')||'';$('exploreSearch').value=search;renderTopics();}
  if(mode==='explore'){renderFavoriteFilters();renderExploreList();if(requested==='lists'){$('exploreListsPanel').hidden=false;$('exploreListsButton').setAttribute('aria-expanded','true');}if(requested==='search')$('exploreSearch').focus({preventScroll:true});}
  if(mode==='create')decoratePersonalItems();
+ const historyPanel=$('practiceHistory');const historyHost=mode==='create'?$('personalWorkspace'):$(mode+'Section');if(historyPanel&&historyHost)historyHost.append(historyPanel);renderHistory();
  const toSaved=['my','saved','savedAffirmations','saved-affirmations'].includes(requested);
  const content=toSaved?$('savedAffirmations'):(mode==='create'?$('createSection'):$(mode+'Section'));
  if(updateHash){
@@ -815,7 +812,7 @@ function decorateLibraryCards(){
   const fav=buttons.querySelector('[data-card-fav]'),note=buttons.querySelector('[data-card-note]'),practiced=buttons.querySelector('[data-card-practiced]');
   fav.textContent=(favoriteIn(item.id,'default')?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(favoriteIn(item.id,'default')));
   note.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');
-  practiced.textContent=isPracticedOutsideJourney(item.id)?'✓ Practiced today':'✓ Mark Practiced';
+  practiced.textContent=practiceLabel(item.id);
  });
 }
 const collectionStyle=document.createElement('style');collectionStyle.textContent='#exploreTopics{display:flex;flex-direction:column;align-items:stretch;gap:10px}#exploreTopics .explore-primary-collections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,880px);margin:0 auto}#exploreTopics .explore-secondary-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;border-top:1px solid #e6d8d4;padding-top:8px}#exploreTopics .explore-primary-collections .explore-topic{display:flex;align-items:center;justify-content:center;gap:7px;background:#f5eaf1;color:#62415c;border:1px solid #d5bdcf;border-radius:8px;font-weight:600;padding:9px 8px;min-height:42px;margin:0;white-space:normal;line-height:1.25}#exploreTopics .collection-mark{color:#a17c39;font-size:1.15em;line-height:1}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true] .collection-mark{color:#f6dfaa}@media(max-width:650px){#exploreTopics .explore-primary-collections{grid-template-columns:repeat(2,minmax(0,1fr))}}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true]{background:#76536d;color:white;border-color:#76536d}#exploreTopics .explore-secondary-tags .explore-topic{font-size:.85rem;padding:6px 12px}';document.head.append(collectionStyle);
