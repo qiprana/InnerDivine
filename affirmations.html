@@ -1167,12 +1167,12 @@ body #personalWorkspace #personalCreatePanel #personalized-library{padding:clamp
 #personalCreatePanel .pa-prompt-help p{font:400 .92rem/1.55 Georgia,serif;color:#62415c;margin:7px 0 0}
 #personalCreatePanel .pa-prompt-help:not([open])>p{display:none}
 </style>
-<style id="reflection-navigation-responsive">@media(max-width:1100px){body nav.site-nav{flex-wrap:wrap!important;justify-content:center}body nav.site-nav>.site-library-access{flex:1 0 100%;justify-content:center;border-left:0}}</style></head><body>
+<style id="reflection-navigation-responsive">@media(max-width:1100px){body nav.site-nav{flex-wrap:wrap!important;justify-content:center}body nav.site-nav>.site-library-access{flex:1 0 100%;justify-content:center;border-left:0}}</style><style>.affirmation-reflection-prompts{margin:8px 0 10px;padding-left:22px;text-align:left}.affirmation-reflection-prompts li{margin:6px 0;line-height:1.55}</style></head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
 <a href="affirmations.html" class="active" aria-current="page">Daily Affirmations</a>
-<a href="reflections.html">Daily Reflections</a>
+
 
 <a href="why-affirmations.html">Why?</a>
 <a href="about.html">About</a>
@@ -1219,7 +1219,7 @@ body #personalWorkspace #personalCreatePanel #personalized-library{padding:clamp
 <article id="journeyReader" class="journey-reader day-content">
 <div class="document-om" aria-hidden="true">ॐ</div>
 <header class="day-header"><div class="day-heading"><div id="journeyCardTags" class="practice-card-tags"></div><p id="journeyDayLabel" class="reader-eyebrow"></p><h2 id="journeyDayTitle"></h2></div><button id="journeyNext" type="button" class="journey-header-next">Next Day →</button></header>
-<p class="practice-reminder">Center · Breathe · Listen · Read · Internalize · Journal</p>
+<p class="practice-reminder">Center · Breathe · Listen · Read · Internalize · Reflect</p>
 <div class="journey-reading affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div>
 <p class="practice-intention">Feel it. Embody it. Live it.</p>
 <div id="journeyMeaning" class="reader-meaning" aria-label="Explanation of this affirmation"></div>
@@ -1229,7 +1229,7 @@ body #personalWorkspace #personalCreatePanel #personalized-library{padding:clamp
 </article>
 </div>
 <div id="journeyCollection" hidden></div><div id="journeyCollectionTools" hidden><button type="button" id="journeyCollectionShuffle">Reshuffle remaining</button><button type="button" id="journeyCollectionReset">Start a new journey</button></div>
-<details class="practice-history" id="practiceHistory"><summary>Practice History <span>Revisit your practices and reflections</span></summary><div id="practiceHistoryList" class="practice-history-list"></div></details>
+<details class="practice-history" id="practiceHistory"><summary>Practice History <span>Revisit your practices</span></summary><div id="practiceHistoryList" class="practice-history-list"></div></details>
 </section>
 <section id="exploreSection" class="id-explore" role="tabpanel" aria-labelledby="exploreMode" hidden>
   
@@ -1260,7 +1260,7 @@ body #personalWorkspace #personalCreatePanel #personalized-library{padding:clamp
       <div class="document-om" aria-hidden="true">ॐ</div>
       <div id="exploreSource" class="practice-card-tags"></div>
       <h3 id="exploreTitle"></h3>
-<p class="practice-reminder">Center · Breathe · Listen · Read · Internalize · Journal</p>
+<p class="practice-reminder">Center · Breathe · Listen · Read · Internalize · Reflect</p>
       <p id="exploreWords"></p>
       <p class="practice-intention">Feel it. Embody it. Live it.</p>
 <div id="exploreMeaning" class="reader-meaning"></div>
@@ -1436,7 +1436,7 @@ body #personalWorkspace #personalCreatePanel #personalized-library{padding:clamp
 <label for="personalized-text">Write your affirmation</label>
 <textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea></div>
 
-<p class="pa-create-closing">Your situation and intentions can be revisited through Reflect.</p>
+<p class="pa-create-closing">Use your intention to guide your affirmation.</p>
 <div class="personalized-form-actions"><button type="submit" data-pa-save>Save affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
 </form>
    
@@ -1776,7 +1776,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
 <script src="personalized-affirmations-library.js?v=20261208centralbackup" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261208sharedpractice" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261208reflectionprompts" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
@@ -1845,7 +1845,7 @@ const core=player('core');})();
 })();
 </script>
 <script id="innerdivine-practice-sticky-offset">(function(){const nav=document.querySelector('.site-nav');if(!nav)return;const set=()=>document.documentElement.style.setProperty('--innerdivine-header-height',Math.ceil(nav.getBoundingClientRect().height)+'px');set();window.addEventListener('resize',set,{passive:true});if('ResizeObserver' in window)new ResizeObserver(set).observe(nav);})();</script><dialog id="siteBackupDialog" class="site-backup-dialog" aria-labelledby="siteBackupTitle"><form method="dialog" class="backup-close"><button aria-label="Close backup">×</button></form><div class="document-om" aria-hidden="true">ॐ</div><h2 id="siteBackupTitle">Save &amp; Backup</h2><div class="backup-privacy-info"><h3>Private to your browser</h3><p>Your affirmations, favorite lists, practice notes, and progress are stored locally on this device. They are not synchronized across devices.</p><p>Download a backup before clearing browser data or changing devices.</p></div><section class="practice-backup backup-group" aria-label="Backup and restore all practice data">
-<h3>All practice data</h3><p>Journey progress, favorites, reflections and personalized affirmations together.</p>
+<h3>All practice data</h3><p>Journey progress, favorites and personalized affirmations together.</p>
 <div class="backup-control-row"><button id="practiceExport" type="button">Download full backup (JSON)</button><label class="backup-file-label">Restore full backup<input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
 <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
 </section>
