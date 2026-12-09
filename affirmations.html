@@ -1839,9 +1839,9 @@ const core=player('core');})();
   });
 })();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
-<script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
-<script src="personalized-affirmations-library.js?v=20261209restoreui" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261209restoreui" defer></script>
+<script src="personalized-affirmations-pdf.js?v=20261209pdfdocuments" defer></script>
+<script src="personalized-affirmations-library.js?v=20261209pdfdocuments" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261209pdfdocuments" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
@@ -1911,14 +1911,14 @@ const core=player('core');})();
 </script>
 <script id="innerdivine-practice-sticky-offset">(function(){const nav=document.querySelector('.site-nav');if(!nav)return;const set=()=>document.documentElement.style.setProperty('--innerdivine-header-height',Math.ceil(nav.getBoundingClientRect().height)+'px');set();window.addEventListener('resize',set,{passive:true});if('ResizeObserver' in window)new ResizeObserver(set).observe(nav);})();</script><dialog id="siteBackupDialog" class="site-backup-dialog" aria-labelledby="siteBackupTitle"><form method="dialog" class="backup-close"><button aria-label="Close Data and Privacy">×</button></form><div class="document-om" aria-hidden="true">ॐ</div><h2 id="siteBackupTitle">Data and Privacy</h2><div class="backup-privacy-info"><p class="privacy-intro">Your affirmations, reflections and personal information belong to you. Here is how InnerDivine saves them today.</p><h3>Where is my information saved?</h3><p>Your favorites, lists, personal affirmations, written reflections, practice history and 21-day progress are saved locally in this browser. InnerDivine does not sync these saved entries to a cloud account.</p><h3>Who can see my information?</h3><p>Anyone using the same browser profile may be able to see your saved information. It is not password protected or encrypted by InnerDivine. On a shared computer, use your own browser profile and avoid saving sensitive thoughts if you want to keep personal information private.</p><h3>Can I use another computer or phone?</h3><p>Your information does not automatically follow you to another browser or device. Download a backup here, transfer it safely, and restore it on the other device.</p><h3>Will my information always be there?</h3><p>Clearing website data, uninstalling or resetting your browser, or using private browsing can remove saved information. Download backups regularly, especially before changing browsers or devices. Preview and live websites keep separate browser storage.</p><h3>Are backups private?</h3><p>Downloaded backups may contain your personal reflections and other saved information. They are not encrypted by InnerDivine. Keep them somewhere safe and do not share them unless you intend to.</p><h3>Do I need an account?</h3><p>No. You can read and listen to affirmations without signing in. There are no accounts or profiles. You are responsible for deciding what to save and for keeping your browser and backups private.</p></div><section class="practice-backup backup-group" aria-label="Backup and restore all practice data">
 <h3>Download or restore my information</h3><p>Save a copy of your journey progress, practice history, favorites, lists, reflections and personalized affirmations together.</p>
-<div class="backup-control-row"><button id="practiceExport" type="button">Download my data</button><label class="backup-file-label">Restore my data<input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
+<div class="backup-control-row"><button id="practiceExport" type="button">Download full backup (JSON)</button><label class="backup-file-label">Restore full backup (JSON)<input id="practiceRestore" type="file" accept=".json,application/json"></label></div>
 <p id="practiceBackupStatus" role="status" aria-live="polite"></p>
 </section>
 <section class="backup-group" aria-label="Personalized affirmation backups">
-<h3>Personalized affirmations only</h3><p>Keep a readable PDF of your affirmations and creation notes, or export a JSON copy.</p>
-<div class="backup-control-row"><button type="button" data-pa-download>Download PDF</button><button type="button" data-pa-download-json>Download JSON</button><label class="backup-file-label">Restore affirmations<input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p class="backup-help">Restore using an original InnerDivine PDF or a compatible personal affirmation JSON backup. Ordinary or scanned PDFs cannot be imported. Existing entries are kept.</p>
-<p id="personalBackupStatus" role="status" aria-live="polite"></p>
+<h3>Personalized affirmations and reflections</h3><p>Download readable PDFs to keep, print or revisit. PDFs are personal documents, not restore files.</p>
+<div class="backup-control-row"><button type="button" data-pa-download>Download my affirmations (PDF)</button><button type="button" id="reflectionPdfExport">Download my reflections (PDF)</button></div>
+<p class="backup-help">To move your saved information to another browser or device, use the complete JSON backup above.</p>
+<p id="personalBackupStatus" role="status" aria-live="polite"></p><p id="reflectionPdfStatus" role="status" aria-live="polite"></p>
 </section></dialog><dialog id="backupRestoreConfirm" aria-labelledby="restoreConfirmTitle" aria-describedby="restoreConfirmDetails"><h2 id="restoreConfirmTitle">Restore your backup</h2><p id="restoreConfirmFile"></p><ul id="restoreConfirmDetails"></ul><form method="dialog" class="restore-actions"><button type="submit" value="cancel" autofocus>Cancel</button><button type="submit" value="restore">Restore backup</button></form></dialog><div id="backupRestoreNotice" role="status" hidden></div><script>
 (function(){
  const dialog=document.getElementById('backupRestoreConfirm');
