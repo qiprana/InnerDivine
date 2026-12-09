@@ -828,7 +828,7 @@ body #affirmationTabs.practice-choice-inner{grid-template-columns:repeat(4,minma
 #exploreSection .collection-view-toolbar .explore-view-selector button:focus-visible,#contemplationSection .collection-view-toolbar .explore-view-selector button:focus-visible{outline:2px solid #a17c39;outline-offset:2px}
 @media(max-width:600px){#exploreSection .collection-view-toolbar .explore-view-selector button,#contemplationSection .collection-view-toolbar .explore-view-selector button{width:42px;height:42px}}
 </style>
-<style id="personal-create-tab-style">#personalWorkspace #personalCreatePanel[hidden],#personalWorkspace #personalExamplesPanel[hidden],#personalWorkspace #personalGuidePanel[hidden]{display:none!important}#personalWorkspace .personal-guidance-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}</style>
+<style id="personal-create-tab-style">#personalWorkspace #personalCreatePanel[hidden],#personalWorkspace #personalExamplesPanel[hidden],#personalWorkspace #personalGuidePanel[hidden]{display:none!important}#personalWorkspace .personal-guidance-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
 <style id="journey-views-personal-cleanup">
 #journeySection [hidden]{display:none!important}
 #journeySection .journey-view-toolbar{display:flex;align-items:center;justify-content:space-between;margin:12px 0 16px;gap:12px}
@@ -1371,94 +1371,9 @@ body nav.site-nav .site-library-access button.site-library-control:has(.library-
 <nav class="personal-guidance-tabs" aria-label="Personalized affirmation guidance">
 <button type="button" id="personalCreateTab" aria-expanded="true" aria-controls="personalCreatePanel">Create Affirmation</button>
 <button type="button" id="personalExamplesTab" aria-expanded="false" aria-controls="personalExamplesPanel">Examples &amp; Guidance</button>
-<button type="button" id="personalGuideTab" aria-expanded="false" aria-controls="personalGuidePanel">Detailed Writing Guide &amp; Real-Life Examples</button>
+
 </nav>
-<div id="personalExamplesPanel" hidden><div class="custom-page personalized-examples" id="personalizedExamples" aria-label="Personalized affirmation examples">
-<section class="section" id="custom-examples">
-<p class="page-kicker">Examples</p>
-<h2>Ways to Apply and Customize</h2>
-<div class="template-grid">
-<article class="template-card"><h3>Healing to Health</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for healing me to perfect physical, emotional, and spiritual health.”</p>
-
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for healing dear XXX to perfect physical, emotional, and spiritual health.”</p>
-</article>
-
-<article class="template-card"><h3>Relationships in General</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for all my relationships being mutually loving, respecting, and supportive.”</p>
-
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for all of dear XXX’s relationships being mutually loving, respectful, and supportive.”</p>
-</article>
-
-<article class="template-card"><h3>Repairing a Specific Relationship</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for the gift of bringing my friend(s) back to me.”</p>
-
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for the gift of bringing dear XXX’s friend(s) back to him/her.”</p>
-</article>
-
-<article class="template-card"><h3>Success in Studies</h3><div class="example-ask"><strong>ASK</strong><p>What would help me do better? Focus? Concentration? Consistent practice? Asking for help when I need it?</p></div>
-<p><strong>For Self</strong><br>“I am grateful to you for leading me to focus on and excel in studies.”</p>
-
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for leading dear XXX to focus on and excel in studies.”</p>
-</article>
-
-<article class="template-card"><h3>Happiness and Joy</h3>
-<p><strong>For Self</strong><br>“I am grateful to you for shaping me to be happy and joyful in all situations.”</p>
-
-<p><strong>For Loved Ones</strong><br>“I am grateful to you for shaping dear XXX to be happy and joyful in all situations.”</p>
-</article>
-
-
-</div>
-</section>
-
-
-</div></div>
-<div id="personalGuidePanel" class="custom-page" hidden><section class="section" id="custom-actions">
-<p class="page-kicker">Turn a concern into an active affirmation</p>
-<h2>Ask: what would actually help?</h2>
-<p class="section-intro">Each situation offers an opportunity to explore a helpful response. Read the situation and guiding question, then focus on the affirmation below.</p>
-
-<div class="application-example">
-<h3 class="application-example-heading">Studies and Focus</h3>
-<div class="application-question"><strong>Situation</strong><p>I am not doing well in this subject.</p></div>
-<div class="application-arrow">→</div>
-<div class="application-question"><strong>Ask</strong><p>What would help me do better? Focus? Concentration? Consistent practice? Asking for help when I need it?</p></div>
-<div class="application-arrow">→</div>
-<div class="application-result"><strong>Action-based affirmation</strong><p>“I am grateful to you for giving me the focus, concentration, discipline, and confidence to practice [subject] consistently, ask for help when I need it, and steadily improve.”</p>
-</div>
-</div>
-
-<div class="application-example">
-<h3 class="application-example-heading">Health and Wellbeing</h3>
-<div class="application-question"><strong>Situation</strong><p>I am not feeling healthy.</p></div>
-<div class="application-arrow">→</div>
-<div class="application-question"><strong>Ask</strong><p>What actions support health? Listening to my body, nourishing food, restorative rest, appropriate movement, and seeking the support I need?</p></div>
-<div class="application-arrow">→</div>
-<div class="application-result"><strong>Action-based affirmation</strong><p>“I am grateful to you for guiding me to listen to my body, make nourishing choices, rest appropriately, move with care, and take the right steps toward physical, emotional, and spiritual health.”</p>
-</div>
-</div>
-
-<div class="application-example" id="bullying-action-example" aria-label="Protection against bullying example">
-<h3 class="application-example-heading">Protection against Bullying</h3>
-<div class="application-question"><strong>Situation</strong><p>I am experiencing bullying or intimidation, and I want to feel safe, supported, and confident.</p></div>
-<div class="application-arrow" aria-hidden="true">→</div>
-<div class="application-question"><strong>Ask</strong><p>What would help? Recognising my inner strength, staying close to kind and supportive friends, setting safe boundaries, and telling a trusted adult or someone who can help protect me?</p></div>
-<div class="application-arrow" aria-hidden="true">→</div>
-<div class="application-result"><strong>Protection against Bullying — Affirmations</strong>
-<p>“I am grateful for the awareness that I am always connected to, and protected by, the divine.”</p>
-
-<p>“I am grateful for the awareness that my true strength comes from my mind, not my size.”</p>
-
-<p>“I am grateful for surrounding me with kind, strong, and supportive friends.”</p>
-
-</div>
-</div>
-<p class="practice-note"><strong>Taking action matters.</strong> If bullying is happening, seek support from trusted adults, teachers, family members, or appropriate authorities. Affirmations can support confidence, but they do not replace practical steps to stay safe.</p>
-
-<p class="practice-note"><strong>The emphasis is on participation.</strong> The affirmation points toward how you can think, respond, practice, communicate, care for yourself, or take the next useful step—not only toward the result you hope to receive.</p>
-</section>
-<p class="practice-note">Ready to write or revisit your own? <a href="affirmations.html#write">Create Personalized Affirmations</a>.</p></div>
+<div id="personalExamplesPanel" hidden><section class="section" id="custom-examples"><h2>Examples &amp; Guidance</h2><p>Explore personalized affirmations for health, relationships, studies, happiness and everyday challenges. Read and practice them directly in the affirmation library.</p><p><a href="affirmations.html#examples" class="practice-note">Explore Personalized Affirmations</a></p><p class="practice-note"><strong>Taking action matters.</strong> If bullying is happening, seek support from trusted adults, teachers, family members, or appropriate authorities. Affirmations can support confidence, but they do not replace practical steps to stay safe.</p></section></div>
 </div>
 
 <div id="personalCreatePanel">
@@ -1527,7 +1442,7 @@ body nav.site-nav .site-library-access button.site-library-control:has(.library-
 </div>
 <script>
 (function(){
- const pairs=[['personalCreateTab','personalCreatePanel'],['personalExamplesTab','personalExamplesPanel'],['personalGuideTab','personalGuidePanel']].map(([b,p])=>[document.getElementById(b),document.getElementById(p)]);
+ const pairs=[['personalCreateTab','personalCreatePanel'],['personalExamplesTab','personalExamplesPanel']].map(([b,p])=>[document.getElementById(b),document.getElementById(p)]);
  function select(id){pairs.forEach(([button,panel])=>{const active=button.id===id;button.setAttribute('aria-expanded',String(active));panel.hidden=!active;});}
  pairs.forEach(([button])=>button.addEventListener('click',()=>select(button.id)));
  function followHash(){if(['#write','#my','#create','#personalize','#personalized','#saved','#savedAffirmations','#saved-affirmations','#personalized-library','#personalizedKeyIdea'].includes(location.hash))select('personalCreateTab');}
@@ -1752,6 +1667,7 @@ body nav.site-nav .site-library-access button.site-library-control:has(.library-
 </div>
 </main><footer class="footer site-footer">Inner Divine <span aria-hidden="true">•</span> Connecting to My Higher Self<div class="footer-data-link"><a href="#backup" id="footerPrivacyOpen">Data and Privacy</a></div></footer>
 <script>
+const PERSONALIZED_EXAMPLES=[{"title":"Healing to Health · For Self","affirmation":"I am grateful to you for healing me to perfect physical, emotional, and spiritual health.","example":true,"keywords":"Healing to Health For Self"},{"title":"Healing to Health · For Loved Ones","affirmation":"I am grateful to you for healing dear XXX to perfect physical, emotional, and spiritual health.","example":true,"keywords":"Healing to Health For Loved Ones"},{"title":"Relationships in General · For Self","affirmation":"I am grateful to you for all my relationships being mutually loving, respecting, and supportive.","example":true,"keywords":"Relationships in General For Self"},{"title":"Relationships in General · For Loved Ones","affirmation":"I am grateful to you for all of dear XXX’s relationships being mutually loving, respectful, and supportive.","example":true,"keywords":"Relationships in General For Loved Ones"},{"title":"Repairing a Specific Relationship · For Self","affirmation":"I am grateful to you for the gift of bringing my friend(s) back to me.","example":true,"keywords":"Repairing a Specific Relationship For Self"},{"title":"Repairing a Specific Relationship · For Loved Ones","affirmation":"I am grateful to you for the gift of bringing dear XXX’s friend(s) back to him/her.","example":true,"keywords":"Repairing a Specific Relationship For Loved Ones"},{"title":"Success in Studies · For Self","affirmation":"I am grateful to you for leading me to focus on and excel in studies.","example":true,"keywords":"Success in Studies For Self"},{"title":"Success in Studies · For Loved Ones","affirmation":"I am grateful to you for leading dear XXX to focus on and excel in studies.","example":true,"keywords":"Success in Studies For Loved Ones"},{"title":"Happiness and Joy · For Self","affirmation":"I am grateful to you for shaping me to be happy and joyful in all situations.","example":true,"keywords":"Happiness and Joy For Self"},{"title":"Happiness and Joy · For Loved Ones","affirmation":"I am grateful to you for shaping dear XXX to be happy and joyful in all situations.","example":true,"keywords":"Happiness and Joy For Loved Ones"},{"title":"Studies and Focus","affirmation":"I am grateful to you for giving me the focus, concentration, discipline, and confidence to practice [subject] consistently, ask for help when I need it, and steadily improve.","example":true,"actionExample":true,"keywords":"Studies and Focus"},{"title":"Health and Wellbeing","affirmation":"I am grateful to you for guiding me to listen to my body, make nourishing choices, rest appropriately, move with care, and take the right steps toward physical, emotional, and spiritual health.","example":true,"actionExample":true,"keywords":"Health and Wellbeing"},{"title":"Protection against Bullying · Divine Protection","affirmation":"I am grateful for the awareness that I am always connected to, and protected by, the divine.","example":true,"actionExample":true,"keywords":"Protection against Bullying bully bullied bullying intimidation safety protection trusted adult","safetyNote":"If bullying is happening, seek support from trusted adults, teachers, family members, or appropriate authorities. Affirmations can support confidence, but they do not replace practical steps to stay safe."},{"title":"Protection against Bullying · Inner Strength","affirmation":"I am grateful for the awareness that my true strength comes from my mind, not my size.","example":true,"actionExample":true,"keywords":"Protection against Bullying bully bullied bullying intimidation safety protection trusted adult","safetyNote":"If bullying is happening, seek support from trusted adults, teachers, family members, or appropriate authorities. Affirmations can support confidence, but they do not replace practical steps to stay safe."},{"title":"Protection against Bullying · Supportive Friends","affirmation":"I am grateful for surrounding me with kind, strong, and supportive friends.","example":true,"actionExample":true,"keywords":"Protection against Bullying bully bullied bullying intimidation safety protection trusted adult","safetyNote":"If bullying is happening, seek support from trusted adults, teachers, family members, or appropriate authorities. Affirmations can support confidence, but they do not replace practical steps to stay safe."}];
 const AFFIRMATION_POOL=[{"title":"Divine Alignment","affirmation":"I am grateful to you for the divine grace and conscious awareness that align my daily choices, words, and actions with my highest spiritual purpose.","sourceTitle":"Gratitude Affirmations · Divine Alignment","start":0,"end":18.944,"phrases":["I am grateful to you","for the divine grace","and conscious awareness","that align my daily choices,","words, and actions","with my highest","spiritual purpose."],"times":[[0,2.093],[2.093,4.29],[4.29,6.844],[6.844,10.679],[10.679,12.24],[12.24,13.913],[13.913,17.5]],"audio":"morning-affirmations.m4a","video":"videos/core_01_final.mp4","coreIndex":1,"clipDuration":17.5},{"title":"An Instrument of Love","affirmation":"I am grateful to you for making me an instrument of your love and grace to all the kind, caring, and loving souls you have surrounded me with.","sourceTitle":"Gratitude Affirmations · An Instrument of Love","start":22.694,"end":37.069,"phrases":["I am grateful to you","for making me an instrument","of your love and grace","to all the kind, caring,","and loving souls","you have surrounded me with."],"times":[[0,2.031],[2.031,4.563],[4.563,7.704],[7.704,10.058],[10.058,12.609],[12.609,15.215]],"audio":"morning-affirmations.m4a","video":"videos/core_02_final.mp4","coreIndex":2,"clipDuration":15.215},{"title":"A Channel of Grace","affirmation":"I am grateful to you for making me your channel to stream your love and blessings to everyone around me.","sourceTitle":"Gratitude Affirmations · A Channel of Grace","start":40.58,"end":55.734,"phrases":["I am grateful to you","for making me your channel","to stream your love","and blessings","to everyone around me."],"times":[[0,3.158],[3.158,4.686],[4.686,6.826],[6.826,12.887],[12.887,15.95]],"audio":"morning-affirmations.m4a","video":"videos/core_03_final.mp4","coreIndex":3,"clipDuration":15.95},{"title":"Healthy Body, Loving Mind","affirmation":"I am grateful to you for the gift of this healthy resilient body; a pure loving mind always aware that we are all connected; and an eye that sees the divinity and serenity in everyone around me.","sourceTitle":"Gratitude Affirmations · Healthy Body, Loving Mind","start":59.982,"end":82.975,"phrases":["I am grateful to you","for the gift of this","healthy resilient body;","a pure loving mind","always aware that we are all connected;","and an eye that sees","the divinity and serenity","in everyone around me."],"times":[[0,3.824],[3.824,7.835],[7.835,10.498],[10.498,12.631],[12.631,15.268],[15.268,19.167],[19.167,21.113],[21.113,23.815]],"audio":"morning-affirmations.m4a","video":"videos/core_04_final.mp4","coreIndex":4,"clipDuration":23.815},{"title":"Pure Thoughts, Sweet Words, Selfless Deeds","affirmation":"I am grateful to you for shaping me such that my thoughts are always pure and loving; my words are always sweet, polite and respectful; and my deeds are always selfless and noble.","sourceTitle":"Gratitude Affirmations · Pure Thoughts, Sweet Words, Selfless Deeds","start":85.942,"end":106.438,"phrases":["I am grateful to you","for shaping me such that","my thoughts are always pure and loving;","my words are always sweet,","polite and respectful;","and my deeds are always","selfless and noble."],"times":[[0,1.978],[1.978,3.955],[3.955,8.385],[8.385,10.31],[10.31,12.458],[12.458,15.434],[15.434,19.245]],"audio":"morning-affirmations.m4a","video":"videos/core_05_final.mp4","coreIndex":5,"clipDuration":19.245},{"title":"Love, Dignity & Respect","affirmation":"I am grateful to you for shaping me such that I respond to everyone with love, dignity, and respect.","sourceTitle":"Gratitude Affirmations · Love, Dignity & Respect","start":109.51,"end":120.425,"phrases":["I am grateful to you","for shaping me such that","I respond to everyone","with love, dignity,","and respect."],"times":[[0,2.229],[2.229,4.291],[4.291,7.172],[7.172,8.805],[8.805,11.69]],"audio":"morning-affirmations.m4a","video":"videos/core_06_final.mp4","coreIndex":6,"clipDuration":11.69},{"title":"Radiating Love & Blessings","affirmation":"I am grateful to you for bestowing upon me the ability to radiate love and blessings to everyone I think about and/or interact with.","sourceTitle":"Gratitude Affirmations · Radiating Love & Blessings","start":121.992,"end":145.453,"phrases":["I am grateful to you","for bestowing upon me","the ability to radiate","love and blessings","to everyone I think about","and/or interact with."],"times":[[0,4.603],[4.603,10.007],[10.007,14.629],[14.629,16.338],[16.338,17.798],[17.798,22.91]],"audio":"morning-affirmations.m4a","video":"videos/core_07_final.mp4","coreIndex":7,"clipDuration":22.91},{"title":"Connected to the Divine","affirmation":"With your love and grace, I am aware that I am a pure, loving, calm, peaceful, powerful soul always connected to the divine.","sourceTitle":"Custom Affirmations · Connected to the Divine","video":null},{"title":"Surrounded by Loving Souls","affirmation":"I am grateful to you for surrounding me with very kind, caring, and loving souls.","sourceTitle":"Custom Affirmations · Surrounded by Loving Souls","video":null},{"title":"Inner Connection & Serenity","affirmation":"As I engage more with God loving people, I feel more connected with my inner self, and more aware of the serenity and divinity of those around me.","sourceTitle":"Custom Affirmations · Inner Connection & Serenity","video":null},{"title":"Love, Dignity & Respect","affirmation":"I am grateful to you for making me respond to everyone with love, dignity, and respect.","sourceTitle":"Custom Affirmations · Love, Dignity & Respect","video":null},{"title":"Healthy Relationships","affirmation":"I am grateful to you for making me physically and mentally healthy and all my relations are mutually loving and respectful.","sourceTitle":"Custom Affirmations · Healthy Relationships","video":null},{"title":"Radiating Love","affirmation":"I radiate love and blessings to everyone I think of or interact with.","sourceTitle":"Custom Affirmations · Radiating Love","video":null},{"title":"Recognising Virtues & Joy","affirmation":"I am grateful for your giving me the insight to recognise the virtues in those around me, and share with them how I think of them; I feel very joyful.","sourceTitle":"Custom Affirmations · Recognising Virtues & Joy","video":null},{"title":"Joy Through Connection","affirmation":"Connecting with people and learning something from each other also enhances my happiness.","sourceTitle":"Custom Affirmations · Joy Through Connection","video":null},{"title":"Healthy Body, Creative Mind","affirmation":"I am grateful to you for bestowing upon me the gift of a healthy resilient human body, a constructive creative loving mind.","sourceTitle":"Custom Affirmations · Healthy Body, Creative Mind","video":null},{"title":"Restful Sleep","affirmation":"I am grateful to you for bestowing upon me the gift of restful, rejuvenating sleep every night so that I can wake up well rested, calm, and vibrant every morning to enjoy the experiences of your magnificent creation.","sourceTitle":"Custom Affirmations · Restful Sleep","video":null}];
 (function(){'use strict';const $=id=>document.getElementById(id);function player(prefix){const video=$(prefix==='core'?'coreAllVideo':'journeyVideo'),play=$(prefix==='core'?'coreAllPlay':'journeyPlay'),stop=$(prefix==='core'?'coreAllStop':'journeyStop'),repeat=$(prefix==='core'?'coreAllRepeat':'journeyRepeat'),full=$(prefix==='core'?'coreFullScreen':'journeyFull'),silence=$(prefix==='core'?'coreSilence':'journeySilence'),volume=$(prefix==='core'?'coreVolume':'journeyVolume'),status=$(prefix==='core'?'coreStatus':'journeyStatus');
 let active=false,remaining=1,waiting=null;
@@ -1841,7 +1757,7 @@ const core=player('core');})();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261209pdfdocuments" defer></script>
 <script src="personalized-affirmations-library.js?v=20261209pdfdocuments" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261209pdfdocuments" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261209examplelibrary" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
@@ -1880,22 +1796,6 @@ const core=player('core');})();
    fields.text.focus({preventScroll:true});
    return true;
  }
- function forward(exampleText){
-   document.getElementById('personalCreateTab').click();
-   fillEditor({text:(exampleText||'').trim()});
- }
- root.querySelectorAll('#personalizedExamples .template-card').forEach(function(card){
-   const paragraph=card.querySelector('p');
-   if(!paragraph)return;
-   const example=paragraph.textContent.replace(/^For Self\s*/i,'').replace(/^[“”"']+|[“”"']+$/g,'').trim();
-   if(!example)return;
-   const button=document.createElement('button');
-   button.type='button';
-   button.className='pa-template-use';
-   button.textContent='Use as a starting point';
-   button.addEventListener('click',function(){forward(example);});
-   card.appendChild(button);
- });
  function restoreTransferredDraft(){
    if(!['#create','#personalize','#write'].includes(location.hash))return;
    try{
