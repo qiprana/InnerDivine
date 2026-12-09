@@ -150,3 +150,14 @@ body nav.site-nav .site-library-access .site-library-search{flex:0 1 112px!impor
 body nav.site-nav .site-library-access .site-library-control[aria-pressed=true]{background:#efe4ed!important;color:#51334f!important}
 @media(min-width:1250px){body nav.site-nav{flex-wrap:nowrap!important;gap:clamp(4px,.65vw,10px)!important;padding:10px 14px!important}body nav.site-nav>a.brand{min-width:0!important;margin-right:auto!important;flex-basis:auto!important}body nav.site-nav .brand strong{font-size:1.2rem}body nav.site-nav .brand small{font-size:.72rem}body nav.site-nav>a:not(.brand){font-size:.91rem!important;padding-inline:3px!important}}
 @media(max-width:1249px){body nav.site-nav>.site-library-access{border-left:0!important;flex:1 1 100%!important;flex-wrap:wrap!important;padding:3px 0!important}}
+
+/* Balanced navigation typography and icon proportions. */
+body nav.site-nav>a:not(.brand){font-size:.94rem!important;font-weight:400!important;line-height:1.3!important;min-height:42px;box-sizing:border-box;padding-block:8px!important}
+body nav.site-nav>a:not(.brand).active,body nav.site-nav>a:not(.brand)[aria-current="page"]{font-weight:600!important}
+body nav.site-nav .site-library-access .site-library-control:has(.library-control-label){font-size:.88rem!important;font-weight:400!important;min-height:42px!important;gap:5px!important;padding:6px 5px!important}
+body nav.site-nav .site-library-access .site-library-control svg{width:17px!important;height:17px!important;flex-shrink:0}
+body nav.site-nav .site-library-access .site-library-search input{font-size:.9rem!important;font-weight:400!important}
+body nav.site-nav .site-library-access .site-library-search input::placeholder{color:#806c7c;opacity:1}
+body nav.site-nav>.site-library-access{border-left-color:#e7dcd8!important}
+@media(min-width:1250px){body nav.site-nav{gap:clamp(5px,.7vw,12px)!important;padding-block:7px!important}body nav.site-nav .brand strong{font-size:1.2rem}body nav.site-nav .site-library-access .explore-list-actions{gap:5px!important}}
+@media(max-width:700px){body nav.site-nav>a:not(.brand),body nav.site-nav .site-library-access .site-library-control:has(.library-control-label){font-size:.9rem!important;min-height:44px!important}}
