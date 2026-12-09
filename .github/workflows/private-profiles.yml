@@ -1,0 +1,23 @@
+name: Private profiles browser regression
+on:
+  push:
+    branches: [private-profiles]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python -m http.server 8765 > /tmp/innerdivine-http.log 2>&1 &
+      - run: python tests/private-profiles-ci.py ${{ matrix.browser }}
