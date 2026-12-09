@@ -161,3 +161,6 @@ body nav.site-nav .site-library-access .site-library-search input::placeholder{c
 body nav.site-nav>.site-library-access{border-left-color:#e7dcd8!important}
 @media(min-width:1250px){body nav.site-nav{gap:clamp(5px,.7vw,12px)!important;padding-block:7px!important}body nav.site-nav .brand strong{font-size:1.2rem}body nav.site-nav .site-library-access .explore-list-actions{gap:5px!important}}
 @media(max-width:700px){body nav.site-nav>a:not(.brand),body nav.site-nav .site-library-access .site-library-control:has(.library-control-label){font-size:.9rem!important;min-height:44px!important}}
+
+/* Restore original desktop brand and menu proportions with the shorter Why label. */
+@media(min-width:1250px){body nav.site-nav{padding-block:13px!important;gap:clamp(5px,.65vw,11px)!important}body nav.site-nav .brand strong{font-size:1.42rem}body nav.site-nav .brand small{font-size:.82rem}body nav.site-nav>a:not(.brand){font-size:1rem!important}body nav.site-nav .site-library-access .site-library-control:has(.library-control-label){font-size:.94rem!important}body nav.site-nav .site-library-access .site-library-control svg{width:19px!important;height:19px!important}}
