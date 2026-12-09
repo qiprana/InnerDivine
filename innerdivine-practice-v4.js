@@ -5,11 +5,12 @@ const $=id=>document.getElementById(id);
 const STORE={journey:'innerDivine21DayJourneyV3',legacy:'innerDivine30DayJourneyV2',history:'innerDivineJourneyHistoryV1',log:'innerDivinePracticeLogV1',notes:'innerDivineNotesV1',favorites:'innerDivineFavoritesV1',personal:'innerdivine.personalizedAffirmations.v1'};
 const DAY_COUNT=21;
 const TOPICS=[
- {id:'universal',name:'Pillars of Inner Divine'},
- {id:'self',name:'Self-Affirmations'},
- {id:'around',name:'Divine Around Us'},
+ {id:'universal',name:'Core Affirmations',primary:true},
+ {id:'custom',name:'Custom Affirmations',primary:true},
+ {id:'self',name:'Self-Affirmations',primary:true},
+ {id:'personal',name:'My Affirmations',primary:true},
  {id:'all',name:'All Affirmations'},
- {id:'personal',name:'My Affirmations'},
+ {id:'around',name:'Divine Around Us'},
  {id:'sankalpa',name:'My Daily Sankalpa'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
  {id:'love',name:'Love & Relationships',test:/love|kind|relationship|friend|family|dignity|respect|compassion|care|heart/i},
@@ -31,7 +32,7 @@ pool.forEach(item=>{
  if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}
 });
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
-pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Pillars of Inner Divine · '+item.title;}else if(i<17){if([7,15,16].includes(i)){item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;}else{item.tags.unshift('around');item.sourceTitle='Divine Around Us · '+item.title;}}else{item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
+pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Core Affirmations · '+item.title;}else if(i<17){item.tags.unshift('custom');if(![7,15,16].includes(i))item.tags.push('around');item.sourceTitle='Custom Affirmations · '+item.title;}else{item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
 const byId=new Map(pool.map(item=>[item.id,item]));
 function safeGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(error){return fallback;}}
 function safeSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(error){alert('This browser could not save your changes. Check available storage or private browsing settings.');return false;}}
@@ -524,11 +525,13 @@ function renderCardTags(host,item){
 function topicFor(item){return item.tags&&item.tags.length?item.tags:TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);}
 function renderTopics(){
  const host=$('exploreTopics');host.replaceChildren();
+ const primary=$node('div','explore-primary-collections'),secondary=$node('div','explore-secondary-tags');
+ primary.setAttribute('role','group');primary.setAttribute('aria-label','Affirmation collections');secondary.setAttribute('role','group');secondary.setAttribute('aria-label','Affirmation tags');host.append(primary,secondary);
  TOPICS.forEach(topic=>{
   const button=$node('button','explore-topic',topic.name);button.type='button';button.dataset.topic=topic.id;
   button.setAttribute('aria-pressed',String(topic.id===selectedTopic));
   button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
-  host.append(button);
+  (topic.primary?primary:secondary).append(button);
  });
 }
 function closeLists(){
@@ -814,6 +817,7 @@ function decorateLibraryCards(){
   practiced.textContent=isPracticedOutsideJourney(item.id)?'✓ Practiced today':'✓ Mark Practiced';
  });
 }
+const collectionStyle=document.createElement('style');collectionStyle.textContent='#exploreTopics{display:flex;flex-direction:column;align-items:stretch;gap:10px}#exploreTopics .explore-primary-collections,#exploreTopics .explore-secondary-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}#exploreTopics .explore-primary-collections .explore-topic{background:#efe4ed;color:#62415c;border:1px solid #d5bdcf;font-weight:600;padding:12px 18px}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true]{background:#76536d;color:white;border-color:#76536d}#exploreTopics .explore-secondary-tags .explore-topic{font-size:.85rem;padding:6px 12px}';document.head.append(collectionStyle);
 const feature=$('universalFeature'),selfFeature=$('selfFeature'),reference=$('exploreReferenceLibrary');
 const gratitude=$('coreSection'),selfCollection=$('selfSection');
 if(gratitude){gratitude.hidden=false;feature.append(gratitude);}
