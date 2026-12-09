@@ -34,7 +34,7 @@ export function createVault(storage=localStorage){
  function lock(){generation++;current=null;}
  async function create(name,passphrase){
   name=String(name).trim();if(!name||name.length>80)throw Error('Enter a profile name of 1–80 characters.');
-  if(typeof passphrase!=='string'||passphrase.length<14)throw Error('Use a passphrase of at least 14 characters.');
+  if(typeof passphrase!=='string'||passphrase.length<10)throw Error('Use a passphrase of at least 10 characters.');
   lock();const epoch=generation;
   return serial(async()=>{const profile=id(),salt=bytes(16),key=await derive(passphrase,salt),r=await seal({version:1,id:profile,name,iterations:ITERATIONS,salt:b64(salt)},key,{});
    if(epoch!==generation)throw Error('Profile operation cancelled.');
