@@ -5,11 +5,12 @@ const $=id=>document.getElementById(id);
 const STORE={journey:'innerDivine21DayJourneyV3',legacy:'innerDivine30DayJourneyV2',history:'innerDivineJourneyHistoryV1',log:'innerDivinePracticeLogV1',notes:'innerDivineNotesV1',favorites:'innerDivineFavoritesV1',personal:'innerdivine.personalizedAffirmations.v1'};
 const DAY_COUNT=21;
 const TOPICS=[
- {id:'universal',name:'Pillars of Inner Divine'},
- {id:'self',name:'Self-Affirmations'},
- {id:'around',name:'Divine Around Us'},
+ {id:'universal',name:'Core Affirmations',primary:true},
+ {id:'custom',name:'Custom Affirmations',primary:true},
+ {id:'self',name:'Self-Affirmations',primary:true},
+ {id:'personal',name:'My Affirmations',primary:true},
  {id:'all',name:'All Affirmations'},
- {id:'personal',name:'My Affirmations'},
+ {id:'around',name:'Divine Around Us'},
  {id:'sankalpa',name:'My Daily Sankalpa'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
  {id:'love',name:'Love & Relationships',test:/love|kind|relationship|friend|family|dignity|respect|compassion|care|heart/i},
@@ -31,7 +32,7 @@ pool.forEach(item=>{
  if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}
 });
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
-pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Pillars of Inner Divine · '+item.title;}else if(i<17){if([7,15,16].includes(i)){item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;}else{item.tags.unshift('around');item.sourceTitle='Divine Around Us · '+item.title;}}else{item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
+pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Core Affirmations · '+item.title;}else if(i<17){item.tags.unshift('custom');if(![7,15,16].includes(i))item.tags.push('around');item.sourceTitle='Custom Affirmations · '+item.title;}else{item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
 const byId=new Map(pool.map(item=>[item.id,item]));
 function safeGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(error){return fallback;}}
 function safeSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(error){alert('This browser could not save your changes. Check available storage or private browsing settings.');return false;}}
@@ -164,6 +165,7 @@ function renderNotesPanel(host,item){
  const row=$node('div','reflection-editor-actions'),save=$node('button','reflection-save','Save reflection'),cancel=$node('button','reflection-cancel','Cancel edit'),feedback=$node('span','reflection-feedback');
  cancel.type='button';cancel.hidden=true;save.type='button';
  row.append(save,cancel,feedback);host.append(textarea,row);
+ const privacy=$node('p','reflection-subtitle','Saved in this browser, not in the cloud. Anyone using this browser profile may see it. ');const privacyLink=$node('a','','Data and Privacy');privacyLink.href='#backup';privacyLink.addEventListener('click',event=>{event.preventDefault();$('siteBackupOpen').click();});privacy.append(privacyLink);host.append(privacy);
  const entries=$node('div','reflection-list');host.append(entries);
  function redraw(){
   entries.replaceChildren();
@@ -186,10 +188,214 @@ function renderNotesPanel(host,item){
    const entry=notes.find(n=>n.id===editingId);if(entry){entry.text=value;entry.updatedAt=time;}
   }else notes.push({id:uid(),affirmationId:item.id,text:value,createdAt:time,updatedAt:time});
   if(!saveNotes())return;
-  editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='Saved privately on this device.';setTimeout(()=>{if(feedback.textContent==='Saved privately on this device.')feedback.textContent='';},4500);redraw();refreshAffirmationButtons();renderHistory();
+  editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='Saved in this browser.';setTimeout(()=>{if(feedback.textContent==='Saved in this browser.')feedback.textContent='';},4500);redraw();refreshAffirmationButtons();renderHistory();
  });
  cancel.addEventListener('click',()=>{editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='';});
  redraw();
+}
+const REFLECTION_PROMPTS={
+  "Divine Alignment": [
+    "What do I understand from this affirmation?",
+    "What does divine mean to me?",
+    "What does divine alignment mean to me?",
+    "What is my deeper purpose?"
+  ],
+  "An Instrument of Love": [
+    "What do I understand from this affirmation?",
+    "What does love mean to me?",
+    "What does it mean to me to be an instrument of love?",
+    "When do I feel loved?"
+  ],
+  "A Channel of Grace": [
+    "What do I understand from this affirmation?",
+    "What does grace mean to me?",
+    "When have I experienced grace in my life?",
+    "How might I share it with those around me?"
+  ],
+  "Healthy Body, Loving Mind": [
+    "What do I understand from this affirmation?",
+    "What does a healthy body and a loving mind mean to me?",
+    "What is my body asking me to notice today?",
+    "What would help me care for my body, mind and inner life today?"
+  ],
+  "Pure Thoughts, Sweet Words, Selfless Deeds": [
+    "What do I understand from this affirmation?",
+    "What do pure thoughts, sweet words and selfless deeds mean to me in everyday life?",
+    "What am I telling myself today, and how does it affect the way I live?",
+    "Which quality would I like to bring into my choices tomorrow?"
+  ],
+  "Love, Dignity & Respect": [
+    "What do I understand from this affirmation?",
+    "What does love mean to me?",
+    "What do dignity and respect mean to me?",
+    "When did I feel truly heard or connected with someone today?"
+  ],
+  "Radiating Love & Blessings": [
+    "What do I understand from this affirmation?",
+    "What does a blessing mean to me?",
+    "What does it mean to radiate love and blessings through my thoughts and interactions?",
+    "How can I share a little of the joy I experienced with someone else?"
+  ],
+  "Connected to the Divine": [
+    "What do I understand from this affirmation?",
+    "What does divine mean to me?",
+    "What does being connected to the divine mean to me?",
+    "When did I recognize something sacred or meaningful within myself today?"
+  ],
+  "Surrounded by Loving Souls": [
+    "What do I understand from this affirmation?",
+    "What does a loving soul mean to me?",
+    "Who makes me feel loved?",
+    "What have I received today that I may have overlooked?"
+  ],
+  "Inner Connection & Serenity": [
+    "What do I understand from this affirmation?",
+    "What does serenity mean to me?",
+    "What does being connected to myself mean to me?",
+    "What helps me feel connected with my inner self and recognize serenity in others?"
+  ],
+  "Healthy Relationships": [
+    "What do I understand from this affirmation?",
+    "What does a healthy relationship mean to me?",
+    "When did I feel truly heard or connected with someone today?",
+    "What boundary would help me care for myself and others with respect?"
+  ],
+  "Radiating Love": [
+    "What do I understand from this affirmation?",
+    "What does love mean to me?",
+    "What does it mean to radiate love?",
+    "How can I share a little of the joy I experienced with someone else?"
+  ],
+  "Recognising Virtues & Joy": [
+    "What do I understand from this affirmation?",
+    "What does joy mean to me?",
+    "What virtues do I appreciate in others?",
+    "What small moment brought me joy or appreciation today?"
+  ],
+  "Joy Through Connection": [
+    "What do I understand from this affirmation?",
+    "What does joy mean to me?",
+    "What does connection mean to me?",
+    "What do I discover about joy when I connect with and learn from other people?"
+  ],
+  "Healthy Body, Creative Mind": [
+    "What do I understand from this affirmation?",
+    "What does creativity mean to me?",
+    "What is my body asking me to notice today?",
+    "What gives me a sense of renewal, and how can I make space for it?"
+  ],
+  "Restful Sleep": [
+    "What do I understand from this affirmation?",
+    "What does rest mean to me?",
+    "What helps me feel rested?",
+    "What am I carrying that I can gently set aside for now?"
+  ],
+  "The Divine Within": [
+    "What do I understand from this affirmation?",
+    "What does divine mean to me?",
+    "What do I understand by Inner Divine?",
+    "Who am I when I set aside all my titles, roles, and responsibilities?"
+  ],
+  "Love and Self-Acceptance": [
+    "What do I understand from this affirmation?",
+    "What does self-acceptance mean to me?",
+    "Am I extending to myself the same compassion that I offer others?",
+    "What can I acknowledge as it is, even if I wish it were different?"
+  ],
+  "Honoring My Journey": [
+    "What do I understand from this affirmation?",
+    "What does honoring my journey mean to me?",
+    "What did today teach me about myself?",
+    "Can I experience fulfillment without constantly accomplishing something?"
+  ],
+  "Honoring Inner Silence": [
+    "What do I understand from this affirmation?",
+    "What does inner silence mean to me?",
+    "What do I notice about myself when I have a moment of quiet?",
+    "What helps me return to the present when my mind feels busy?"
+  ],
+  "Honoring My Dharma": [
+    "What do I understand from this affirmation?",
+    "What does dharma mean to me?",
+    "Where do my choices reflect what truly matters to me?",
+    "Am I living from my inner truth or from the expectations of others?"
+  ],
+  "Honoring My Boundaries": [
+    "What do I understand from this affirmation?",
+    "What does a boundary mean to me?",
+    "What boundary would help me care for myself and others with respect?",
+    "What feeling or thought needs my attention today?"
+  ],
+  "Inner Wisdom": [
+    "What do I understand from this affirmation?",
+    "What does inner wisdom mean to me?",
+    "What does my soul need that my busy mind has been overlooking?",
+    "What do I notice about myself when I have a moment of quiet?"
+  ],
+  "Honoring My Evolution": [
+    "What do I understand from this affirmation?",
+    "What does personal growth mean to me?",
+    "What did a challenge teach me about myself?",
+    "What awareness would I like to carry into tomorrow?"
+  ],
+  "Honoring My Existence": [
+    "What do I understand from this affirmation?",
+    "What does honoring my existence mean to me?",
+    "Who am I when I set aside all my titles, roles, and responsibilities?",
+    "Can I experience fulfillment without constantly accomplishing something?"
+  ],
+  "The Divine in All Beings": [
+    "What do I understand from this affirmation?",
+    "What does divine mean to me?",
+    "Where did I notice beauty, kindness or interconnectedness in the world around me?",
+    "How can my thoughts, words and actions express the connection I feel with life?"
+  ],
+  "Purpose and Selfless Service": [
+    "What do I understand from this affirmation?",
+    "What does selfless service mean to me?",
+    "What is meaningful to you?",
+    "What small action would bring me closer to the way I wish to live?"
+  ],
+  "Honoring My Life Journey": [
+    "What do I understand from this affirmation?",
+    "What does my life journey mean to me?",
+    "What did a challenge teach me about myself?",
+    "Am I living from my inner truth or from the expectations of others?"
+  ],
+  "Honoring the Divine Within": [
+    "What do I understand from this affirmation?",
+    "What do I understand by Inner Divine?",
+    "What does divine mean to me?",
+    "When did I recognize something sacred or meaningful within myself today?"
+  ],
+  "Honoring the Healer Within": [
+    "What do I understand from this affirmation?",
+    "What does healing mean to me?",
+    "What is my body asking me to notice today?",
+    "What would help me care for my body, mind and inner life today?"
+  ],
+  "Honoring My Imperfections": [
+    "What do I understand from this affirmation?",
+    "What does accepting my imperfections mean to me?",
+    "Am I extending to myself the same compassion that I offer others?",
+    "What can I acknowledge as it is, even if I wish it were different?"
+  ],
+  "Wisdom of My Soul": [
+    "What do I understand from this affirmation?",
+    "What does soul mean to me?",
+    "What does my soul need that my busy mind has been overlooking?",
+    "Am I living from my inner truth or from the expectations of others?"
+  ]
+};
+function renderReflectionPrompts(host,item){
+ if(!host||!item)return;
+ host.replaceChildren();
+ host.append($node('strong','','Pause and reflect'));
+ const themePrompts={purpose:'What does purpose mean to me?',love:'What does love mean to me?',wellbeing:'What is my body asking me to notice today?',peace:'What does peace mean to me?',gratitude:'What does gratitude mean to me?',strength:'What does inner strength mean to me?'};
+ const prompts=REFLECTION_PROMPTS[item.title]||["What do I understand from this affirmation?",...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id]),'What feeling or thought needs my attention today?','What small action would bring me closer to the way I wish to live?'];
+ const list=$node('ul','affirmation-reflection-prompts');prompts.forEach(q=>list.append($node('li','',q)));host.append(list);
+ host.append($node('p','reflection-subtitle','Take a moment to consider these questions. Write your thoughts if you wish.'));
+ const editor=$node('div','affirmation-reflection-editor');host.append(editor);renderNotesPanel(editor,item);
 }
 function matchingMeaning(item){return null;}
 function refreshAffirmationButtons(){
@@ -199,7 +405,7 @@ function refreshAffirmationButtons(){
   if(!item)return;
   const b=$(prefix+'Favorite'),n=$(prefix+'Reflect');
   if(b){const on=favoriteIn(item.id,'default');b.textContent=(on?'♥':'♡')+' Favorite';b.setAttribute('aria-pressed',String(on));}
-  if(n)n.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');
+  if(n)n.textContent='Reflect';
  });
 }
 function openFavoritePanel(prefix,item){
@@ -210,7 +416,7 @@ function openFavoritePanel(prefix,item){
 function openNotes(prefix,item){
  const panel=$(prefix+'NotesPanel');if(!panel||!item)return;
  const opening=panel.hidden;
- if(opening){panel.hidden=false;renderNotesPanel(panel,item);}else panel.hidden=true;
+ if(opening){panel.hidden=false;renderReflectionPrompts(panel,item);}else panel.hidden=true;
 }
 function bindAffirmationActions(prefix,getCurrent){
  $(prefix+'Favorite').addEventListener('click',()=>{const item=getCurrent();if(item)toggleFavorite(item.id,'default');});
@@ -406,15 +612,15 @@ function renderJourneyCollection(){
  journey.sequence.forEach((index,i)=>{
   const item=pool[index],day=i+1;if(!item)return;
   const card=$node('article','trial-affirmation-card document-boundary'),om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Journal'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
-  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','primary-practice-action');
+  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
+  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','primary-practice-action');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
-  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));note.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');done.textContent=journey.completed[day]?'✓ Practiced · Undo':'✓ Mark Practiced';done.setAttribute('aria-pressed',String(Boolean(journey.completed[day])));};
+  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));note.textContent='Reflect';done.textContent=journey.completed[day]?'✓ Day complete · Practice again':practiceLabel(item.id);done.setAttribute('aria-pressed',String(Boolean(journey.completed[day])));};
   refresh();
   fav.addEventListener('click',()=>{toggleFavorite(item.id,'default');refresh();});
   list.addEventListener('click',()=>{lists.hidden=!lists.hidden;if(!lists.hidden)renderFavoriteListPicker(lists,item);});
-  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderNotesPanel(notesBox,item);});
+  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderReflectionPrompts(notesBox,item);});
   notesBox.addEventListener('click',()=>queueMicrotask(refresh));
   done.addEventListener('click',()=>{selectedDay=day;$('journeyComplete').click();});
   actions.append(fav,list,note,done);card.append(actions,lists,notesBox);host.append(card);
@@ -430,7 +636,7 @@ function renderJourney(){
  renderCardTags($('journeyCardTags'),item);
  $('journeyDayTitle').textContent=item.title;
  renderAffirmationWords($('journeyWords'),item);
- $('journeyComplete').textContent=journey.completed[selectedDay]?'✓ Practiced · Undo':'✓ Mark Practiced';
+ $('journeyComplete').textContent=journey.completed[selectedDay]?'✓ Day complete · Practice again':practiceLabel(item.id);
  $('journeyComplete').setAttribute('aria-pressed',String(Boolean(journey.completed[selectedDay])));
  $('journeyNext').disabled=selectedDay===DAY_COUNT;
  $('journeyPrevious').disabled=selectedDay===1;
@@ -458,7 +664,8 @@ function renderHistory(){
  parent.replaceChildren();
  const log=practiceLog.slice().sort((a,b)=>String(b.recordedAt).localeCompare(String(a.recordedAt)));
  const summary=$node('div','history-summary');
- summary.append($node('span','',''+log.length+' practices'),$node('span','',new Set(log.map(x=>x.date)).size+' active days'),$node('span','',notes.length+' saved reflections'));
+ const heading=$('practiceHistory')?.querySelector('summary');if(heading)heading.firstChild.textContent='Practice History ('+log.length+') ';
+ summary.append($node('span','',''+log.length+' practices'),$node('span','',new Set(log.map(x=>x.date)).size+' active days'));
  parent.append(summary);
  if(!log.length){parent.append($node('p','history-empty','Your completed practices will appear here.'));return;}
  let date=null,group;
@@ -466,13 +673,15 @@ function renderHistory(){
   if(entry.date!==date){date=entry.date;group=$node('div','history-date-group');group.append($node('h3','history-date-heading',formatDate(date)));parent.append(group);}
   const item=getItem(entry.affirmationId),row=$node('button','history-row'),copy=$node('div','history-description');
   row.type='button';
-  copy.append($node('strong','',item?.title||entry.title||'Affirmation'),$node('span','',entry.day?'Journey · Day '+entry.day:'Explore'));
+  const timestamp=new Date(entry.recordedAt);const time=Number.isNaN(timestamp.getTime())?'':timestamp.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  const collection=item?.personal?'My Affirmations':TOPICS.find(t=>t.primary&&topicFor(item||{title:'',affirmation:''}).includes(t.id))?.name||'Explore';
+  copy.append($node('strong','',item?.title||entry.title||'Affirmation'),$node('span','',(entry.day?'Journey · Day '+entry.day:collection)+(time?' · '+time:'')));
   const count=countNotes(entry.affirmationId);
-  row.append($node('span','history-check','✓'),copy,$node('span','history-notes',count?count+' reflection'+(count===1?'':'s'):''),$node('span','history-chevron','›'));
+  row.append($node('span','history-check','✓'),copy,$node('span','history-notes',''),$node('span','history-chevron','›'));
   row.addEventListener('click',()=>{
    const index=journey.sequence.findIndex(i=>pool[i]?.id===entry.affirmationId);
-   if(index>=0){selectedDay=index+1;journeyView='panel';renderJourney();$('journeyReader').scrollIntoView({behavior:'smooth',block:'start'});}
-   else if(item){selectedExploreId=item.id;selectedTopic='all';favoriteFilter='all';search='';$('exploreSearch').value='';exploreView='panel';document.querySelectorAll('#exploreViewSelector button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view==='panel')));renderTopics();switchView('explore',true,true);}
+   if(entry.day&&index>=0){selectedDay=index+1;journeyView='panel';switchView('journey',true,false);renderJourney();scrollToVisibleSection($('journeyReader'),true);}
+   else if(item){selectedExploreId=item.id;selectedTopic=item.personal?'personal':'all';favoriteFilter='all';search='';$('exploreSearch').value='';exploreView='panel';document.querySelectorAll('#exploreViewSelector button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view==='panel')));renderTopics();switchView('explore',true,true);}
   });
   group.append(row);
  });
@@ -480,16 +689,10 @@ function renderHistory(){
 $('journeySidebarToggle').addEventListener('click',()=>{const open=$('journeySidebar').classList.toggle('is-open');$('journeySidebarToggle').setAttribute('aria-expanded',String(open));});
 $('journeyComplete').addEventListener('click',()=>{
  const item=pool[journey.sequence[selectedDay-1]];
- if(journey.completed[selectedDay]){
-  const date=journey.completed[selectedDay];delete journey.completed[selectedDay];
-  const index=practiceLog.findIndex(x=>x.affirmationId===item.id&&x.day===selectedDay&&x.date===date);
-  if(index>=0)practiceLog.splice(index,1);
- }else{
-  const now=new Date(),date=dateKey(now);
-  journey.completed[selectedDay]=date;
-  practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:selectedDay,date,recordedAt:now.toISOString()});
- }
- saveLog();renderJourney();
+ const now=new Date(),date=dateKey(now);
+ if(!journey.completed[selectedDay])journey.completed[selectedDay]=date;
+ practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:selectedDay,date,recordedAt:now.toISOString()});
+ saveLog();renderJourney();refreshPracticeIndicators();
 });
 $('journeyNext').addEventListener('click',()=>{if(selectedDay<DAY_COUNT){selectedDay++;renderJourney();}});
 $('journeyPrevious').addEventListener('click',()=>{if(selectedDay>1){selectedDay--;renderJourney();}});
@@ -524,11 +727,14 @@ function renderCardTags(host,item){
 function topicFor(item){return item.tags&&item.tags.length?item.tags:TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);}
 function renderTopics(){
  const host=$('exploreTopics');host.replaceChildren();
+ const primary=$node('div','explore-primary-collections'),secondary=$node('div','explore-secondary-tags');
+ primary.setAttribute('role','group');primary.setAttribute('aria-label','Affirmation collections');secondary.setAttribute('role','group');secondary.setAttribute('aria-label','Affirmation tags');host.append(primary,secondary);
  TOPICS.forEach(topic=>{
   const button=$node('button','explore-topic',topic.name);button.type='button';button.dataset.topic=topic.id;
-  button.setAttribute('aria-pressed',String(topic.id===selectedTopic));
+  if(topic.primary){const mark=$node('span','collection-mark',({universal:'✧',custom:'✿',self:'♡',personal:'◇'})[topic.id]);mark.setAttribute('aria-hidden','true');button.prepend(mark);}
+  button.setAttribute('aria-pressed',String(topic.id===selectedTopic&&favoriteFilter==='all'));
   button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
-  host.append(button);
+  (topic.primary?primary:secondary).append(button);
  });
 }
 function closeLists(){
@@ -539,7 +745,7 @@ function closeLists(){
 }
 function selectFavoriteFilter(id){
  favoriteFilter=id;selectedTopic='all';search='';$('exploreSearch').value='';
- renderTopics();switchView('explore',true,false);closeLists();
+ renderTopics();switchView('explore',true,false);closeLists();requestAnimationFrame(()=>scrollToVisibleSection($('exploreCurrentFilter').hidden?$('exploreTopics'):$('exploreCurrentFilter'),true));
 }
 function renderFavoriteFilters(){
  const button=$('exploreFavoritesButton'),options=$('exploreListsChoices'),listButton=$('exploreListsButton');
@@ -618,10 +824,13 @@ function filteredItems(){
  let items=selectedTopic==='personal'?personal:[...pool,...(search||favoriteFilter!=='all'?personal:[])];
  if(favoriteFilter==='any')items=items.filter(x=>favoriteCount(x.id)>0);
  else if(favoriteFilter!=='all')items=items.filter(x=>favoriteIn(x.id,favoriteFilter));
- const q=search.toLocaleLowerCase();
- return items.filter(item=>!item.sourceUnverified).filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||[item.title,item.affirmation].some(value=>String(value||'').toLocaleLowerCase().includes(q))));
+ const normalize=value=>String(value||'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const q=normalize(search);
+ const searchable=item=>[item.title,item.affirmation,item.sourceTitle,...TOPICS.filter(t=>(item.personal&&t.id==='personal')||topicFor(item).includes(t.id)||t.id==='all').map(t=>t.name)].map(normalize).join(' ');
+ return items.filter(item=>!item.sourceUnverified).filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||q.split(/\s+/).every(term=>searchable(item).includes(term))));
 }
 function renderExploreList(){
+ const filterStatus=$('exploreCurrentFilter');if(filterStatus){filterStatus.replaceChildren();const named=favorites.lists.find(list=>list.id===favoriteFilter);const label=favoriteFilter==='any'?'Favorites':named?'My List: '+named.name:'';filterStatus.hidden=!label;if(label){filterStatus.append($node('span','',label));}}
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
  $('universalFeature').hidden=!gratitudeFeatured;
  const continueExploring=document.querySelector('#exploreSection > .core-afterword');if(continueExploring)continueExploring.hidden=!gratitudeFeatured;
@@ -643,8 +852,8 @@ function renderExploreList(){
  items.forEach(item=>{
   const b=$node('button','explore-result'),top=$node('div','explore-result-top');
   b.type='button';b.dataset.affirmationId=item.id;b.setAttribute('aria-current',String(item.id===selectedExploreId));
-  top.append($node('span','explore-result-name',item.title),$node('span','explore-result-heart',favoriteCount(item.id)?'♥':''));
-  b.append(top);
+  const indicators=$node('span','explore-result-indicators');const check=$node('span','explore-result-practiced');indicators.append($node('span','explore-result-heart',favoriteCount(item.id)?'♥':''),check);top.append($node('span','explore-result-name',item.title),indicators);
+  b.append(top);updatePracticeIndicator(b,item.id);
   b.addEventListener('click',()=>{selectedExploreId=item.id;renderExploreList();renderExploreReader();if(innerWidth<770)$('exploreReader').scrollIntoView({behavior:'smooth',block:'start'});});
   list.append(b);
  });
@@ -657,16 +866,16 @@ function renderTrialCards(items){
  items.forEach(item=>{
   const card=$node('article','trial-affirmation-card document-boundary');
   const om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Journal'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
+  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
   if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
-  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','','✓ Mark Practiced');
+  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','','✓ Mark Practiced');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
-  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));const practiced=isPracticedOutsideJourney(item.id);done.textContent=practiced?'✓ Practiced today':'✓ Mark Practiced';done.setAttribute('aria-pressed',String(practiced));};
+  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));const practiced=isPracticedOutsideJourney(item.id);done.textContent=practiceLabel(item.id);done.setAttribute('aria-pressed',String(practiced));};
   refresh();
   fav.addEventListener('click',()=>toggleFavorite(item.id,'default'));
   list.addEventListener('click',()=>{lists.hidden=!lists.hidden;if(!lists.hidden)renderFavoriteListPicker(lists,item);});
-  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderNotesPanel(notesBox,item);});
+  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderReflectionPrompts(notesBox,item);});
   done.addEventListener('click',()=>{markPracticeOutsideJourney(item);refresh();});
   actions.append(fav,list,note,done);card.append(actions,lists,notesBox);host.append(card);
  });
@@ -682,7 +891,7 @@ function renderExploreReader(){
  renderAffirmationWords($('exploreWords'),item);
  renderCardTags($('exploreSource'),item);
  const completed=isPracticedOutsideJourney(item.id);
- $('exploreComplete').textContent=completed?'✓ Practiced today · Undo':'✓ Mark Practiced';
+ $('exploreComplete').textContent=practiceLabel(item.id);
  $('exploreComplete').setAttribute('aria-pressed',String(completed));
  const explanation=$('exploreMeaning');explanation.replaceChildren();
  if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;explanation.append(meaning);}}
@@ -690,19 +899,20 @@ function renderExploreReader(){
  $('exploreFavoritePanel').hidden=true;$('exploreNotesPanel').hidden=true;
  refreshAffirmationButtons();
 }
-$('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(mode!=='explore'||(search&&selectedTopic!=='personal')){selectedTopic='all';favoriteFilter='all';renderTopics();}if(mode!=='explore')switchView('explore',true,false);else renderExploreList();});
+$('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(mode!=='explore'||search){selectedTopic='all';favoriteFilter='all';renderTopics();}if(mode!=='explore')switchView('explore',true,false);else renderExploreList();});
 
 
 bindAffirmationActions('explore',()=>getItem(selectedExploreId));
-function isPracticedOutsideJourney(id){return practiceLog.some(x=>x.affirmationId===id&&!x.day&&x.date===dateKey(new Date()));}
+function updatePracticeIndicator(row,id){const count=practiceCountToday(id),check=row.querySelector('.explore-result-practiced');if(!check)return;check.textContent=count?'✓':'';check.hidden=!count;check.title=count?'Practiced today ('+count+')':'';check.setAttribute('aria-label',count?'Practiced today '+count+' times':'');row.setAttribute('aria-label',(getItem(id)?.title||'Affirmation')+(count?', practiced today '+count+' times':''));}
+function refreshPracticeIndicators(){document.querySelectorAll('#exploreResults [data-affirmation-id]').forEach(row=>updatePracticeIndicator(row,row.dataset.affirmationId));}
+function practiceCountToday(id){return practiceLog.filter(x=>x.affirmationId===id&&x.date===dateKey(new Date())).length;}
+function isPracticedOutsideJourney(id){return practiceCountToday(id)>0;}
+function practiceLabel(id){const count=practiceCountToday(id);return count?'✓ Practiced today ('+count+') · Practice again':'✓ Mark Practiced';}
 function markPracticeOutsideJourney(item){
  if(!item)return;
  const date=dateKey(new Date());
- if(isPracticedOutsideJourney(item.id)){
-  const index=practiceLog.findIndex(x=>x.affirmationId===item.id&&!x.day&&x.date===date);
-  if(index>=0)practiceLog.splice(index,1);
- }else practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:null,date,recordedAt:new Date().toISOString()});
- saveLog();renderHistory();renderExploreReader();decoratePersonalItems();decorateLibraryCards();
+ practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:null,date,recordedAt:new Date().toISOString()});
+ saveLog();refreshPracticeIndicators();renderHistory();if(exploreView==='panel')renderExploreReader();decoratePersonalItems();decorateLibraryCards();
 }
 $('exploreComplete').addEventListener('click',()=>markPracticeOutsideJourney(getItem(selectedExploreId)));
 function decoratePersonalItems(){
@@ -719,16 +929,16 @@ function decoratePersonalItems(){
     let area=article.querySelector('.personal-notes-area');
     if(!area){area=$node('div','personal-notes-area');article.append(area);}
     const opening=area.hidden||!area.children.length;
-    area.hidden=!opening;if(opening)renderNotesPanel(area,item);
+    area.hidden=!opening;if(opening)renderReflectionPrompts(area,item);
    });
   }
   fav.textContent=(favoriteIn(id,'default')?'♥':'♡')+' Favorite';
   fav.setAttribute('aria-pressed',String(favoriteIn(id,'default')));
-  reflect.textContent='✎ Reflect'+(countNotes(id)?' ('+countNotes(id)+')':'');
+  reflect.textContent='Reflect';
   let practiced=actions.querySelector('[data-personal-practiced]');
   if(!practiced){practiced=$node('button');practiced.type='button';practiced.dataset.personalPracticed='1';actions.append(practiced);
    practiced.addEventListener('click',()=>markPracticeOutsideJourney(getItem(id)));}
-  practiced.textContent=isPracticedOutsideJourney(id)?'✓ Practiced today':'✓ Mark Practiced';
+  practiced.textContent=practiceLabel(id);
  });
 }
 const personalList=document.querySelector('[data-pa-items]');
@@ -770,6 +980,7 @@ function switchView(name,updateHash=true,scroll=false){
  if(requested==='favorites'||requested==='lists'||requested==='search'){selectedTopic='all';favoriteFilter=requested==='favorites'?'any':'all';search=new URLSearchParams(location.search).get('q')||'';$('exploreSearch').value=search;renderTopics();}
  if(mode==='explore'){renderFavoriteFilters();renderExploreList();if(requested==='lists'){$('exploreListsPanel').hidden=false;$('exploreListsButton').setAttribute('aria-expanded','true');}if(requested==='search')$('exploreSearch').focus({preventScroll:true});}
  if(mode==='create')decoratePersonalItems();
+ const historyPanel=$('practiceHistory');const historyHost=mode==='create'?$('personalWorkspace'):$(mode+'Section');if(historyPanel&&historyHost)historyHost.append(historyPanel);renderHistory();
  const toSaved=['my','saved','savedAffirmations','saved-affirmations'].includes(requested);
  const content=toSaved?$('savedAffirmations'):(mode==='create'?$('createSection'):$(mode+'Section'));
  if(updateHash){
@@ -797,23 +1008,24 @@ function decorateLibraryCards(){
   let buttons=card.querySelector('.innerdivine-card-actions');
   if(!buttons){
    buttons=$node('div','innerdivine-card-actions');
-   const fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),practiced=$node('button','','✓ Mark Practiced');
+   const fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),practiced=$node('button','','✓ Mark Practiced');
    [fav,list,note,practiced].forEach(b=>b.type='button');
    fav.dataset.cardFav='1';note.dataset.cardNote='1';practiced.dataset.cardPracticed='1';
    const listBox=$node('div','favorite-editor'),noteBox=$node('div','reflection-panel');listBox.hidden=true;noteBox.hidden=true;
    fav.addEventListener('click',()=>toggleFavorite(item.id,'default'));
    list.addEventListener('click',()=>{listBox.hidden=!listBox.hidden;if(!listBox.hidden)renderFavoriteListPicker(listBox,item);});
-   note.addEventListener('click',()=>{noteBox.hidden=!noteBox.hidden;if(!noteBox.hidden)renderNotesPanel(noteBox,item);});
+   note.addEventListener('click',()=>{noteBox.hidden=!noteBox.hidden;if(!noteBox.hidden)renderReflectionPrompts(noteBox,item);});
    practiced.addEventListener('click',()=>markPracticeOutsideJourney(item));
    buttons.append(fav,list,note,practiced,listBox,noteBox);
    card.append(buttons);
   }
   const fav=buttons.querySelector('[data-card-fav]'),note=buttons.querySelector('[data-card-note]'),practiced=buttons.querySelector('[data-card-practiced]');
   fav.textContent=(favoriteIn(item.id,'default')?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(favoriteIn(item.id,'default')));
-  note.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');
-  practiced.textContent=isPracticedOutsideJourney(item.id)?'✓ Practiced today':'✓ Mark Practiced';
+  note.textContent='Reflect';
+  practiced.textContent=practiceLabel(item.id);
  });
 }
+const collectionStyle=document.createElement('style');collectionStyle.textContent='#exploreTopics{display:flex;flex-direction:column;align-items:stretch;gap:10px}#exploreTopics .explore-primary-collections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,880px);margin:0 auto}#exploreTopics .explore-secondary-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;border-top:1px solid #e6d8d4;padding-top:8px}#exploreTopics .explore-primary-collections .explore-topic{display:flex;align-items:center;justify-content:center;gap:7px;background:#f5eaf1;color:#62415c;border:1px solid #d5bdcf;border-radius:8px;font-weight:600;padding:9px 8px;min-height:42px;margin:0;white-space:normal;line-height:1.25}#exploreTopics .collection-mark{color:#a17c39;font-size:1.15em;line-height:1}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true] .collection-mark{color:#f6dfaa}@media(max-width:650px){#exploreTopics .explore-primary-collections{grid-template-columns:repeat(2,minmax(0,1fr))}}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true]{background:#76536d;color:white;border-color:#76536d}#exploreTopics .explore-secondary-tags .explore-topic{font-size:.85rem;padding:6px 12px}';document.head.append(collectionStyle);
 const feature=$('universalFeature'),selfFeature=$('selfFeature'),reference=$('exploreReferenceLibrary');
 const gratitude=$('coreSection'),selfCollection=$('selfSection');
 if(gratitude){gratitude.hidden=false;feature.append(gratitude);}
