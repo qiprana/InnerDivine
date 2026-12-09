@@ -554,7 +554,7 @@ function renderTopics(){
  TOPICS.forEach(topic=>{
   const button=$node('button','explore-topic',topic.name);button.type='button';button.dataset.topic=topic.id;
   if(topic.primary){const mark=$node('span','collection-mark',({universal:'✧',custom:'✿',self:'♡',personal:'◇'})[topic.id]);mark.setAttribute('aria-hidden','true');button.prepend(mark);}
-  button.setAttribute('aria-pressed',String(topic.id===selectedTopic));
+  button.setAttribute('aria-pressed',String(topic.id===selectedTopic&&favoriteFilter==='all'));
   button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
   (topic.primary?primary:secondary).append(button);
  });
@@ -567,7 +567,7 @@ function closeLists(){
 }
 function selectFavoriteFilter(id){
  favoriteFilter=id;selectedTopic='all';search='';$('exploreSearch').value='';
- renderTopics();switchView('explore',true,false);closeLists();
+ renderTopics();switchView('explore',true,false);closeLists();requestAnimationFrame(()=>scrollToVisibleSection($('exploreCurrentFilter').hidden?$('exploreTopics'):$('exploreCurrentFilter'),true));
 }
 function renderFavoriteFilters(){
  const button=$('exploreFavoritesButton'),options=$('exploreListsChoices'),listButton=$('exploreListsButton');
@@ -652,6 +652,7 @@ function filteredItems(){
  return items.filter(item=>!item.sourceUnverified).filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||q.split(/\s+/).every(term=>searchable(item).includes(term))));
 }
 function renderExploreList(){
+ const filterStatus=$('exploreCurrentFilter');if(filterStatus){filterStatus.replaceChildren();const named=favorites.lists.find(list=>list.id===favoriteFilter);const label=favoriteFilter==='any'?'Favorites':named?'My List: '+named.name:'';filterStatus.hidden=!label;if(label){filterStatus.append($node('span','','Viewing: '+label));const clear=$node('button','','Show all affirmations');clear.type='button';clear.addEventListener('click',()=>selectFavoriteFilter('all'));filterStatus.append(clear);}}
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
  $('universalFeature').hidden=!gratitudeFeatured;
  const continueExploring=document.querySelector('#exploreSection > .core-afterword');if(continueExploring)continueExploring.hidden=!gratitudeFeatured;
