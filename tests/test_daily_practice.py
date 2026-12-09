@@ -165,7 +165,14 @@ class DailyPractice(unittest.TestCase):
         self.open("#write")
         expect(self.page.locator("#personalWorkspace #practiceHistory")).to_be_visible()
         self.page.locator("#practiceHistory summary").click()
-        expect(self.page.locator("#practiceHistoryList .history-row")).to_have_count(4)
+        expect(self.page.locator("#practiceHistoryList .history-row")).to_have_count(2)
+        repeats = self.page.locator("#practiceHistoryList .history-repeat").all_text_contents()
+        self.assertEqual(["× 2", "× 2"], repeats)
+        self.page.locator("#practiceHistoryList .history-clear").click()
+        self.assertEqual([], self.stored("innerDivinePracticeLogV1"))
+        self.assertEqual(1, len(self.stored(JOURNEY)["completed"]), "Clearing history must retain journey progress")
+        self.page.reload(wait_until="domcontentloaded")
+        self.assertEqual([], self.stored("innerDivinePracticeLogV1"), "Cleared history must remain cleared after reload")
 
     def test_03_completion_persistence_and_reshuffle(self):
         self.open()
