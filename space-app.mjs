@@ -1,19 +1,20 @@
 import {createSpaceFramework} from './space-framework.mjs';
+import {config} from './space-config.mjs';
 const $=id=>document.getElementById(id),dialog=$('spaceDialog');
-const allowed=new Set(['index.html','affirmations.html','reflections.html','why-affirmations.html','about.html','acknowledgements.html','custom-affirmations.html','meditations.html','blogs.html','journey.html']);
+const allowed=new Set(config.routes);
 const base=new URL('./',location.href);
-function route(value){try{const u=new URL(value||'index.html',base);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||!allowed.has(u.pathname.slice(base.pathname.length)))return 'index.html';return u.pathname.slice(base.pathname.length)+u.search+u.hash;}catch{return 'index.html';}}
-let current=route(new URLSearchParams(location.search).get('view')),frame=null,resume=null,chosen=null,busy=false,opener=null,noticeTimer=null;
+function route(value){try{const u=new URL(value||config.defaultRoute,base);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||!allowed.has(u.pathname.slice(base.pathname.length)))return config.defaultRoute;return u.pathname.slice(base.pathname.length)+u.search+u.hash;}catch{return config.defaultRoute;}}
+let current=route(new URLSearchParams(location.search).get('view')),frame=null,resume=null,chosen=null,busy=false,opener=null,noticeTimer=null,leaving=false;
 function notice(message){$('notice').textContent=message;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,6000);}
 function status(message=''){$('spaceStatus').textContent=message;$('spaceStatus').hidden=!message;}
 function syncRoute(){try{current=route(frame.contentWindow.location.href);const u=new URL(location.href);u.searchParams.set('view',current);u.searchParams.delete('space');history.replaceState(null,'',u);document.title=frame.contentDocument.title||'Inner Divine';}catch{}}
-function mount(view=current){current=route(view);const next=document.createElement('iframe');next.title='Inner Divine practice';next.src=current;frame=next;$('app').replaceChildren(next);next.addEventListener('load',()=>{if(frame!==next)return;syncRoute();try{next.contentWindow.addEventListener('hashchange',syncRoute);}catch{}});}
+function mount(view=current){current=route(view);const next=document.createElement('iframe');next.title=config.appName+' practice';next.allow='autoplay; fullscreen; picture-in-picture';next.allowFullscreen=true;next.src=current;frame=next;$('app').replaceChildren(next);next.addEventListener('load',()=>{if(frame!==next)return;syncRoute();try{next.contentWindow.addEventListener('hashchange',syncRoute);}catch{}});}
 function clearInputs(){for(const id of ['newPass','confirmPass','unlockPass','backupPass']){$(id).value='';$(id).type='password';}document.querySelectorAll('[data-show]').forEach(x=>x.checked=false);}
 function step(id){for(const name of ['choose','create','unlock','account'])$(name).hidden=name!==id;$('backupProfile').hidden=!space.active();clearInputs();}
-const space=createSpaceFramework({onLock(message){resume=null;syncRoute();mount();notice(message);if(dialog.open){status(message);showChoose().catch(e=>status(e.message));}},onChange(){}});
+const space=createSpaceFramework({databaseName:config.databaseName,defaultMinutes:config.defaultMinutes,onLock(message){resume=null;if(leaving)return;syncRoute();mount();notice(message);if(dialog.open){status(message);showChoose().catch(e=>status(e.message));}},onChange(){}});
 async function showChoose(){step('choose');const host=$('profileChoices');host.replaceChildren();const rows=await space.list();if($('choose').hidden)return;if(!rows.length){const p=document.createElement('p');p.textContent='No personal spaces on this device yet.';host.append(p);}for(const profile of rows){const b=document.createElement('button'),initial=document.createElement('span'),name=document.createElement('span');b.type='button';b.className='profile-choice';initial.className='initial';initial.textContent=Array.from(profile.name)[0]?.toUpperCase()||'•';name.textContent=profile.name;b.append(initial,name);b.onclick=()=>{chosen=profile.id;step('unlock');$('welcomeName').textContent='Welcome, '+profile.name;$('unlockPass').focus();};host.append(b);}}
 async function showAccount(){step('account');$('accountName').textContent='Welcome, '+space.active().name;$('idleMinutes').value=String(space.minutes());}
-function open(options={}){if(busy)return;opener=options.opener||null;status('');$('spaceIntro').textContent=options.reason?'Open your personal space to '+options.reason+'.':'A personal space for your journey within.';$('privacy').open=!!options.privacy;if(options.resume&&!space.active())resume=options.resume;if(!dialog.open)dialog.showModal();(space.active()?showAccount():showChoose()).catch(e=>status(e.message));updateStorage();}
+function open(options={}){if(busy)return;opener=options.opener||null;status('');$('spaceIntro').textContent=options.reason?'Open your personal space to '+options.reason+'.':'A personal space for your journey within.';$('privacy').open=!!options.privacy;if(options.resume&&!space.active())resume=structuredClone(options.resume);if(!dialog.open)dialog.showModal();(space.active()?showAccount():showChoose()).catch(e=>status(e.message));updateStorage();}
 function close(){if(busy)return;dialog.close();}
 dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
 dialog.addEventListener('close',()=>{clearInputs();if(!space.active())resume=null;try{opener?.focus();}catch{}opener=null;});
@@ -43,10 +44,12 @@ window.InnerSpaceHost=Object.freeze({attach(doc){
  open(options){assertFrame();open(options);},touch(){assertFrame();if(session.valid())space.touch();},
  setDraft(value){assertFrame();session.setDraft(value);},takeDraft(){assertFrame();return session.valid()?session.takeDraft():null;},
  takeResume(){assertFrame();if(!session.valid())return null;const value=resume;resume=null;return value;},
+ retainResume(data){assertFrame();if(session.valid()){resume=structuredClone(data);notice('Your space is open. Some writing could not be placed automatically; use the recovered draft below.');dialog.querySelector('#recoveredDraft')?.remove();const box=document.createElement('section');box.id='recoveredDraft';const h=document.createElement('h2');h.textContent='Recovered writing';box.append(h);for(const f of data.fields||[]){const p=document.createElement('p');p.textContent=f.label||f.placeholder||f.id||'Your writing';const t=document.createElement('textarea');t.readOnly=true;t.value=f.value;t.rows=4;box.append(p,t);}dialog.querySelector('.space-content').append(box);open({});}},
  navigate(value){assertFrame();mount(route(value));}
  });
 }});
 for(const event of ['pointerdown','keydown','input','touchstart'])document.addEventListener(event,()=>{if(space.checkExpiry())space.touch();},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)space.checkExpiry();});
-window.addEventListener('pagehide',()=>space.lock('',false));
+window.addEventListener('pagehide',()=>{leaving=true;space.lock('',false);});
+window.addEventListener('pageshow',e=>{if(e.persisted){leaving=false;resume=null;mount();}});
 const launchSpace=new URLSearchParams(location.search).get('space');mount();if(launchSpace)open({privacy:launchSpace==='data'});
