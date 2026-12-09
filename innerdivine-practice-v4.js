@@ -514,7 +514,7 @@ $('journeyComplete').addEventListener('click',()=>{
  const now=new Date(),date=dateKey(now);
  if(!journey.completed[selectedDay])journey.completed[selectedDay]=date;
  practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:selectedDay,date,recordedAt:now.toISOString()});
- saveLog();renderJourney();
+ saveLog();renderJourney();refreshPracticeIndicators();
 });
 $('journeyNext').addEventListener('click',()=>{if(selectedDay<DAY_COUNT){selectedDay++;renderJourney();}});
 $('journeyPrevious').addEventListener('click',()=>{if(selectedDay>1){selectedDay--;renderJourney();}});
@@ -674,7 +674,7 @@ function renderExploreList(){
  items.forEach(item=>{
   const b=$node('button','explore-result'),top=$node('div','explore-result-top');
   b.type='button';b.dataset.affirmationId=item.id;b.setAttribute('aria-current',String(item.id===selectedExploreId));
-  top.append($node('span','explore-result-name',item.title),$node('span','explore-result-heart',favoriteCount(item.id)?'♥':''));
+  const indicators=$node('span','explore-result-indicators');const check=$node('span','explore-result-practiced');indicators.append($node('span','explore-result-heart',favoriteCount(item.id)?'♥':''),check);top.append($node('span','explore-result-name',item.title),indicators);updatePracticeIndicator(b,item.id);
   b.append(top);
   b.addEventListener('click',()=>{selectedExploreId=item.id;renderExploreList();renderExploreReader();if(innerWidth<770)$('exploreReader').scrollIntoView({behavior:'smooth',block:'start'});});
   list.append(b);
@@ -688,7 +688,7 @@ function renderTrialCards(items){
  items.forEach(item=>{
   const card=$node('article','trial-affirmation-card document-boundary');
   const om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Journal'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
+  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
   if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','','✓ Mark Practiced');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
@@ -725,6 +725,8 @@ $('exploreSearch').addEventListener('input',e=>{search=e.target.value.trim();if(
 
 
 bindAffirmationActions('explore',()=>getItem(selectedExploreId));
+function updatePracticeIndicator(row,id){const count=practiceCountToday(id),check=row.querySelector('.explore-result-practiced');if(!check)return;check.textContent=count?'✓':'';check.hidden=!count;check.title=count?'Practiced today ('+count+')':'';check.setAttribute('aria-label',count?'Practiced today '+count+' times':'');row.setAttribute('aria-label',(getItem(id)?.title||'Affirmation')+(count?', practiced today '+count+' times':''));}
+function refreshPracticeIndicators(){document.querySelectorAll('#exploreResults [data-affirmation-id]').forEach(row=>updatePracticeIndicator(row,row.dataset.affirmationId));}
 function practiceCountToday(id){return practiceLog.filter(x=>x.affirmationId===id&&x.date===dateKey(new Date())).length;}
 function isPracticedOutsideJourney(id){return practiceCountToday(id)>0;}
 function practiceLabel(id){const count=practiceCountToday(id);return count?'✓ Practiced today ('+count+') · Practice again':'✓ Mark Practiced';}
@@ -732,7 +734,7 @@ function markPracticeOutsideJourney(item){
  if(!item)return;
  const date=dateKey(new Date());
  practiceLog.push({id:uid(),affirmationId:item.id,title:item.title,day:null,date,recordedAt:new Date().toISOString()});
- saveLog();renderHistory();if(exploreView==='panel')renderExploreReader();decoratePersonalItems();decorateLibraryCards();
+ saveLog();refreshPracticeIndicators();renderHistory();if(exploreView==='panel')renderExploreReader();decoratePersonalItems();decorateLibraryCards();
 }
 $('exploreComplete').addEventListener('click',()=>markPracticeOutsideJourney(getItem(selectedExploreId)));
 function decoratePersonalItems(){
