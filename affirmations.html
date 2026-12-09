@@ -1165,6 +1165,24 @@ body #personalWorkspace #personalizedKeyIdea .callout{background:none!important;
 #siteBackupDialog [role=status]:empty{display:none}
 #siteBackupDialog [data-error=true]{color:#9b3636!important}
 </style>
+<style id="backup-restore-refinement">
+#siteBackupDialog .backup-control-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#siteBackupDialog .backup-file-label{flex:1 0 100%;box-sizing:border-box;display:flex;gap:9px;padding:14px 0 4px;margin-top:5px;border-top:1px solid #eaded2}
+#siteBackupDialog .backup-file-label input{display:block;width:100%;box-sizing:border-box;min-height:44px;padding:6px;border:1px solid #d8c6ca;border-radius:9px;background:#fffdf9;color:#62415c;font:400 .94rem/1.4 Georgia,serif}
+#siteBackupDialog input::file-selector-button{min-height:34px;padding:6px 13px;margin-right:10px;border:1px solid #cdb9c6;border-radius:6px;background:#f4e9ee;color:#62415c;font:500 .94rem Georgia,serif;cursor:pointer}
+#siteBackupDialog input::-webkit-file-upload-button{min-height:34px;padding:6px 13px;margin-right:10px;border:1px solid #cdb9c6;border-radius:6px;background:#f4e9ee;color:#62415c;font:500 .94rem Georgia,serif;cursor:pointer}
+#backupRestoreConfirm{width:min(490px,calc(100vw - 32px));max-height:85vh;overflow:auto;box-sizing:border-box;background:#fff9f1;color:#62415c;border:1px solid #e2cfb8;border-radius:20px;padding:clamp(18px,4vw,30px);font:1rem/1.55 Georgia,serif;box-shadow:0 14px 45px #37233333}
+#backupRestoreConfirm::backdrop{background:#34233066}
+#backupRestoreConfirm h2{margin:0 0 8px;text-align:center;color:#62415c;font:500 1.6rem/1.25 Georgia,serif}
+#backupRestoreConfirm p{margin:8px 0;color:#76536d;overflow-wrap:anywhere}
+#backupRestoreConfirm ul{padding-left:21px;margin:14px 0 18px}
+#backupRestoreConfirm li{margin:8px 0}
+#backupRestoreConfirm .restore-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;border-top:1px solid #e2cfb8;padding-top:16px}
+#backupRestoreConfirm button{min-height:44px;padding:10px 20px;border:1px solid #cdb9c6;border-radius:9px;background:#fffaf5;color:#62415c;font:600 1rem Georgia,serif;cursor:pointer}
+#backupRestoreConfirm button[value=restore]{background:#76536d;color:white;border-color:#76536d}
+#backupRestoreNotice{position:fixed;z-index:9999;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;background:#fff9f1;border:1px solid #a7baa4;border-radius:12px;padding:12px 20px;color:#42674a;font:600 1rem/1.4 Georgia,serif;box-shadow:0 4px 20px #37233322}
+@media(max-width:600px){#siteBackupDialog .backup-control-row{gap:8px}#siteBackupDialog .backup-file-label{padding-top:12px}#backupRestoreConfirm .restore-actions button{flex:1 1 125px}}
+</style>
 <style id="inviting-personal-editor">
 body #personalWorkspace #personalCreatePanel #personalized-library{padding:clamp(14px,2.8vw,30px)!important;background:#fcf5ed!important;border:1px solid #e2cfb8!important;border-radius:20px;box-shadow:none}
 #personalCreatePanel .pa-create-heading{text-align:center;margin:0 auto 18px;max-width:720px}
@@ -1811,8 +1829,8 @@ const core=player('core');})();
 })();
 </script><script src="practice-redesign.js?v=20261207selfgratitude" defer></script>
 <script src="personalized-affirmations-pdf.js?v=20261202b" defer></script>
-<script src="personalized-affirmations-library.js?v=20261208centralbackup" defer></script>
-<script src="innerdivine-practice-v4.js?v=20261208dataprivacy" defer></script>
+<script src="personalized-affirmations-library.js?v=20261209restoreui" defer></script>
+<script src="innerdivine-practice-v4.js?v=20261209restoreui" defer></script>
 <script id="innerdivine-pa-helper-js">
 (function(){
  'use strict';
@@ -1890,7 +1908,30 @@ const core=player('core');})();
 <div class="backup-control-row"><button type="button" data-pa-download>Download PDF</button><button type="button" data-pa-download-json>Download JSON</button><label class="backup-file-label">Restore affirmations<input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
 <p class="backup-help">Restore using an original InnerDivine PDF or a compatible personal affirmation JSON backup. Ordinary or scanned PDFs cannot be imported. Existing entries are kept.</p>
 <p id="personalBackupStatus" role="status" aria-live="polite"></p>
-</section></dialog><script>
+</section></dialog><dialog id="backupRestoreConfirm" aria-labelledby="restoreConfirmTitle" aria-describedby="restoreConfirmDetails"><h2 id="restoreConfirmTitle">Restore your backup</h2><p id="restoreConfirmFile"></p><ul id="restoreConfirmDetails"></ul><form method="dialog" class="restore-actions"><button type="submit" value="cancel" autofocus>Cancel</button><button type="submit" value="restore">Restore backup</button></form></dialog><div id="backupRestoreNotice" role="status" hidden></div><script>
+(function(){
+ const dialog=document.getElementById('backupRestoreConfirm');
+ const notice=document.getElementById('backupRestoreNotice');
+ window.InnerDivineRestoreUI={
+  confirm:({fileName,personalCount})=>new Promise(resolve=>{
+   if(dialog.open){resolve(false);return;}
+   dialog.returnValue='cancel';
+   document.getElementById('restoreConfirmFile').textContent='Selected file: '+fileName;
+   const details=document.getElementById('restoreConfirmDetails');details.replaceChildren();
+   const lines=typeof personalCount==='number'?['Import '+personalCount+' personalized '+(personalCount===1?'affirmation':'affirmations')+'.','Existing affirmations will be kept.','The page will refresh automatically.']:['Favorites, lists, reflections, personalized affirmations and practice history will be merged with existing entries.','The 21-day journey progress will be restored from this backup.','The page will refresh automatically.'];
+   lines.forEach(text=>{const li=document.createElement('li');li.textContent=text;details.append(li);});
+   dialog.addEventListener('close',()=>resolve(dialog.returnValue==='restore'),{once:true});dialog.showModal();
+  }),
+  refresh:()=>{
+   try{sessionStorage.setItem('innerdivine.restoreNotice','1');}catch(error){}
+   document.getElementById('siteBackupDialog')?.close();
+   if(location.hash==='#backup')history.replaceState(null,'',location.pathname+location.search);
+   location.reload();
+  }
+ };
+ try{if(sessionStorage.getItem('innerdivine.restoreNotice')==='1'){sessionStorage.removeItem('innerdivine.restoreNotice');notice.textContent='Backup restored successfully.';notice.hidden=false;setTimeout(()=>{notice.hidden=true;},5000);}}catch(error){}
+})();
+</script><script>
 (function(){const dialog=document.getElementById('siteBackupDialog');const open=()=>{if(!dialog.open)dialog.showModal();};document.getElementById('siteBackupOpen').addEventListener('click',open);document.getElementById('footerPrivacyOpen').addEventListener('click',event=>{event.preventDefault();open();});if(location.hash==='#backup')open();window.addEventListener('hashchange',()=>{if(location.hash==='#backup')open();});})();
 </script><script>document.getElementById('globalSearchSubmit').addEventListener('click',function(){const field=document.getElementById('exploreSearch');field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();});</script><!-- Cloudflare Web Analytics: production hostname only -->
 <script>
