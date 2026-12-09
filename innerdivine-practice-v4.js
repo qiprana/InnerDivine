@@ -193,29 +193,205 @@ function renderNotesPanel(host,item){
  redraw();
 }
 const REFLECTION_PROMPTS={
- 'Divine Alignment':['What choice today would reflect my deepest values?','Where can I bring greater awareness to my words or actions?',"When did I feel aligned with my values today?","What could I do differently when I lose sight of my purpose?"],
- 'An Instrument of Love':['Who could use a little kindness from me today?','How can I offer care without expecting anything in return?',"How have others shown me love recently?","What does being a loving presence mean in my daily life?"],
- 'A Channel of Grace':['How can I share the goodness I have received?','What small act could bring ease to someone around me?',"When have I felt supported in an unexpected way?","How can I receive and share kindness with an open heart?"],
- 'Healthy Body, Loving Mind':['How can I care for my body and mind today?','What helps me recognize the goodness in others?',"What am I grateful for about my body today?","How can I bring a loving attitude to a difficult moment?"],
- 'Pure Thoughts, Sweet Words, Selfless Deeds':['What thought, word or action could I approach with greater kindness?','How can I serve without neglecting my own needs?',"When have my words brought comfort to someone?","What small action can I take today without seeking recognition?"],
- 'Love, Dignity & Respect':['How can I respond respectfully even when I disagree?','What does treating myself with dignity look like today?',"When is it hardest for me to respond with kindness?","What can I do when I feel disrespected, while honoring my own boundaries?"],
- 'Radiating Love & Blessings':['Who comes to mind when I wish others well?','How can I express that goodwill through a small action?',"How do I feel when I sincerely wish someone well?","Can I extend goodwill to someone I find difficult, without ignoring my boundaries?"],
- 'Connected to the Divine':['When do I feel most peaceful and connected?','What helps me return to that awareness?',"What does being connected to the divine mean to me?","How can I carry a sense of connection into an ordinary moment?"],
- 'Surrounded by Loving Souls':['Whose kindness have I received recently?','How might I express my appreciation?',"What qualities do I cherish in the people around me?","How can I become a caring presence in someone else's life?"],
- 'Inner Connection & Serenity':['What interactions help me feel more connected to myself?','What quality in another person can I appreciate today?',"When do I notice a sense of serenity in myself?","How can I remain connected to myself during a difficult conversation?"],
- 'Healthy Relationships':['What would a mutually supportive relationship look like today?','What small step could strengthen a relationship while honoring my boundaries?',"Do I feel heard and respected in my relationships?","How can I communicate my needs with kindness and clarity?"],
- 'Radiating Love':['How can I hold goodwill for someone today?','What action would express that intention?',"How do my thoughts about others influence my actions?","How can I offer goodwill while caring for myself?"],
- 'Recognising Virtues & Joy':['What virtue have I noticed in someone recently?','How could I acknowledge it sincerely?',"How do I feel when someone recognizes a good quality in me?","What quality in myself can I appreciate today?"],
- 'Joy Through Connection':['What have I learned from another person recently?','How can I make room for meaningful connection?',"When has a conversation brought me unexpected joy?","Who could I reach out to simply to connect?"],
- 'Healthy Body, Creative Mind':['What would nourish my body today?','How can I make space for a constructive or creative thought?',"What strength of my body or mind can I appreciate?","What activity helps me feel curious, creative or refreshed?"],
- 'Restful Sleep':['What can I gently set aside before bedtime?','What small evening habit could help me feel more rested?',"What helps my body and mind settle at night?","What can I appreciate about the day before I rest?"]
+  "Divine Alignment": [
+    "What do you understand from this affirmation?",
+    "What does divine mean to you?",
+    "What does divine alignment mean to you?",
+    "What is your deeper purpose?"
+  ],
+  "An Instrument of Love": [
+    "What do you understand from this affirmation?",
+    "What does love mean to you?",
+    "What does it mean to me to be an instrument of love?",
+    "When do you feel loved?"
+  ],
+  "A Channel of Grace": [
+    "What do you understand from this affirmation?",
+    "What does grace mean to you?",
+    "When have you experienced grace in your life?",
+    "How might you share it with those around you?"
+  ],
+  "Healthy Body, Loving Mind": [
+    "What do you understand from this affirmation?",
+    "What does a healthy body and a loving mind mean to me?",
+    "What is my body asking me to notice today?",
+    "What would help me care for my body, mind and inner life today?"
+  ],
+  "Pure Thoughts, Sweet Words, Selfless Deeds": [
+    "What do you understand from this affirmation?",
+    "What do pure thoughts, sweet words and selfless deeds mean to me in everyday life?",
+    "What am I telling myself today, and how does it affect the way I live?",
+    "Which quality would I like to bring into my choices tomorrow?"
+  ],
+  "Love, Dignity & Respect": [
+    "What do you understand from this affirmation?",
+    "What does love mean to you?",
+    "What do dignity and respect mean to you?",
+    "When did I feel truly heard or connected with someone today?"
+  ],
+  "Radiating Love & Blessings": [
+    "What do you understand from this affirmation?",
+    "What does a blessing mean to you?",
+    "What does it mean to radiate love and blessings through my thoughts and interactions?",
+    "How can I share a little of the joy I experienced with someone else?"
+  ],
+  "Connected to the Divine": [
+    "What do you understand from this affirmation?",
+    "What does divine mean to you?",
+    "What does being connected to the divine mean to me?",
+    "When did I recognize something sacred or meaningful within myself today?"
+  ],
+  "Surrounded by Loving Souls": [
+    "What do you understand from this affirmation?",
+    "What does a loving soul mean to you?",
+    "Who makes you feel loved?",
+    "What have I received today that I may have overlooked?"
+  ],
+  "Inner Connection & Serenity": [
+    "What do you understand from this affirmation?",
+    "What does serenity mean to you?",
+    "What does being connected to yourself mean to you?",
+    "What helps me feel connected with my inner self and recognize serenity in others?"
+  ],
+  "Healthy Relationships": [
+    "What do you understand from this affirmation?",
+    "What does a healthy relationship mean to you?",
+    "When did I feel truly heard or connected with someone today?",
+    "What boundary would help me care for myself and others with respect?"
+  ],
+  "Radiating Love": [
+    "What do you understand from this affirmation?",
+    "What does love mean to you?",
+    "What does it mean to radiate love?",
+    "How can I share a little of the joy I experienced with someone else?"
+  ],
+  "Recognising Virtues & Joy": [
+    "What do you understand from this affirmation?",
+    "What does joy mean to you?",
+    "What virtues do you appreciate in others?",
+    "What small moment brought me joy or appreciation today?"
+  ],
+  "Joy Through Connection": [
+    "What do you understand from this affirmation?",
+    "What does joy mean to you?",
+    "What does connection mean to you?",
+    "What do I discover about joy when I connect with and learn from other people?"
+  ],
+  "Healthy Body, Creative Mind": [
+    "What do you understand from this affirmation?",
+    "What does creativity mean to you?",
+    "What is my body asking me to notice today?",
+    "What gives me a sense of renewal, and how can I make space for it?"
+  ],
+  "Restful Sleep": [
+    "What do you understand from this affirmation?",
+    "What does rest mean to you?",
+    "What helps you feel rested?",
+    "What am I carrying that I can gently set aside for now?"
+  ],
+  "The Divine Within": [
+    "What do you understand from this affirmation?",
+    "What does divine mean to you?",
+    "What do I understand by Inner Divine?",
+    "Who am I when I set aside all my titles, roles, and responsibilities?"
+  ],
+  "Love and Self-Acceptance": [
+    "What do you understand from this affirmation?",
+    "What does self-acceptance mean to you?",
+    "Am I extending to myself the same compassion that I offer others?",
+    "What can I acknowledge as it is, even if I wish it were different?"
+  ],
+  "Honoring My Journey": [
+    "What do you understand from this affirmation?",
+    "What does honoring your journey mean to you?",
+    "What did today teach me about myself?",
+    "Can I experience fulfillment without constantly accomplishing something?"
+  ],
+  "Honoring Inner Silence": [
+    "What do you understand from this affirmation?",
+    "What does inner silence mean to you?",
+    "What do I notice about myself when I have a moment of quiet?",
+    "What helps me return to the present when my mind feels busy?"
+  ],
+  "Honoring My Dharma": [
+    "What do you understand from this affirmation?",
+    "What does dharma mean to you?",
+    "Where do my choices reflect what truly matters to me?",
+    "Am I living from my inner truth or from the expectations of others?"
+  ],
+  "Honoring My Boundaries": [
+    "What do you understand from this affirmation?",
+    "What does a boundary mean to you?",
+    "What boundary would help me care for myself and others with respect?",
+    "What feeling or thought needs my attention today?"
+  ],
+  "Inner Wisdom": [
+    "What do you understand from this affirmation?",
+    "What does inner wisdom mean to you?",
+    "What does my soul need that my busy mind has been overlooking?",
+    "What do I notice about myself when I have a moment of quiet?"
+  ],
+  "Honoring My Evolution": [
+    "What do you understand from this affirmation?",
+    "What does personal growth mean to you?",
+    "What did a challenge teach me about myself?",
+    "What awareness would I like to carry into tomorrow?"
+  ],
+  "Honoring My Existence": [
+    "What do you understand from this affirmation?",
+    "What does honoring your existence mean to you?",
+    "Who am I when I set aside all my titles, roles, and responsibilities?",
+    "Can I experience fulfillment without constantly accomplishing something?"
+  ],
+  "The Divine in All Beings": [
+    "What do you understand from this affirmation?",
+    "What does divine mean to you?",
+    "Where did I notice beauty, kindness or interconnectedness in the world around me?",
+    "How can my thoughts, words and actions express the connection I feel with life?"
+  ],
+  "Purpose and Selfless Service": [
+    "What do you understand from this affirmation?",
+    "What does selfless service mean to you?",
+    "What is meaningful to you?",
+    "What small action would bring me closer to the way I wish to live?"
+  ],
+  "Honoring My Life Journey": [
+    "What do you understand from this affirmation?",
+    "What does your life journey mean to you?",
+    "What did a challenge teach me about myself?",
+    "Am I living from my inner truth or from the expectations of others?"
+  ],
+  "Honoring the Divine Within": [
+    "What do you understand from this affirmation?",
+    "What do I understand by Inner Divine?",
+    "What does divine mean to you?",
+    "When did I recognize something sacred or meaningful within myself today?"
+  ],
+  "Honoring the Healer Within": [
+    "What do you understand from this affirmation?",
+    "What does healing mean to you?",
+    "What is my body asking me to notice today?",
+    "What would help me care for my body, mind and inner life today?"
+  ],
+  "Honoring My Imperfections": [
+    "What do you understand from this affirmation?",
+    "What does accepting your imperfections mean to you?",
+    "Am I extending to myself the same compassion that I offer others?",
+    "What can I acknowledge as it is, even if I wish it were different?"
+  ],
+  "Wisdom of My Soul": [
+    "What do you understand from this affirmation?",
+    "What does soul mean to you?",
+    "What does my soul need that my busy mind has been overlooking?",
+    "Am I living from my inner truth or from the expectations of others?"
+  ]
 };
 function renderReflectionPrompts(host,item){
  if(!host||!item)return;
  host.replaceChildren();
  host.append($node('strong','','Pause and reflect'));
- const themePrompts={purpose:'What intention can guide my next choice?',love:'How can I express kindness while honoring my boundaries?',wellbeing:'What small action would support my well-being?',peace:'What helps me return to a sense of inner steadiness?',gratitude:'What am I grateful for in this moment?',strength:'What quality can I draw on when facing a challenge?'};
- const prompts=REFLECTION_PROMPTS[item.title]||['What does this affirmation mean to me in my life right now?',...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id]),'Can I recall a moment when I experienced or expressed the quality in these words?','What small action can I take today to live this affirmation?'];
+ const themePrompts={purpose:'What does purpose mean to you?',love:'What does love mean to you?',wellbeing:'What is my body asking me to notice today?',peace:'What does peace mean to you?',gratitude:'What does gratitude mean to you?',strength:'What does inner strength mean to you?'};
+ const prompts=REFLECTION_PROMPTS[item.title]||["What do you understand from this affirmation?",...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id]),'What feeling or thought needs my attention today?','What small action would bring me closer to the way I wish to live?'];
  const list=$node('ul','affirmation-reflection-prompts');prompts.forEach(q=>list.append($node('li','',q)));host.append(list);
  host.append($node('p','reflection-subtitle','Take a moment to consider these questions. Write your thoughts if you wish.'));
  const editor=$node('div','affirmation-reflection-editor');host.append(editor);renderNotesPanel(editor,item);
