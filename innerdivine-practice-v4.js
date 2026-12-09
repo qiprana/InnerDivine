@@ -193,29 +193,29 @@ function renderNotesPanel(host,item){
  redraw();
 }
 const REFLECTION_PROMPTS={
- 'Divine Alignment':['What choice today would reflect my deepest values?','Where can I bring greater awareness to my words or actions?'],
- 'An Instrument of Love':['Who could use a little kindness from me today?','How can I offer care without expecting anything in return?'],
- 'A Channel of Grace':['How can I share the goodness I have received?','What small act could bring ease to someone around me?'],
- 'Healthy Body, Loving Mind':['How can I care for my body and mind today?','What helps me recognize the goodness in others?'],
- 'Pure Thoughts, Sweet Words, Selfless Deeds':['What thought, word or action could I approach with greater kindness?','How can I serve without neglecting my own needs?'],
- 'Love, Dignity & Respect':['How can I respond respectfully even when I disagree?','What does treating myself with dignity look like today?'],
- 'Radiating Love & Blessings':['Who comes to mind when I wish others well?','How can I express that goodwill through a small action?'],
- 'Connected to the Divine':['When do I feel most peaceful and connected?','What helps me return to that awareness?'],
- 'Surrounded by Loving Souls':['Whose kindness have I received recently?','How might I express my appreciation?'],
- 'Inner Connection & Serenity':['What interactions help me feel more connected to myself?','What quality in another person can I appreciate today?'],
- 'Healthy Relationships':['What would a mutually supportive relationship look like today?','What small step could strengthen a relationship while honoring my boundaries?'],
- 'Radiating Love':['How can I hold goodwill for someone today?','What action would express that intention?'],
- 'Recognising Virtues & Joy':['What virtue have I noticed in someone recently?','How could I acknowledge it sincerely?'],
- 'Joy Through Connection':['What have I learned from another person recently?','How can I make room for meaningful connection?'],
- 'Healthy Body, Creative Mind':['What would nourish my body today?','How can I make space for a constructive or creative thought?'],
- 'Restful Sleep':['What can I gently set aside before bedtime?','What small evening habit could help me feel more rested?']
+ 'Divine Alignment':['What choice today would reflect my deepest values?','Where can I bring greater awareness to my words or actions?',"When did I feel aligned with my values today?","What could I do differently when I lose sight of my purpose?"],
+ 'An Instrument of Love':['Who could use a little kindness from me today?','How can I offer care without expecting anything in return?',"How have others shown me love recently?","What does being a loving presence mean in my daily life?"],
+ 'A Channel of Grace':['How can I share the goodness I have received?','What small act could bring ease to someone around me?',"When have I felt supported in an unexpected way?","How can I receive and share kindness with an open heart?"],
+ 'Healthy Body, Loving Mind':['How can I care for my body and mind today?','What helps me recognize the goodness in others?',"What am I grateful for about my body today?","How can I bring a loving attitude to a difficult moment?"],
+ 'Pure Thoughts, Sweet Words, Selfless Deeds':['What thought, word or action could I approach with greater kindness?','How can I serve without neglecting my own needs?',"When have my words brought comfort to someone?","What small action can I take today without seeking recognition?"],
+ 'Love, Dignity & Respect':['How can I respond respectfully even when I disagree?','What does treating myself with dignity look like today?',"When is it hardest for me to respond with kindness?","What can I do when I feel disrespected, while honoring my own boundaries?"],
+ 'Radiating Love & Blessings':['Who comes to mind when I wish others well?','How can I express that goodwill through a small action?',"How do I feel when I sincerely wish someone well?","Can I extend goodwill to someone I find difficult, without ignoring my boundaries?"],
+ 'Connected to the Divine':['When do I feel most peaceful and connected?','What helps me return to that awareness?',"What does being connected to the divine mean to me?","How can I carry a sense of connection into an ordinary moment?"],
+ 'Surrounded by Loving Souls':['Whose kindness have I received recently?','How might I express my appreciation?',"What qualities do I cherish in the people around me?","How can I become a caring presence in someone else's life?"],
+ 'Inner Connection & Serenity':['What interactions help me feel more connected to myself?','What quality in another person can I appreciate today?',"When do I notice a sense of serenity in myself?","How can I remain connected to myself during a difficult conversation?"],
+ 'Healthy Relationships':['What would a mutually supportive relationship look like today?','What small step could strengthen a relationship while honoring my boundaries?',"Do I feel heard and respected in my relationships?","How can I communicate my needs with kindness and clarity?"],
+ 'Radiating Love':['How can I hold goodwill for someone today?','What action would express that intention?',"How do my thoughts about others influence my actions?","How can I offer goodwill while caring for myself?"],
+ 'Recognising Virtues & Joy':['What virtue have I noticed in someone recently?','How could I acknowledge it sincerely?',"How do I feel when someone recognizes a good quality in me?","What quality in myself can I appreciate today?"],
+ 'Joy Through Connection':['What have I learned from another person recently?','How can I make room for meaningful connection?',"When has a conversation brought me unexpected joy?","Who could I reach out to simply to connect?"],
+ 'Healthy Body, Creative Mind':['What would nourish my body today?','How can I make space for a constructive or creative thought?',"What strength of my body or mind can I appreciate?","What activity helps me feel curious, creative or refreshed?"],
+ 'Restful Sleep':['What can I gently set aside before bedtime?','What small evening habit could help me feel more rested?',"What helps my body and mind settle at night?","What can I appreciate about the day before I rest?"]
 };
 function renderReflectionPrompts(host,item){
  if(!host||!item)return;
  host.replaceChildren();
  host.append($node('strong','','Pause and reflect'));
  const themePrompts={purpose:'What intention can guide my next choice?',love:'How can I express kindness while honoring my boundaries?',wellbeing:'What small action would support my well-being?',peace:'What helps me return to a sense of inner steadiness?',gratitude:'What am I grateful for in this moment?',strength:'What quality can I draw on when facing a challenge?'};
- const prompts=REFLECTION_PROMPTS[item.title]||['What does this affirmation mean to me in my life right now?',...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id])];
+ const prompts=REFLECTION_PROMPTS[item.title]||['What does this affirmation mean to me in my life right now?',...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id]),'Can I recall a moment when I experienced or expressed the quality in these words?','What small action can I take today to live this affirmation?'];
  const list=$node('ul','affirmation-reflection-prompts');prompts.forEach(q=>list.append($node('li','',q)));host.append(list);
  host.append($node('p','reflection-subtitle','Take a moment to consider these questions. Write your thoughts if you wish.'));
  const editor=$node('div','affirmation-reflection-editor');host.append(editor);renderNotesPanel(editor,item);
