@@ -192,6 +192,33 @@ function renderNotesPanel(host,item){
  cancel.addEventListener('click',()=>{editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='';});
  redraw();
 }
+const REFLECTION_PROMPTS={
+ 'Divine Alignment':['What choice today would reflect my deepest values?','Where can I bring greater awareness to my words or actions?'],
+ 'An Instrument of Love':['Who could use a little kindness from me today?','How can I offer care without expecting anything in return?'],
+ 'A Channel of Grace':['How can I share the goodness I have received?','What small act could bring ease to someone around me?'],
+ 'Healthy Body, Loving Mind':['How can I care for my body and mind today?','What helps me recognize the goodness in others?'],
+ 'Pure Thoughts, Sweet Words, Selfless Deeds':['What thought, word or action could I approach with greater kindness?','How can I serve without neglecting my own needs?'],
+ 'Love, Dignity & Respect':['How can I respond respectfully even when I disagree?','What does treating myself with dignity look like today?'],
+ 'Radiating Love & Blessings':['Who comes to mind when I wish others well?','How can I express that goodwill through a small action?'],
+ 'Connected to the Divine':['When do I feel most peaceful and connected?','What helps me return to that awareness?'],
+ 'Surrounded by Loving Souls':['Whose kindness have I received recently?','How might I express my appreciation?'],
+ 'Inner Connection & Serenity':['What interactions help me feel more connected to myself?','What quality in another person can I appreciate today?'],
+ 'Healthy Relationships':['What would a mutually supportive relationship look like today?','What small step could strengthen a relationship while honoring my boundaries?'],
+ 'Radiating Love':['How can I hold goodwill for someone today?','What action would express that intention?'],
+ 'Recognising Virtues & Joy':['What virtue have I noticed in someone recently?','How could I acknowledge it sincerely?'],
+ 'Joy Through Connection':['What have I learned from another person recently?','How can I make room for meaningful connection?'],
+ 'Healthy Body, Creative Mind':['What would nourish my body today?','How can I make space for a constructive or creative thought?'],
+ 'Restful Sleep':['What can I gently set aside before bedtime?','What small evening habit could help me feel more rested?']
+};
+function renderReflectionPrompts(host,item){
+ if(!host||!item)return;
+ host.replaceChildren();
+ host.append($node('strong','','Pause and reflect'));
+ const themePrompts={purpose:'What intention can guide my next choice?',love:'How can I express kindness while honoring my boundaries?',wellbeing:'What small action would support my well-being?',peace:'What helps me return to a sense of inner steadiness?',gratitude:'What am I grateful for in this moment?',strength:'What quality can I draw on when facing a challenge?'};
+ const prompts=REFLECTION_PROMPTS[item.title]||['What does this affirmation mean to me in my life right now?',...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id])];
+ const list=$node('ul','affirmation-reflection-prompts');prompts.forEach(q=>list.append($node('li','',q)));host.append(list);
+ host.append($node('p','reflection-subtitle','Take a moment to consider these questions. There is nothing to write or save here.'));
+}
 function matchingMeaning(item){return null;}
 function refreshAffirmationButtons(){
  const dayItem=pool[journey.sequence[selectedDay-1]],exploreItem=getItem(selectedExploreId);
@@ -200,7 +227,7 @@ function refreshAffirmationButtons(){
   if(!item)return;
   const b=$(prefix+'Favorite'),n=$(prefix+'Reflect');
   if(b){const on=favoriteIn(item.id,'default');b.textContent=(on?'♥':'♡')+' Favorite';b.setAttribute('aria-pressed',String(on));}
-  if(n)n.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');
+  if(n)n.textContent='Reflect';
  });
 }
 function openFavoritePanel(prefix,item){
@@ -211,7 +238,7 @@ function openFavoritePanel(prefix,item){
 function openNotes(prefix,item){
  const panel=$(prefix+'NotesPanel');if(!panel||!item)return;
  const opening=panel.hidden;
- if(opening){panel.hidden=false;renderNotesPanel(panel,item);}else panel.hidden=true;
+ if(opening){panel.hidden=false;renderReflectionPrompts(panel,item);}else panel.hidden=true;
 }
 function bindAffirmationActions(prefix,getCurrent){
  $(prefix+'Favorite').addEventListener('click',()=>{const item=getCurrent();if(item)toggleFavorite(item.id,'default');});
@@ -407,15 +434,15 @@ function renderJourneyCollection(){
  journey.sequence.forEach((index,i)=>{
   const item=pool[index],day=i+1;if(!item)return;
   const card=$node('article','trial-affirmation-card document-boundary'),om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Journal'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
-  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','primary-practice-action');
+  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
+  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','primary-practice-action');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
-  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));note.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');done.textContent=journey.completed[day]?'✓ Day complete · Practice again':practiceLabel(item.id);done.setAttribute('aria-pressed',String(Boolean(journey.completed[day])));};
+  const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));note.textContent='Reflect';done.textContent=journey.completed[day]?'✓ Day complete · Practice again':practiceLabel(item.id);done.setAttribute('aria-pressed',String(Boolean(journey.completed[day])));};
   refresh();
   fav.addEventListener('click',()=>{toggleFavorite(item.id,'default');refresh();});
   list.addEventListener('click',()=>{lists.hidden=!lists.hidden;if(!lists.hidden)renderFavoriteListPicker(lists,item);});
-  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderNotesPanel(notesBox,item);});
+  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderReflectionPrompts(notesBox,item);});
   notesBox.addEventListener('click',()=>queueMicrotask(refresh));
   done.addEventListener('click',()=>{selectedDay=day;$('journeyComplete').click();});
   actions.append(fav,list,note,done);card.append(actions,lists,notesBox);host.append(card);
@@ -460,7 +487,7 @@ function renderHistory(){
  const log=practiceLog.slice().sort((a,b)=>String(b.recordedAt).localeCompare(String(a.recordedAt)));
  const summary=$node('div','history-summary');
  const heading=$('practiceHistory')?.querySelector('summary');if(heading)heading.firstChild.textContent='Practice History ('+log.length+') ';
- summary.append($node('span','',''+log.length+' practices'),$node('span','',new Set(log.map(x=>x.date)).size+' active days'),$node('span','',notes.length+' saved reflections'));
+ summary.append($node('span','',''+log.length+' practices'),$node('span','',new Set(log.map(x=>x.date)).size+' active days'));
  parent.append(summary);
  if(!log.length){parent.append($node('p','history-empty','Your completed practices will appear here.'));return;}
  let date=null,group;
@@ -472,7 +499,7 @@ function renderHistory(){
   const collection=item?.personal?'My Affirmations':TOPICS.find(t=>t.primary&&topicFor(item||{title:'',affirmation:''}).includes(t.id))?.name||'Explore';
   copy.append($node('strong','',item?.title||entry.title||'Affirmation'),$node('span','',(entry.day?'Journey · Day '+entry.day:collection)+(time?' · '+time:'')));
   const count=countNotes(entry.affirmationId);
-  row.append($node('span','history-check','✓'),copy,$node('span','history-notes',count?count+' reflection'+(count===1?'':'s'):''),$node('span','history-chevron','›'));
+  row.append($node('span','history-check','✓'),copy,$node('span','history-notes',''),$node('span','history-chevron','›'));
   row.addEventListener('click',()=>{
    const index=journey.sequence.findIndex(i=>pool[i]?.id===entry.affirmationId);
    if(entry.day&&index>=0){selectedDay=index+1;journeyView='panel';switchView('journey',true,false);renderJourney();scrollToVisibleSection($('journeyReader'),true);}
@@ -662,14 +689,14 @@ function renderTrialCards(items){
   const om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
   card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Journal'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
   if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
-  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),done=$node('button','','✓ Mark Practiced');
+  const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','','✓ Mark Practiced');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
   const refresh=()=>{const on=favoriteIn(item.id,'default');fav.textContent=(on?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(on));const practiced=isPracticedOutsideJourney(item.id);done.textContent=practiceLabel(item.id);done.setAttribute('aria-pressed',String(practiced));};
   refresh();
   fav.addEventListener('click',()=>toggleFavorite(item.id,'default'));
   list.addEventListener('click',()=>{lists.hidden=!lists.hidden;if(!lists.hidden)renderFavoriteListPicker(lists,item);});
-  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderNotesPanel(notesBox,item);});
+  note.addEventListener('click',()=>{notesBox.hidden=!notesBox.hidden;if(!notesBox.hidden)renderReflectionPrompts(notesBox,item);});
   done.addEventListener('click',()=>{markPracticeOutsideJourney(item);refresh();});
   actions.append(fav,list,note,done);card.append(actions,lists,notesBox);host.append(card);
  });
@@ -721,12 +748,12 @@ function decoratePersonalItems(){
     let area=article.querySelector('.personal-notes-area');
     if(!area){area=$node('div','personal-notes-area');article.append(area);}
     const opening=area.hidden||!area.children.length;
-    area.hidden=!opening;if(opening)renderNotesPanel(area,item);
+    area.hidden=!opening;if(opening)renderReflectionPrompts(area,item);
    });
   }
   fav.textContent=(favoriteIn(id,'default')?'♥':'♡')+' Favorite';
   fav.setAttribute('aria-pressed',String(favoriteIn(id,'default')));
-  reflect.textContent='✎ Reflect'+(countNotes(id)?' ('+countNotes(id)+')':'');
+  reflect.textContent='Reflect';
   let practiced=actions.querySelector('[data-personal-practiced]');
   if(!practiced){practiced=$node('button');practiced.type='button';practiced.dataset.personalPracticed='1';actions.append(practiced);
    practiced.addEventListener('click',()=>markPracticeOutsideJourney(getItem(id)));}
@@ -800,20 +827,20 @@ function decorateLibraryCards(){
   let buttons=card.querySelector('.innerdivine-card-actions');
   if(!buttons){
    buttons=$node('div','innerdivine-card-actions');
-   const fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','✎ Reflect'),practiced=$node('button','','✓ Mark Practiced');
+   const fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),practiced=$node('button','','✓ Mark Practiced');
    [fav,list,note,practiced].forEach(b=>b.type='button');
    fav.dataset.cardFav='1';note.dataset.cardNote='1';practiced.dataset.cardPracticed='1';
    const listBox=$node('div','favorite-editor'),noteBox=$node('div','reflection-panel');listBox.hidden=true;noteBox.hidden=true;
    fav.addEventListener('click',()=>toggleFavorite(item.id,'default'));
    list.addEventListener('click',()=>{listBox.hidden=!listBox.hidden;if(!listBox.hidden)renderFavoriteListPicker(listBox,item);});
-   note.addEventListener('click',()=>{noteBox.hidden=!noteBox.hidden;if(!noteBox.hidden)renderNotesPanel(noteBox,item);});
+   note.addEventListener('click',()=>{noteBox.hidden=!noteBox.hidden;if(!noteBox.hidden)renderReflectionPrompts(noteBox,item);});
    practiced.addEventListener('click',()=>markPracticeOutsideJourney(item));
    buttons.append(fav,list,note,practiced,listBox,noteBox);
    card.append(buttons);
   }
   const fav=buttons.querySelector('[data-card-fav]'),note=buttons.querySelector('[data-card-note]'),practiced=buttons.querySelector('[data-card-practiced]');
   fav.textContent=(favoriteIn(item.id,'default')?'♥':'♡')+' Favorite';fav.setAttribute('aria-pressed',String(favoriteIn(item.id,'default')));
-  note.textContent='✎ Reflect'+(countNotes(item.id)?' ('+countNotes(item.id)+')':'');
+  note.textContent='Reflect';
   practiced.textContent=practiceLabel(item.id);
  });
 }
