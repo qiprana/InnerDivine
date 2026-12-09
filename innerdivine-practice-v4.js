@@ -165,7 +165,7 @@ function renderNotesPanel(host,item){
  const row=$node('div','reflection-editor-actions'),save=$node('button','reflection-save','Save reflection'),cancel=$node('button','reflection-cancel','Cancel edit'),feedback=$node('span','reflection-feedback');
  cancel.type='button';cancel.hidden=true;save.type='button';
  row.append(save,cancel,feedback);host.append(textarea,row);
- const privacy=$node('p','reflection-subtitle','Saved in this browser, not an online account. Anyone using this browser profile may see it. ');const privacyLink=$node('a','','Data and Privacy');privacyLink.href='#backup';privacyLink.addEventListener('click',event=>{event.preventDefault();$('siteBackupOpen').click();});privacy.append(privacyLink);host.append(privacy);
+ const privacy=$node('p','reflection-subtitle','Saved in this browser, not in the cloud. Anyone using this browser profile may see it. ');const privacyLink=$node('a','','Data and Privacy');privacyLink.href='#backup';privacyLink.addEventListener('click',event=>{event.preventDefault();$('siteBackupOpen').click();});privacy.append(privacyLink);host.append(privacy);
  const entries=$node('div','reflection-list');host.append(entries);
  function redraw(){
   entries.replaceChildren();
