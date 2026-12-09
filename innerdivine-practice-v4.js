@@ -468,13 +468,15 @@ function renderHistory(){
   if(entry.date!==date){date=entry.date;group=$node('div','history-date-group');group.append($node('h3','history-date-heading',formatDate(date)));parent.append(group);}
   const item=getItem(entry.affirmationId),row=$node('button','history-row'),copy=$node('div','history-description');
   row.type='button';
-  copy.append($node('strong','',item?.title||entry.title||'Affirmation'),$node('span','',entry.day?'Journey · Day '+entry.day:'Explore'));
+  const timestamp=new Date(entry.recordedAt);const time=Number.isNaN(timestamp.getTime())?'':timestamp.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  const collection=item?.personal?'My Affirmations':TOPICS.find(t=>t.primary&&topicFor(item||{title:'',affirmation:''}).includes(t.id))?.name||'Explore';
+  copy.append($node('strong','',item?.title||entry.title||'Affirmation'),$node('span','',(entry.day?'Journey · Day '+entry.day:collection)+(time?' · '+time:'')));
   const count=countNotes(entry.affirmationId);
   row.append($node('span','history-check','✓'),copy,$node('span','history-notes',count?count+' reflection'+(count===1?'':'s'):''),$node('span','history-chevron','›'));
   row.addEventListener('click',()=>{
    const index=journey.sequence.findIndex(i=>pool[i]?.id===entry.affirmationId);
    if(entry.day&&index>=0){selectedDay=index+1;journeyView='panel';switchView('journey',true,false);renderJourney();scrollToVisibleSection($('journeyReader'),true);}
-   else if(item){selectedExploreId=item.id;selectedTopic='all';favoriteFilter='all';search='';$('exploreSearch').value='';exploreView='panel';document.querySelectorAll('#exploreViewSelector button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view==='panel')));renderTopics();switchView('explore',true,true);}
+   else if(item){selectedExploreId=item.id;selectedTopic=item.personal?'personal':'all';favoriteFilter='all';search='';$('exploreSearch').value='';exploreView='panel';document.querySelectorAll('#exploreViewSelector button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view==='panel')));renderTopics();switchView('explore',true,true);}
   });
   group.append(row);
  });
