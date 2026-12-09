@@ -25,18 +25,16 @@
   }
   function readEntries() {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return [];
-      const data = JSON.parse(raw);
+      const data = SpaceData.get(STORAGE_KEY, []);
       if (!Array.isArray(data)) return null;
       return data.map(normalized).filter(Boolean);
     } catch (err) {
       return null;
     }
   }
-  function saveEntries(entries) {
+  async function saveEntries(entries) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      await SpaceData.set(STORAGE_KEY, entries);
       return true;
     } catch (err) {
       return false;
@@ -167,10 +165,10 @@
         remove.type = "button";
         remove.textContent = "Delete";
         remove.setAttribute("aria-label", "Delete " + heading.textContent);
-        remove.addEventListener("click", function () {
+        remove.addEventListener("click", async function () {
           if (!window.confirm("Delete this affirmation from this browser?")) return;
           const current = readEntries();
-          if (current === null || !saveEntries(current.filter(function (x) { return x.id !== entry.id; }))) {
+          if (current === null || !await saveEntries(current.filter(function (x) { return x.id !== entry.id; }))) {
             status("Could not delete the affirmation. Browser storage may be unavailable.", true);
             return;
           }
@@ -187,7 +185,7 @@
         list.appendChild(article);
       });
     }
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
       const text = textInput.value.trim();
       if (!text) {
@@ -216,7 +214,7 @@
       } else {
         current.push({ id: newId(), title: titleInput.value.trim(), text, createdAt: new Date().toISOString(), ...context });
       }
-      if (!saveEntries(current)) {
+      if (!await saveEntries(current)) {
         status("Could not save. Browser storage may be blocked or full. Try downloading a backup.", true);
         return;
       }
@@ -230,70 +228,9 @@
       clearEditor();
       status("Editing canceled.", false);
     });
-    downloadButton.addEventListener("click", async function () {
-      const entries = readEntries();
-      if (entries === null || !entries.length) return;
-      try {
-        if (!window.InnerDivinePdfBackup) throw new Error("PDF export script unavailable");
-        await window.InnerDivinePdfBackup.download(entries);
-        backupStatus("PDF downloaded. Keep the original PDF for restoring later.", false);
-      } catch (err) {
-        backupStatus("Could not prepare the PDF backup in this browser. You can use the advanced JSON backup instead.", true);
-      }
-    });
-    if (jsonDownloadButton) jsonDownloadButton.addEventListener("click", function () {
-      const entries = readEntries();
-      if (entries === null || !entries.length) return;
-      const payload = JSON.stringify({ format: "innerdivine-personal-affirmations", version: 1, affirmations: entries }, null, 2);
-      const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "innerdivine-personal-affirmations.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      backupStatus("JSON backup downloaded. Keep it in a safe place.", false);
-    });
-    restoreInput.addEventListener("change", async function () {
-      const file = restoreInput.files && restoreInput.files[0];
-      restoreInput.value = "";
-      if (!file) return;
-      const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-      if (file.size > (isPdf ? 35 : 8) * 1024 * 1024) {
-        backupStatus("This backup is too large to import into browser storage.", true);
-        return;
-      }
-      try {
-        const data = isPdf
-          ? await window.InnerDivinePdfBackup.read(file)
-          : JSON.parse(await file.text());
-        const array = Array.isArray(data) ? data : data && data.affirmations;
-        if (!Array.isArray(array)) throw new Error("Invalid format");
-        const incoming = array.map(normalized).filter(Boolean);
-        if (!incoming.length) {
-          backupStatus("This file does not contain any valid affirmations.", true);
-          return;
-        }
-        const current = readEntries();
-        if (current === null) throw new Error("Storage unavailable");
-        if (!window.confirm("Import " + incoming.length + " affirmations into this browser? Existing entries will be kept.")) return;
-        const existingIds = new Set(current.map(function (x) { return x.id; }));
-        incoming.forEach(function (entry) {
-          if (existingIds.has(entry.id)) entry.id = newId();
-          existingIds.add(entry.id);
-        });
-        if (!saveEntries(current.concat(incoming))) throw new Error("Storage full");
-        clearEditor();
-        render();
-        backupStatus("Imported " + incoming.length + " affirmations into this browser.", false);
-        document.dispatchEvent(new CustomEvent("innerdivine:personal-saved"));
-      } catch (err) {
-        backupStatus(isPdf
-          ? "Could not restore this PDF. Please select the original PDF backup downloaded from InnerDivine, not an ordinary or scanned PDF."
-          : "Could not import that backup. Please select a valid InnerDivine JSON backup file.", true);
-      }
-    });
+    // Encrypted backups and restores are handled by the shared My Space dialog.
+    downloadButton.addEventListener("click", () => SpaceData.open({privacy:true}));
+    if(jsonDownloadButton)jsonDownloadButton.addEventListener("click", () => SpaceData.open({privacy:true}));
     window.addEventListener("storage", function (event) {
       if (event.key === STORAGE_KEY) render();
     });
