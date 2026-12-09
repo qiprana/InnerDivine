@@ -1,0 +1,2 @@
+// App-specific settings; reuse the same framework with a different database and route list.
+export const config=Object.freeze({appName:'Inner Divine',databaseName:'InnerDivineDB',defaultMinutes:15,defaultRoute:'index.html',routes:['index.html','affirmations.html','reflections.html','why-affirmations.html','about.html','acknowledgements.html','custom-affirmations.html','meditations.html','blogs.html','journey.html']});
