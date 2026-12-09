@@ -277,7 +277,7 @@
         }
         const current = readEntries();
         if (current === null) throw new Error("Storage unavailable");
-        if (!window.confirm("Import " + incoming.length + " affirmations into this browser? Existing entries will be kept.")) return;
+        if (window.InnerDivineRestoreUI ? !await window.InnerDivineRestoreUI.confirm({fileName:file.name,personalCount:incoming.length}) : !window.confirm("Import " + incoming.length + " affirmations into this browser? Existing entries will be kept.")) return;
         const existingIds = new Set(current.map(function (x) { return x.id; }));
         incoming.forEach(function (entry) {
           if (existingIds.has(entry.id)) entry.id = newId();
@@ -287,6 +287,7 @@
         clearEditor();
         render();
         backupStatus("Imported " + incoming.length + " affirmations into this browser.", false);
+        if(window.InnerDivineRestoreUI){window.InnerDivineRestoreUI.refresh();return;}
         document.dispatchEvent(new CustomEvent("innerdivine:personal-saved"));
       } catch (err) {
         backupStatus(isPdf
