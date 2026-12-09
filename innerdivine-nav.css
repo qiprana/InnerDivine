@@ -142,3 +142,11 @@ body .site-nav>a:focus-visible{
  body .site-nav{justify-content:center;gap:6px 14px}
  body .site-nav>a.brand{flex-basis:100%;justify-content:center;margin:0 0 3px}
 }
+
+/* Shared, labeled library controls: keep in the main navigation when space permits. */
+body nav.site-nav>.site-library-access{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:5px!important;padding:0 0 0 7px!important;border-left:1px solid #dfccd5!important;margin:0!important;flex-wrap:nowrap!important}
+body nav.site-nav .site-library-access .site-library-control:has(.library-control-label){display:inline-flex!important;align-items:center;gap:4px!important;width:auto!important;min-height:36px!important;padding:5px 6px!important;font:500 .9rem/1.25 Georgia,serif!important;white-space:nowrap;text-decoration:none!important}
+body nav.site-nav .site-library-access .site-library-search{flex:0 1 112px!important;width:112px!important;min-width:90px!important}
+body nav.site-nav .site-library-access .site-library-control[aria-pressed=true]{background:#efe4ed!important;color:#51334f!important}
+@media(min-width:1250px){body nav.site-nav{flex-wrap:nowrap!important;gap:clamp(4px,.65vw,10px)!important;padding:10px 14px!important}body nav.site-nav>a.brand{min-width:0!important;margin-right:auto!important;flex-basis:auto!important}body nav.site-nav .brand strong{font-size:1.2rem}body nav.site-nav .brand small{font-size:.72rem}body nav.site-nav>a:not(.brand){font-size:.91rem!important;padding-inline:3px!important}}
+@media(max-width:1249px){body nav.site-nav>.site-library-access{border-left:0!important;flex:1 1 100%!important;flex-wrap:wrap!important;padding:3px 0!important}}
