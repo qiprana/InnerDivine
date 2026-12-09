@@ -663,29 +663,46 @@ function renderHistory(){
  const parent=$('practiceHistoryList');if(!parent)return;
  parent.replaceChildren();
  const log=practiceLog.slice().sort((a,b)=>String(b.recordedAt).localeCompare(String(a.recordedAt)));
+ const heading=$('practiceHistory')?.querySelector('summary');
+ if(heading)heading.firstChild.textContent='Practice History ('+log.length+') ';
  const summary=$node('div','history-summary');
- const heading=$('practiceHistory')?.querySelector('summary');if(heading)heading.firstChild.textContent='Practice History ('+log.length+') ';
- summary.append($node('span','',''+log.length+' practices'),$node('span','',new Set(log.map(x=>x.date)).size+' active days'));
- parent.append(summary);
- if(!log.length){parent.append($node('p','history-empty','Your completed practices will appear here.'));return;}
+ summary.append($node('span','',log.length+' '+(log.length===1?'practice':'practices')),$node('span','',new Set(log.map(x=>x.date)).size+' active '+(new Set(log.map(x=>x.date)).size===1?'day':'days')));
+ const clear=$node('button','history-clear','Clear history');
+ clear.type='button';clear.disabled=!log.length;clear.title='Delete practice history only';
+ clear.addEventListener('click',()=>{
+  if(!practiceLog.length)return;
+  if(!confirm('Clear all practice history on this browser? This cannot be undone unless you have a backup. Your favorites, lists, affirmations, reflections and 21-day progress will stay.'))return;
+  practiceLog=[];saveLog();renderHistory();refreshPracticeIndicators();
+ });
+ summary.append(clear);parent.append(summary);
+ if(!log.length){parent.append($node('p','history-empty','No practice history yet. Your completed practices will appear here.'));return;}
+ const groups=new Map();
+ for(const entry of log){
+  const date=entry.date||dateKey(new Date(entry.recordedAt));
+  const key=date+'|'+(entry.affirmationId||entry.title||'unknown');
+  if(!groups.has(key))groups.set(key,{date,entry,count:0});
+  groups.get(key).count++;
+ }
  let date=null,group;
- log.forEach(entry=>{
-  if(entry.date!==date){date=entry.date;group=$node('div','history-date-group');group.append($node('h3','history-date-heading',formatDate(date)));parent.append(group);}
+ for(const {date:entryDate,entry,count} of groups.values()){
+  if(entryDate!==date){date=entryDate;group=$node('div','history-date-group');group.append($node('h3','history-date-heading',formatDate(date)));parent.append(group);}
   const item=getItem(entry.affirmationId),row=$node('button','history-row'),copy=$node('div','history-description');
   row.type='button';
-  const timestamp=new Date(entry.recordedAt);const time=Number.isNaN(timestamp.getTime())?'':timestamp.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  const timestamp=new Date(entry.recordedAt),time=Number.isNaN(timestamp.getTime())?'':timestamp.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
   const collection=item?.personal?'My Affirmations':TOPICS.find(t=>t.primary&&topicFor(item||{title:'',affirmation:''}).includes(t.id))?.name||'Explore';
-  copy.append($node('strong','',item?.title||entry.title||'Affirmation'),$node('span','',(entry.day?'Journey · Day '+entry.day:collection)+(time?' · '+time:'')));
-  const count=countNotes(entry.affirmationId);
-  row.append($node('span','history-check','✓'),copy,$node('span','history-notes',''),$node('span','history-chevron','›'));
+  copy.append($node('strong','',item?.title||entry.title||'Affirmation'),$node('span','',(entry.day?'Journey · Day '+entry.day:collection)+(time?' · Last '+time:'')));
+  const repetition=$node('span','history-repeat','× '+count);
+  repetition.setAttribute('aria-label',count+' practice '+(count===1?'session':'sessions'));
+  row.append($node('span','history-check','✓'),copy,repetition,$node('span','history-chevron','›'));
   row.addEventListener('click',()=>{
    const index=journey.sequence.findIndex(i=>pool[i]?.id===entry.affirmationId);
    if(entry.day&&index>=0){selectedDay=index+1;journeyView='panel';switchView('journey',true,false);renderJourney();scrollToVisibleSection($('journeyReader'),true);}
    else if(item){selectedExploreId=item.id;selectedTopic=item.personal?'personal':'all';favoriteFilter='all';search='';$('exploreSearch').value='';exploreView='panel';document.querySelectorAll('#exploreViewSelector button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view==='panel')));renderTopics();switchView('explore',true,true);}
   });
   group.append(row);
- });
+ }
 }
+
 $('journeySidebarToggle').addEventListener('click',()=>{const open=$('journeySidebar').classList.toggle('is-open');$('journeySidebarToggle').setAttribute('aria-expanded',String(open));});
 $('journeyComplete').addEventListener('click',()=>{
  const item=pool[journey.sequence[selectedDay-1]];
