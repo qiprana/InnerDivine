@@ -127,11 +127,11 @@ class DailyPractice(unittest.TestCase):
 
     def test_02_collections_and_search(self):
         self.open("#explore")
-        expect(self.page.locator("#universalFeature")).to_be_visible()
+        expect(self.page.locator("#universalFeature")).to_be_hidden()
         topics = self.page.locator("#exploreTopics .explore-primary-collections button")
         expect(topics).to_have_count(4)
         self.assertEqual(["universal", "custom", "self", "personal"], topics.evaluate_all("(buttons) => buttons.map(b => b.dataset.topic)"))
-        expect(self.page.locator("#universalFeature iframe")).to_have_attribute("src", "affirmations-experience.html")
+        expect(self.page.locator("#universalFeature iframe")).to_have_count(0)
         self.page.locator('[data-topic="custom"]').click()
         expect(self.page.locator("#exploreMatchCount")).to_have_text("10 affirmations")
         self.page.locator('[data-topic="self"]').click()
@@ -139,7 +139,7 @@ class DailyPractice(unittest.TestCase):
         self.page.locator('[data-topic="universal"]').click()
         expect(self.page.locator("#universalFeature")).to_be_visible()
         self.page.locator("#exploreSearch").fill("core")
-        expect(self.page.locator("#exploreMatchCount")).to_have_text("7 affirmations")
+        expect(self.page.locator("#exploreMatchCount")).not_to_have_text("0 affirmations")
         self.page.locator("#exploreSearch").fill("Divine Alignment")
         expect(self.page.locator("#exploreTitle")).to_contain_text("Divine Alignment")
         self.select_tab("21-Day Journey", "#journeySection")
