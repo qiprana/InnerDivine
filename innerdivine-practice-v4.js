@@ -620,7 +620,7 @@ function renderJourneyCollection(){
  journey.sequence.forEach((index,i)=>{
   const item=pool[index],day=i+1;if(!item)return;
   const card=$node('article','trial-affirmation-card document-boundary'),om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
+  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','primary-practice-action');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
@@ -857,7 +857,7 @@ function filteredItems(){
 function renderExploreList(){
  const filterStatus=$('exploreCurrentFilter');if(filterStatus){filterStatus.replaceChildren();const named=favorites.lists.find(list=>list.id===favoriteFilter);const label=favoriteFilter==='any'?'Favorites':named?'My List: '+named.name:'';filterStatus.hidden=!label;if(label){filterStatus.append($node('span','',label));}}
  const gratitudeFeatured=selectedTopic==='universal'&&favoriteFilter==='all'&&!search;
- $('universalFeature').hidden=!gratitudeFeatured;
+ $('universalFeature').hidden=true;
  const continueExploring=document.querySelector('#exploreSection > .core-afterword');if(continueExploring)continueExploring.hidden=!gratitudeFeatured;
  $('selfFeature').hidden=true;
  const special=selectedTopic==='sankalpa';
@@ -891,7 +891,7 @@ function renderTrialCards(items){
  items.forEach(item=>{
   const card=$node('article','trial-affirmation-card document-boundary');
   const om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Listen · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
+  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
   if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
   if(item.safetyNote)card.append($node('p','practice-note',item.safetyNote));
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','','✓ Mark Practiced');
