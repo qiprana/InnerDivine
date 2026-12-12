@@ -65,3 +65,20 @@ body .make-personal-icon{color:var(--aj-green)!important}
 body a:focus-visible,body button:focus-visible{outline-color:#619461!important}
 @media(max-width:900px){body nav.site-nav a.brand{flex-basis:auto!important;margin:0 auto!important;justify-content:center}body .aj-affirmation-brand-title{font-size:.9rem}}
 @media(max-width:600px){body nav.site-nav a.brand{flex-basis:100%!important;justify-content:center!important}body .aj-affirmation-logo{width:120px}body .aj-affirmation-brand-title{font-size:.95rem}}
+
+/* JoyWithin: shared colors for reflection, emotion, writing and library controls. */
+body .home-panel,body .home-option,body .home-more a,body .why-welcome,body .why-voice,body .why-example-section,body .why-example-result,body .dr-card,body .dr-workspace aside,body #drReader,body #drJourneyReader,body .emotion-card{background:var(--aj-ivory)!important;border-color:var(--aj-line)!important;color:var(--aj-ink)!important}
+body .home-option:nth-child(even),body .why-voice,body .dr-card:nth-child(even){background:#f2f9ee!important}
+body .home-option-icon,body .home-eyebrow,body .why-label,body .why-mini,body .dr-om{color:var(--aj-coral)!important}
+body .home-option p,body .home-intro,body .why-voice-note,body .dr-card p,body .reflection-subtitle,body .history-description span{color:var(--aj-text)!important}
+body .home-option a,body .home-more a,body .secondary-btn{color:var(--aj-green)!important;border-color:#b8d0b3!important;background:#fffdf7!important}
+body #personalWorkspace #personalCreatePanel #personalized-library,body #personalWorkspace .personalized-item,body #personalWorkspace .pa-numbered-step,body .pa-context-details,body .reflection-entry{background:#fffdf7!important;border-color:var(--aj-line)!important;color:var(--aj-ink)!important}
+body .daily-shell textarea,body .daily-shell input:not([type=range]),body .daily-shell select,body .dr-card textarea,body #siteBackupDialog input{background:#fffefa!important;border-color:#b8d0b3!important;color:var(--aj-ink)!important}
+body .dr-category button,body .dr-views button,body .why-example-tabs button,body .reflection-save,body #siteBackupDialog .backup-control-row button,body #backupRestoreConfirm button{color:var(--aj-green)!important;background:#fffdf7!important;border-color:#b8d0b3!important}
+body .dr-category button[aria-pressed=true],body .dr-views button[aria-pressed=true],body .why-example-tabs button[aria-pressed=true],body #backupRestoreConfirm button[value=restore]{background:var(--aj-green)!important;color:#fff!important}
+body #drProgressFill,body #journeyProgress{background:linear-gradient(90deg,#99be36,#31583a)!important}
+body .why-reflection-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+body .why-reflection-benefits .card{padding:18px}
+body .why-reflection-benefits .card h3{margin:0 0 8px}
+body .why-reflection-benefits .card p{margin:0;color:var(--aj-text)!important}
+@media(max-width:650px){body .why-reflection-benefits{grid-template-columns:1fr}}
