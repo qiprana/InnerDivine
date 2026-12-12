@@ -1,0 +1,67 @@
+/* AatmikJoy / Joy of Affirmations — preview visual layer only.
+   Brand palette from AatmikJoy joyful-unified-heroes.css; layout and storage unchanged. */
+:root{
+ --aj-ink:#294e38;--aj-text:#41654b;--aj-ivory:#fffdf7;--aj-sage:#e5f3df;--aj-mint:#ddf2d9;--aj-peach:#ffe2cc;--aj-sun:#ffe3b2;--aj-line:#d5e4d0;--aj-coral:#b04b37;--aj-green:#31583a;
+ --ink:#294e38;--muted:#526b56;--plum:#31583a;--plum-deep:#294e38;--rose:#ffe2cc;--gold:#a87532;--cream:#fffdf7;--paper:#eff7e9;--paper-deep:#e5f3df;--line:#d5e4d0;--sage:#e5f3df;--sage-dark:#31583a;
+ --id-ink:#294e38;--id-plum:#31583a;--id-gold:#a87532;--id-border:#d5e4d0;--id-muted:#526b56;--id-paper:#fffdf7;--id-cream:#f5faef;
+}
+html,body{background:#fffdf7!important;color:var(--aj-ink)!important}
+body nav.site-nav{background:linear-gradient(90deg,#fffbf3,#fffef9 55%,#fbfff7)!important;border-bottom-color:var(--aj-line)!important;box-shadow:0 2px 12px #294e3809!important}
+body nav.site-nav a.brand{display:flex!important;align-items:center;gap:11px;letter-spacing:0!important;flex:0 1 auto;min-width:0}
+body .aj-affirmation-logo{display:block;width:clamp(112px,11vw,158px);height:auto;flex:none}
+body .aj-affirmation-brand-title{border-left:1px solid #a5c4a6;padding-left:11px;color:var(--aj-ink);font:italic 500 1rem/1.25 Georgia,serif;white-space:nowrap}
+body nav.site-nav a:not(.brand),body nav.site-nav .site-library-control{color:var(--aj-ink)!important}
+body nav.site-nav a.active,body nav.site-nav a[aria-current=page]{color:var(--aj-green)!important;border-bottom-color:var(--aj-green)!important;background:transparent!important}
+body nav.site-nav .site-library-search input{background:var(--aj-ivory)!important;border-color:var(--aj-line)!important;color:var(--aj-ink)!important}
+body nav.site-nav .site-library-control:hover,body nav.site-nav .site-library-control[aria-pressed=true]{background:var(--aj-sage)!important}
+body header.hero{background:radial-gradient(ellipse at 8% 18%,#ffd9a4b0,transparent 55%),radial-gradient(ellipse at 93% 28%,#b8e9bebf,transparent 55%),linear-gradient(117deg,#fff1db,#fffdf3 49%,#e4f4e1)!important;border-bottom-color:var(--aj-line)!important}
+body header.hero::after{background:none!important}
+body header.hero h1,body header.hero .subtitle{color:var(--aj-ink)!important}
+body header.hero .eyebrow,body header.hero .theme-line{color:var(--aj-coral)!important}
+body header.hero .theme-line::after{content:"";display:block;width:90px;height:17px;margin:6px auto 0;background:url("assets/aatmikjoy-waves-mark.svg") center/contain no-repeat}
+body h1,body h2,body h3,body .profile-name{color:var(--aj-ink)!important}
+body .section,body .story-panel,body .profile-card{border-color:var(--aj-line)!important}
+body .card,body .welcome-card,body .template-card,body .profile-card,body .application-question,body .application-result,body .story-panel{background:var(--aj-ivory)!important;border-color:var(--aj-line)!important;color:var(--aj-ink)!important}
+body .card:nth-child(3n+2),body .welcome-card:nth-child(3n+2){background:#f2f9ee!important}
+body .card:nth-child(3n+3),body .welcome-card:nth-child(3n+3){background:#fff4e7!important}
+body .card::before{background:linear-gradient(#a5c4a6,#d5e4d0)!important}
+body .page-kicker,body .story-eyebrow,body .practice-eyebrow,body .reader-eyebrow{color:var(--aj-coral)!important}
+body .site-footer{background:linear-gradient(90deg,#e5f3df,#fff4e4)!important;border-color:var(--aj-line)!important;color:var(--aj-text)!important}
+body .site-footer a,body .practice-reminder a,body .practice-reminder,body .practice-intention{color:var(--aj-text)!important}
+body nav#dailyPracticeNav{background:#fffdf7f7!important;border-bottom-color:var(--aj-line)!important;box-shadow:0 3px 12px #294e3809!important}
+body #affirmationTabs.practice-choice-inner>button{color:var(--aj-text)!important}
+body #affirmationTabs.practice-choice-inner>button[aria-selected=true]{color:var(--aj-ink)!important;border-bottom-color:var(--aj-green)!important}
+body #exploreTopics .explore-primary-collections button.explore-topic{background:#fffdf7!important;color:var(--aj-ink)!important;border-color:var(--aj-line)!important;box-shadow:none!important}
+body #exploreTopics .explore-primary-collections button.explore-topic[aria-pressed=true]{background:#dcefd7!important;color:var(--aj-ink)!important;border-color:#89ae83!important;box-shadow:inset 0 -2px 0 #619461!important}
+body #exploreTopics .explore-primary-collections .collection-mark{color:var(--aj-green)!important}
+body #exploreTopics .explore-secondary-tags{border-color:var(--aj-line)!important}
+body #exploreTopics .explore-secondary-tags button.explore-topic{background:#f5faef!important;border-color:var(--aj-line)!important;color:var(--aj-text)!important}
+body #exploreTopics .explore-secondary-tags button.explore-topic[aria-pressed=true]{background:var(--aj-green)!important;color:white!important}
+body #journeySection .day-rail,body #exploreSection .explore-sidebar,body #exploreResults,body #exploreWorkspace .explore-list{background:linear-gradient(150deg,#fffdf7,#eff7e9)!important;border-color:var(--aj-line)!important}
+body #journeySection .day-content,body #exploreReader,body .trial-affirmation-card{background:linear-gradient(135deg,#fffdf7,#f5faef)!important;border-color:var(--aj-line)!important;color:var(--aj-ink)!important;box-shadow:none!important}
+body #journeySection .affirmation-words,body #exploreReader .affirmation-words,body .trial-words{background:#fffefa!important;border-color:var(--aj-line)!important;border-top-color:#8eb685!important;color:var(--aj-ink)!important}
+body #journeyWords,body #exploreWords,body .affirmation-text-flow,body .trial-words{color:var(--aj-ink)!important}
+body .affirmation-emphasis{color:var(--aj-green)!important;background:#e5f3df!important}
+body .document-om{color:var(--aj-coral)!important}
+body .practice-topic-tag{background:#e5f3df!important;color:var(--aj-green)!important;border-color:var(--aj-line)!important}
+body #exploreResults .explore-result,body #journeySection .journey-day-button{color:var(--aj-ink)!important;border-color:var(--aj-line)!important}
+body #exploreResults .explore-result[aria-current=true],body #journeySection .journey-day-button[aria-current=true]{background:#e5f3df!important;color:var(--aj-ink)!important}
+body #exploreResults .explore-result:hover,body #journeySection .journey-day-button:hover{background:#f0f7ec!important}
+body #exploreResults .explore-result-source{display:block;color:var(--aj-text);font-size:.76rem}
+body .reader-action-row button,body .journey-quiet-actions button,body #exploreViewSelector button,body #journeyViewSelector button{background:#fffdf7!important;color:var(--aj-green)!important;border-color:#b8d0b3!important}
+body .reader-action-row button.primary-practice-action,body .journey-quiet-actions button.primary-practice-action,body .primary-btn,body .link-btn{background:var(--aj-green)!important;color:white!important;border-color:var(--aj-green)!important}
+body #exploreViewSelector button[aria-pressed=true],body #journeyViewSelector button[aria-pressed=true]{background:#dcefd7!important;color:var(--aj-ink)!important}
+body .reflection-panel,body .favorite-editor,body .pa-saved-context,body #personalized-library,body #practiceHistory,body #siteBackupDialog,body #backupRestoreConfirm{background:#f5faef!important;color:var(--aj-ink)!important;border-color:var(--aj-line)!important}
+body #practiceHistory>summary,body #practiceHistory .history-description strong,body #practiceHistory .history-summary{color:var(--aj-ink)!important}
+body #practiceHistory .history-repeat{background:#e5f3df!important;color:var(--aj-green)!important}
+body #practiceHistory .history-row,body #practiceHistory .history-summary{border-color:var(--aj-line)!important}
+body #practiceHistory .history-date-heading{color:var(--aj-coral)!important}
+body #practiceHistory .history-row:hover{background:#e5f3df!important}
+body .personal-guidance-tabs button{color:var(--aj-ink)!important}
+body .personal-guidance-tabs button[aria-expanded=true]{border-bottom-color:var(--aj-green)!important}
+body .make-personal-guide,body .callout,body .practice-block{background:#f2f9ee!important;border-color:var(--aj-line)!important;color:var(--aj-ink)!important}
+body .make-personal-step{background:#fffdf7!important;border-color:var(--aj-line)!important;color:var(--aj-green)!important}
+body .make-personal-icon{color:var(--aj-green)!important}
+body a:focus-visible,body button:focus-visible{outline-color:#619461!important}
+@media(max-width:900px){body nav.site-nav a.brand{flex-basis:auto!important;margin:0 auto!important;justify-content:center}body .aj-affirmation-brand-title{font-size:.9rem}}
+@media(max-width:600px){body nav.site-nav a.brand{flex-basis:100%!important;justify-content:center!important}body .aj-affirmation-logo{width:120px}body .aj-affirmation-brand-title{font-size:.95rem}}
