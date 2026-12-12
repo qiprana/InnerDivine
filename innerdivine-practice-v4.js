@@ -5,13 +5,13 @@ const $=id=>document.getElementById(id);
 const STORE={journey:'innerDivine21DayJourneyV3',legacy:'innerDivine30DayJourneyV2',history:'innerDivineJourneyHistoryV1',log:'innerDivinePracticeLogV1',notes:'innerDivineNotesV1',favorites:'innerDivineFavoritesV1',personal:'innerdivine.personalizedAffirmations.v1'};
 const DAY_COUNT=21;
 const TOPICS=[
- {id:'universal',name:'Core Affirmations',primary:true},
- {id:'custom',name:'Custom Affirmations',primary:true},
- {id:'self',name:'Self-Affirmations',primary:true},
+ {id:'universal',name:'Gratitude & Connection',primary:true},
+ {id:'custom',name:'Everyday Wellbeing',primary:true},
+ {id:'self',name:'Knowing Yourself',primary:true},
  {id:'personal',name:'My Affirmations',primary:true},
  {id:'all',name:'All Affirmations'},
- {id:'examples',name:'Personalized Affirmations'},
- {id:'around',name:'Divine Around Us'},
+ {id:'examples',name:'Life Situations'},
+ {id:'around',name:'Connection with Life'},
  {id:'sankalpa',name:'My Daily Sankalpa'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
  {id:'love',name:'Love & Relationships',test:/love|kind|relationship|friend|family|dignity|respect|compassion|care|heart/i},
@@ -33,12 +33,12 @@ pool.forEach(item=>{
  if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}
 });
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
-pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Core Affirmations · '+item.title;}else if(i<17){item.tags.unshift('custom');if(![7,15,16].includes(i))item.tags.push('around');item.sourceTitle='Custom Affirmations · '+item.title;}else{item.tags.unshift('self');item.sourceTitle='Self-Affirmations · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
+pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Gratitude & Connection · '+item.title;}else if(i<17){item.tags.unshift('custom');if(![7,15,16].includes(i))item.tags.push('around');item.sourceTitle='Everyday Wellbeing · '+item.title;}else{item.tags.unshift('self');item.sourceTitle='Knowing Yourself · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
 // Append library examples after existing journey items to preserve saved indexes.
 for(const example of (typeof PERSONALIZED_EXAMPLES==='undefined'?[]:PERSONALIZED_EXAMPLES)){
  const existing=pool.find(item=>item.affirmation===example.affirmation);
  if(existing){existing.tags=[...new Set([...existing.tags,'examples','universal'])];existing.keywords=[existing.keywords,example.keywords].filter(Boolean).join(' ');if(example.safetyNote)existing.safetyNote=example.safetyNote;continue;}
- const item={...example,id:'aff-'+hash(example.affirmation),poolIndex:pool.length,sourceTitle:'Personalized Affirmations · '+example.title,tags:['examples','universal',...TOPICS.filter(t=>t.test&&t.test.test(example.title+' '+example.affirmation)).map(t=>t.id)]};
+ const item={...example,id:'aff-'+hash(example.affirmation),poolIndex:pool.length,sourceTitle:'Life Situations · '+example.title,tags:['examples','universal',...TOPICS.filter(t=>t.test&&t.test.test(example.title+' '+example.affirmation)).map(t=>t.id)]};
  pool.push(item);
 }
 const byId=new Map(pool.map(item=>[item.id,item]));
@@ -851,7 +851,7 @@ function filteredItems(){
  else if(favoriteFilter!=='all')items=items.filter(x=>favoriteIn(x.id,favoriteFilter));
  const normalize=value=>String(value||'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const q=normalize(search);
- const searchable=item=>[item.title,item.affirmation,item.sourceTitle,item.keywords,...TOPICS.filter(t=>(item.personal&&t.id==='personal')||topicFor(item).includes(t.id)||t.id==='all').map(t=>t.name)].map(normalize).join(' ');
+ const searchable=item=>[item.title,item.affirmation,item.sourceTitle,item.keywords,item.tags?.includes('universal')?'core universal gratitude':'',item.tags?.includes('custom')?'custom everyday':'',item.tags?.includes('self')?'self affirmations':'',...TOPICS.filter(t=>(item.personal&&t.id==='personal')||topicFor(item).includes(t.id)||t.id==='all').map(t=>t.name)].map(normalize).join(' ');
  return items.filter(item=>!item.sourceUnverified).filter(item=>(selectedTopic==='all'||(selectedTopic==='personal'?item.personal:topicFor(item).includes(selectedTopic)))&&(!q||q.split(/\s+/).every(term=>searchable(item).includes(term))));
 }
 function renderExploreList(){
