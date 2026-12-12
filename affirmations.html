@@ -563,15 +563,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
 <label for="personalized-text">Your affirmation</label>
 <textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
-<details class="pa-context-details" data-pa-context>
-<summary>Optional notes to save with this affirmation</summary>
-<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
-<div class="pa-context-inputs">
-<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
-<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
-<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
-</div>
-</details>
+<div hidden aria-hidden="true"><input type="hidden" data-pa-situation><input type="hidden" data-pa-intention><input type="hidden" data-pa-action></div>
 <div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
 </form>
 <p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
