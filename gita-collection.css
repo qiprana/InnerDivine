@@ -1,0 +1,8 @@
+/* Bhagavad Gītā companion content uses the existing practice card palette. */
+.gita-companion{box-sizing:border-box;max-width:100%;margin:16px auto;padding:18px;display:grid;gap:10px;border:1px solid var(--aj-line,#d7e1dc);border-radius:12px;background:var(--aj-ivory,#fffdf8);text-align:center;overflow-wrap:anywhere}
+.gita-companion p,.gita-companion h4,.gita-companion h3{margin:0!important}
+.gita-companion h4,.gita-companion h3{font-size:1rem;font-weight:600;color:var(--aj-ink,#294e38)}
+.gita-companion .gita-verse{white-space:pre-line;font:500 clamp(1.12rem,2.3vw,1.48rem)/1.9 "Noto Sans Devanagari","Kohinoor Devanagari",Mangal,serif!important;padding:14px 8px;border-radius:8px;background:var(--aj-sage,#e8f1e4);color:var(--aj-ink,#294e38);overflow-wrap:anywhere}
+.gita-companion .gita-question{font-weight:600;font-size:1.1rem}
+.gita-reflection-link{display:inline-block;justify-self:center;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--aj-green,#3c6453)!important}
+@media(max-width:650px){.gita-companion{padding:12px}}

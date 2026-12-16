@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+const gitaRows=Array.isArray(window.INNERDIVINE_GITA)?window.INNERDIVINE_GITA:[];
 const questions=[
 ['Beyond My Roles','Who am I when I set aside all my titles, roles, and responsibilities?'],
 ['Self-Compassion','Am I extending to myself the same compassion that I offer others?'],
@@ -97,7 +98,9 @@ const promptCollections=[
  ['Rest and Renewal','What gives me a sense of renewal, and how can I make space for it?']]]
 ];
 promptCollections.push(...[["Affirmations & Inner Divine",[["Understanding Inner Divine","What do I understand by Inner Divine?"],["Divine Alignment","What does divine alignment mean to me? How do my daily choices, words and actions reflect my deeper purpose?"],["An Instrument of Love","What does it mean to me to be an instrument of love?"],["A Channel of Grace","What do I understand by grace, and how might I share it with those around me?"],["Healthy Body, Loving Mind","What does a healthy body and a loving mind mean to me?"],["Pure Thoughts, Sweet Words, Selfless Deeds","What do pure thoughts, sweet words and selfless deeds mean to me in everyday life?"],["Love, Dignity & Respect","How do I understand love, dignity and respect? How do I express them in my relationships?"],["Radiating Love & Blessings","What does it mean to radiate love and blessings through my thoughts and interactions?"],["Connected to the Divine","What does being connected to the divine mean to me?"],["Inner Connection & Serenity","What helps me feel connected with my inner self and recognize serenity in others?"],["Recognising Virtues & Joy","What does joy mean to me? How do I experience joy when I recognize and appreciate the virtues in others?"],["Joy Through Connection","What do I discover about joy when I connect with and learn from other people?"],["Healthy Body, Creative Mind","How do I nurture a resilient body and a constructive, creative, loving mind?"],["Restful Sleep","What does rest and renewal mean to me, and how can I make space for them?"]]]]);
+if(gitaRows.length)promptCollections.push(['Bhagavad Gītā',gitaRows.map(row=>[row.title+' · '+row.source.split(' · ')[1],row.question])]);
 const generatedItems=promptCollections.flatMap(([category,rows])=>rows.map(([title,question])=>({title,question,category,id:'journal-theme-'+hash(category+'|'+question)})));
+const gitaById=new Map(gitaRows.map(row=>['journal-theme-'+hash('Bhagavad Gītā|'+row.question),row]));
 let promptCategory=promptCollections[0][0],promptIndex=0;
 function personalAffirmationPrompts(){
  try{
@@ -120,6 +123,12 @@ function promptReader(item,next){
  const panel=card(item,true);
  const tag=panel.querySelector('.dr-card-tag');
  if(tag)tag.textContent=item.category||'Journal';else panel.querySelector('h2').before(node('p','dr-card-tag',item.category||'Journal'));
+ const related=gitaById.get(item.id);
+ if(related){
+  const context=node('section','gita-companion');context.append(node('p','dr-card-tag',related.source));
+  const verse=node('p','gita-verse',related.verse);verse.lang='sa';context.append(verse,node('h3','','Meaning'),node('p','',related.meaning),node('h3','','Affirmation'),node('p','dr-intention',related.affirmation));
+  const link=node('a','gita-reflection-link','Practice this affirmation');link.href='affirmations.html#gita-'+related.id;context.append(link);panel.querySelector('.dr-question').before(context);
+ }
  if(item.sourceAffirmation)panel.querySelector('.dr-question').before(node('p','dr-question',item.sourceAffirmation));
  if(next){const controls=node('div','dr-prompt-nav');controls.append(button('Another prompt →',next));panel.querySelector('.dr-question').before(controls);}
  return panel;
@@ -157,5 +166,17 @@ function render(){
  if(mode==='journey'){renderJourney();return;}if(mode==='write'){renderWrite();return;}
  renderExplore();
 }
-document.querySelectorAll('.dr-tabs [data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;render();}));document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render();}));window.addEventListener('storage',e=>{if(e.key===key)render();});render();
+document.querySelectorAll('.dr-tabs [data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;render();}));document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render();}));window.addEventListener('storage',e=>{if(e.key===key)render();});
+function openGitaHash(){
+ const fragment=location.hash.slice(1);
+ if(gitaRows.length&&(fragment==='gita'||fragment.startsWith('gita-'))){
+  mode='explore';promptCategory='Bhagavad Gītā';
+  const target=gitaRows.findIndex(row=>row.id===fragment.slice(5));promptIndex=target<0?0:target;view='panel';
+  render();
+  return true;
+ }
+ return false;
+}
+window.addEventListener('hashchange',openGitaHash);
+if(!openGitaHash())render();
 })();

@@ -4,11 +4,13 @@
 const $=id=>document.getElementById(id);
 const STORE={journey:'innerDivine21DayJourneyV3',legacy:'innerDivine30DayJourneyV2',history:'innerDivineJourneyHistoryV1',log:'innerDivinePracticeLogV1',notes:'innerDivineNotesV1',favorites:'innerDivineFavoritesV1',personal:'innerdivine.personalizedAffirmations.v1'};
 const DAY_COUNT=21;
+const gitaRows=Array.isArray(window.INNERDIVINE_GITA)?window.INNERDIVINE_GITA:[];
 const TOPICS=[
  {id:'universal',name:'Gratitude & Connection',primary:true},
  {id:'custom',name:'Everyday Wellbeing',primary:true},
  {id:'self',name:'Knowing Yourself',primary:true},
  {id:'personal',name:'My Affirmations',primary:true},
+ ...(gitaRows.length?[{id:'gita',name:'Bhagavad Gītā'}]:[]),
  {id:'all',name:'All Affirmations'},
  {id:'examples',name:'Life Situations'},
  {id:'around',name:'Connection with Life'},
@@ -41,6 +43,12 @@ for(const example of (typeof PERSONALIZED_EXAMPLES==='undefined'?[]:PERSONALIZED
  const item={...example,id:'aff-'+hash(example.affirmation),poolIndex:pool.length,sourceTitle:'Life Situations · '+example.title,tags:['examples','universal',...TOPICS.filter(t=>t.test&&t.test.test(example.title+' '+example.affirmation)).map(t=>t.id)]};
  pool.push(item);
 }
+// Append Gītā after the legacy pool: saved journey indexes and rotations remain unchanged.
+const legacyPoolLength=pool.length;
+for(const row of gitaRows){
+ const item={title:row.title,affirmation:row.affirmation,id:'journal-theme-'+hash('Bhagavad Gītā|'+row.question),poolIndex:pool.length,sourceTitle:row.source,keywords:'Bhagavad Gita Geetha '+row.source+' '+row.theme,gita:row,tags:['gita',...TOPICS.filter(t=>t.test&&t.test.test(row.title+' '+row.affirmation)).map(t=>t.id)]};
+ pool.push(item);
+}
 const byId=new Map(pool.map(item=>[item.id,item]));
 function safeGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(error){return fallback;}}
 function safeSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(error){alert('This browser could not save your changes. Check available storage or private browsing settings.');return false;}}
@@ -51,8 +59,8 @@ function shuffle(items){const arr=items.slice();for(let i=arr.length-1;i>0;i--){
 function balancedSequence(locked){
  const fixed=locked||{};
  const used=new Set(Object.values(fixed));
- const within=shuffle(pool.map((_,i)=>i).filter(i=>pool[i].within&&!used.has(i)&&!pool[i].sourceUnverified&&!pool[i].example));
- const around=shuffle(pool.map((_,i)=>i).filter(i=>!pool[i].within&&!used.has(i)&&!pool[i].sourceUnverified&&!pool[i].example));
+ const within=shuffle(pool.map((_,i)=>i).filter(i=>pool[i].within&&!used.has(i)&&!pool[i].sourceUnverified&&!pool[i].example&&!pool[i].gita));
+ const around=shuffle(pool.map((_,i)=>i).filter(i=>!pool[i].within&&!used.has(i)&&!pool[i].sourceUnverified&&!pool[i].example&&!pool[i].gita));
  const seq=Array(DAY_COUNT);
  for(let i=0;i<DAY_COUNT;i++){
   if(Object.prototype.hasOwnProperty.call(fixed,i)){seq[i]=fixed[i];continue;}
@@ -63,7 +71,7 @@ function balancedSequence(locked){
  }
  return seq;
 }
-function validSequence(seq){return Array.isArray(seq)&&seq.length===DAY_COUNT&&new Set(seq).size===DAY_COUNT&&seq.every(i=>Number.isInteger(i)&&i>=0&&i<pool.length);}
+function validSequence(seq){return Array.isArray(seq)&&seq.length===DAY_COUNT&&new Set(seq).size===DAY_COUNT&&seq.every(i=>Number.isInteger(i)&&i>=0&&i<legacyPoolLength);}
 function loadJourney(){
  const existing=safeGet(STORE.journey,null);
  if(existing&&validSequence(existing.sequence))return {sequence:existing.sequence,completed:existing.completed&&typeof existing.completed==='object'?existing.completed:{},selectedDay:Math.min(DAY_COUNT,Math.max(1,Number(existing.selectedDay)||1)),startedAt:existing.startedAt||dateKey(new Date())};
@@ -85,8 +93,8 @@ if(journey.sequence.some(i=>pool[i]?.sourceUnverified)){
  const used=new Set(journey.sequence.filter(i=>!pool[i]?.sourceUnverified));
  journey.sequence=journey.sequence.map(i=>{
   if(!pool[i]?.sourceUnverified)return i;
-  const replacement=pool.findIndex((item,index)=>!item.sourceUnverified&&!used.has(index)&&item.within);
-  const next=replacement>=0?replacement:pool.findIndex((item,index)=>!item.sourceUnverified&&!used.has(index));
+  const replacement=pool.findIndex((item,index)=>!item.sourceUnverified&&!item.gita&&!used.has(index)&&item.within);
+  const next=replacement>=0?replacement:pool.findIndex((item,index)=>!item.sourceUnverified&&!item.gita&&!used.has(index));
   if(next<0)return i;
   used.add(next);return next;
  });
@@ -400,12 +408,25 @@ function renderReflectionPrompts(host,item){
  host.replaceChildren();
  host.append($node('strong','','Pause and reflect'));
  const themePrompts={purpose:'What does purpose mean to me?',love:'What does love mean to me?',wellbeing:'What is my body asking me to notice today?',peace:'What does peace mean to me?',gratitude:'What does gratitude mean to me?',strength:'What does inner strength mean to me?'};
- const prompts=REFLECTION_PROMPTS[item.title]||["What do I understand from this affirmation?",...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id]),'What feeling or thought needs my attention today?','What small action would bring me closer to the way I wish to live?'];
+ const prompts=item.gita?[item.gita.question]:REFLECTION_PROMPTS[item.title]||["What do I understand from this affirmation?",...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id]),'What feeling or thought needs my attention today?','What small action would bring me closer to the way I wish to live?'];
  const list=$node('ul','affirmation-reflection-prompts');prompts.forEach(q=>list.append($node('li','',q)));host.append(list);
  host.append($node('p','reflection-subtitle','Take a moment to consider these questions. Write your thoughts if you wish.'));
  const editor=$node('div','affirmation-reflection-editor');host.append(editor);renderNotesPanel(editor,item);
 }
 function matchingMeaning(item){return null;}
+function gitaContext(item){
+ const section=$node('section','gita-companion');
+ section.append($node('p','reader-eyebrow',item.gita.source));
+ const verse=$node('p','gita-verse',item.gita.verse);verse.lang='sa';section.append(verse);
+ section.append($node('h4','','Meaning'),$node('p','',item.gita.meaning),$node('h4','','Reflect within'),$node('p','gita-question',item.gita.question));
+ const link=$node('a','gita-reflection-link','Explore this reflection');link.href='reflections.html#gita-'+item.gita.id;section.append(link);
+ return section;
+}
+function syncGitaTab(){
+ const selected=mode==='explore'&&selectedTopic==='gita'&&favoriteFilter==='all'&&!search;
+ const button=$('gitaMode');if(button){button.setAttribute('aria-selected',String(selected));$('exploreMode').setAttribute('aria-selected',String(mode==='explore'&&!selected));$('exploreSection').setAttribute('aria-labelledby',selected?'gitaMode':'exploreMode');}
+}
+
 function refreshAffirmationButtons(){
  const dayItem=pool[journey.sequence[selectedDay-1]],exploreItem=getItem(selectedExploreId);
  const values=[['journey',dayItem],['explore',exploreItem]];
@@ -751,14 +772,14 @@ function renderCardTags(host,item){
 }
 function topicFor(item){return item.tags&&item.tags.length?item.tags:TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);}
 function renderTopics(){
- const host=$('exploreTopics');host.replaceChildren();
+ const host=$('exploreTopics');host.replaceChildren();syncGitaTab();
  const primary=$node('div','explore-primary-collections'),secondary=$node('div','explore-secondary-tags');
  primary.setAttribute('role','group');primary.setAttribute('aria-label','Affirmation collections');secondary.setAttribute('role','group');secondary.setAttribute('aria-label','Affirmation tags');host.append(primary,secondary);
  TOPICS.forEach(topic=>{
   const button=$node('button','explore-topic',topic.name);button.type='button';button.dataset.topic=topic.id;
   if(topic.primary){const mark=$node('span','collection-mark',({universal:'✧',custom:'✿',self:'♡',personal:'◇'})[topic.id]);mark.setAttribute('aria-hidden','true');button.prepend(mark);}
   button.setAttribute('aria-pressed',String(topic.id===selectedTopic&&favoriteFilter==='all'));
-  button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
+  button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';if(topic.id==='gita'||location.hash.startsWith('#gita'))history.replaceState(null,'',location.pathname+(topic.id==='gita'?'#gita':'#explore'));renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
   (topic.primary?primary:secondary).append(button);
  });
 }
@@ -893,6 +914,7 @@ function renderTrialCards(items){
   const om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
   card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
   if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
+  if(item.gita)card.append(gitaContext(item));
   if(item.safetyNote)card.append($node('p','practice-note',item.safetyNote));
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','','✓ Mark Practiced');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
@@ -921,6 +943,7 @@ function renderExploreReader(){
  $('exploreComplete').setAttribute('aria-pressed',String(completed));
  const explanation=$('exploreMeaning');explanation.replaceChildren();
  if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;explanation.append(meaning);}}
+ if(item.gita)explanation.append(gitaContext(item));
  if(item.safetyNote)explanation.append($node('p','practice-note',item.safetyNote));
  explanation.hidden=!explanation.children.length;
  $('exploreFavoritePanel').hidden=true;$('exploreNotesPanel').hidden=true;
@@ -986,6 +1009,7 @@ function scrollToVisibleSection(target,smooth){
 }
 function switchView(name,updateHash=true,scroll=false){
  const requested=String(name||'journey').replace(/^#/,'');
+ const gitaRequest=gitaRows.length&&(requested==='gita'||requested.startsWith('gita-'));
  const aliases={
   today:'journey','21-day':'journey',journey:'journey',
   contemplation:'explore',collection:'explore',around:'explore',within:'explore',self:'explore',core:'explore',
@@ -994,7 +1018,14 @@ function switchView(name,updateHash=true,scroll=false){
   saved:'create',savedAffirmations:'create','saved-affirmations':'create','personalized-library':'create',
   'personalizedKeyIdea':'create','custom-examples':'create'
  };
- mode=['journey','explore','create'].includes(requested)?requested:(aliases[requested]||'journey');
+ mode=gitaRequest?'explore':['journey','explore','create'].includes(requested)?requested:(aliases[requested]||'journey');
+ if(gitaRequest){
+  selectedTopic='gita';favoriteFilter='all';search='';$('exploreSearch').value='';
+  const target=pool.find(item=>item.gita&&item.gita.id===requested.slice(5));
+  if(target)selectedExploreId=target.id;
+  renderTopics();
+ }else if(requested==='explore'&&selectedTopic==='gita'){selectedTopic='universal';renderTopics();}
+
  for(const key of ['journey','explore','create']){
   const tab=$(key+'Mode');
   if(tab)tab.setAttribute('aria-selected',String(key===mode));
@@ -1004,6 +1035,7 @@ function switchView(name,updateHash=true,scroll=false){
  $('contemplationSection').hidden=true;
  $('personalWorkspace').hidden=mode!=='create';
  $('createSection').hidden=mode!=='create';
+ syncGitaTab();
  if(requested==='favorites'||requested==='lists'||requested==='search'){selectedTopic='all';favoriteFilter=requested==='favorites'?'any':'all';search=new URLSearchParams(location.search).get('q')||'';$('exploreSearch').value=search;renderTopics();}
  if(requested==='examples'){selectedTopic='examples';favoriteFilter='all';search='';$('exploreSearch').value='';renderTopics();}
  if(mode==='explore'){renderFavoriteFilters();renderExploreList();if(requested==='lists'){$('exploreListsPanel').hidden=false;$('exploreListsButton').setAttribute('aria-expanded','true');}if(requested==='search')$('exploreSearch').focus({preventScroll:true});}
@@ -1012,11 +1044,12 @@ function switchView(name,updateHash=true,scroll=false){
  const toSaved=['my','saved','savedAffirmations','saved-affirmations'].includes(requested);
  const content=toSaved?$('savedAffirmations'):(mode==='create'?$('createSection'):$(mode+'Section'));
  if(updateHash){
-  const canonical=mode==='create'?(toSaved?'my':'write'):mode;
+  const canonical=gitaRequest?requested:mode==='create'?(toSaved?'my':'write'):mode;
   history.replaceState(null,'',location.pathname+'#'+canonical);
  }
  if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToVisibleSection(content,true)));
 }
+if(gitaRows.length){const tab=$('gitaMode');if(tab)tab.addEventListener('click',event=>{event.preventDefault();switchView('gita',true,true);});}
 ['journey','explore','create'].forEach(name=>{
  $(name+'Mode').addEventListener('click',event=>{event.preventDefault();switchView(name,true,true);});
 });
