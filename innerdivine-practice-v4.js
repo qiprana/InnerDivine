@@ -422,11 +422,6 @@ function gitaContext(item){
  const link=$node('a','gita-reflection-link','Explore this reflection');link.href='reflections.html#gita-'+item.gita.id;section.append(link);
  return section;
 }
-function syncGitaTab(){
- const selected=mode==='explore'&&selectedTopic==='gita'&&favoriteFilter==='all'&&!search;
- const button=$('gitaMode');if(button){button.setAttribute('aria-selected',String(selected));$('exploreMode').setAttribute('aria-selected',String(mode==='explore'&&!selected));$('exploreSection').setAttribute('aria-labelledby',selected?'gitaMode':'exploreMode');}
-}
-
 function refreshAffirmationButtons(){
  const dayItem=pool[journey.sequence[selectedDay-1]],exploreItem=getItem(selectedExploreId);
  const values=[['journey',dayItem],['explore',exploreItem]];
@@ -772,7 +767,7 @@ function renderCardTags(host,item){
 }
 function topicFor(item){return item.tags&&item.tags.length?item.tags:TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);}
 function renderTopics(){
- const host=$('exploreTopics');host.replaceChildren();syncGitaTab();
+ const host=$('exploreTopics');host.replaceChildren();
  const primary=$node('div','explore-primary-collections'),secondary=$node('div','explore-secondary-tags');
  primary.setAttribute('role','group');primary.setAttribute('aria-label','Affirmation collections');secondary.setAttribute('role','group');secondary.setAttribute('aria-label','Affirmation tags');host.append(primary,secondary);
  TOPICS.forEach(topic=>{
@@ -1035,7 +1030,7 @@ function switchView(name,updateHash=true,scroll=false){
  $('contemplationSection').hidden=true;
  $('personalWorkspace').hidden=mode!=='create';
  $('createSection').hidden=mode!=='create';
- syncGitaTab();
+ 
  if(requested==='favorites'||requested==='lists'||requested==='search'){selectedTopic='all';favoriteFilter=requested==='favorites'?'any':'all';search=new URLSearchParams(location.search).get('q')||'';$('exploreSearch').value=search;renderTopics();}
  if(requested==='examples'){selectedTopic='examples';favoriteFilter='all';search='';$('exploreSearch').value='';renderTopics();}
  if(mode==='explore'){renderFavoriteFilters();renderExploreList();if(requested==='lists'){$('exploreListsPanel').hidden=false;$('exploreListsButton').setAttribute('aria-expanded','true');}if(requested==='search')$('exploreSearch').focus({preventScroll:true});}
@@ -1049,7 +1044,7 @@ function switchView(name,updateHash=true,scroll=false){
  }
  if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToVisibleSection(content,true)));
 }
-if(gitaRows.length){const tab=$('gitaMode');if(tab)tab.addEventListener('click',event=>{event.preventDefault();switchView('gita',true,true);});}
+
 ['journey','explore','create'].forEach(name=>{
  $(name+'Mode').addEventListener('click',event=>{event.preventDefault();switchView(name,true,true);});
 });

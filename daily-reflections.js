@@ -116,7 +116,7 @@ function personalAffirmationPrompts(){
  }catch(e){return [];}
 }
 
-let journalSelected=null;
+
 promptCategory='All Reflections';
 function allExploreItems(){return [...items.map(x=>({...x,category:'Deeper Reflections'})),...dailyItems.map(x=>({...x,category:'Daily Prompts'})),...generatedItems,...personalAffirmationPrompts()];}
 function promptReader(item,next){
@@ -148,18 +148,26 @@ function renderExplore(){
   $('drReader').replaceChildren(promptReader(candidates[promptIndex],()=>{promptIndex=(promptIndex+1)%candidates.length;renderExplore();$('drReader').scrollIntoView({behavior:'smooth',block:'start'});}));
  }else{$('drCards').dataset.view=view;$('drCards').replaceChildren(...candidates.map(item=>promptReader(item)));}
 }
-function renderJournalReader(personal){
- const today=dailyItems[todayIndex()], candidates=[{...today,category:'Prompt of the Day'},...dailyItems.filter(x=>x.id!==today.id).map(x=>({...x,category:'Daily Prompts'})),...personal.map(x=>({...x,category:'My Journal Prompts'}))];
- let index=candidates.findIndex(x=>x.id===journalSelected);if(index<0)index=0;journalSelected=candidates[index].id;
- const rail=$('drJournalTitles');rail.replaceChildren();candidates.forEach((item,i)=>{const b=button((i===0?'Today · ':'')+item.title,()=>{journalSelected=item.id;renderJournalReader(personal);revealPrompt('drDailyPrompt');});b.className='dr-title';b.setAttribute('aria-current',String(i===index));rail.append(b);});
- $('drDailyPrompt').replaceChildren(promptReader(candidates[index],()=>{journalSelected=candidates[(index+1)%candidates.length].id;renderJournalReader(personal);$('drDailyPrompt').scrollIntoView({behavior:'smooth',block:'start'});}));
-}
+
 function renderWrite(){
- const daily=$('drDailyPrompt'),custom=$('drPromptList'),saved=$('drSavedEntries');custom.replaceChildren();saved.replaceChildren();
- try{const all=read(),personal=customItems();renderJournalReader(personal);personal.forEach(item=>custom.append(card(item)));if(!personal.length)custom.append(node('p','','Your own journal prompts will appear here.'));
- const seen=new Set();[...items,...dailyItems,...generatedItems,...personalAffirmationPrompts(),...personal].filter(item=>all.some(n=>n.affirmationId===item.id&&n.kind!=='reflection-prompt')).forEach(item=>{if(!seen.has(item.id)){seen.add(item.id);saved.append(card(item,true));}});if(!saved.children.length)saved.append(node('p','','Your saved reflections will appear here.'));}catch(e){saved.append(node('p','','Could not read saved reflections.'));}
+ const saved=$('drSavedEntries');
+ saved.replaceChildren();
+ try {
+  const ids=new Set(read().filter(n=>n.kind!=='reflection-prompt').map(n=>n.affirmationId));
+  for(const item of [...allExploreItems(),...customItems()]){
+   if(ids.delete(item.id))saved.append(card(item,true));
+  }
+ }catch(e){saved.append(node('p','','Could not read saved reflections.'));}
+ $('drSaved').hidden=!saved.childElementCount;
 }
-$('drPromptForm').addEventListener('submit',e=>{e.preventDefault();const title=$('drPromptTitle').value.trim(),question=$('drPromptText').value.trim(),status=$('drPromptStatus');if(!question)return;try{const id='journal-custom-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36));write(all=>[...all,{id,affirmationId:id,kind:'reflection-prompt',title:title||'My journal prompt',question,text:question,createdAt:new Date().toISOString()}]);e.target.reset();renderWrite();status.textContent='Prompt created.';}catch(err){status.textContent='Could not save prompt. Check browser storage.';}});
+$('drRelease').addEventListener('click',()=>{
+ const field=$('drFreeWriting');
+ if(!field.value || !confirm('Release this writing without saving it?'))return;
+ field.value='';
+ $('drReleaseStatus').textContent='Your writing has been cleared.';
+ field.focus();
+});
+$('drFreeWriting').addEventListener('input',()=>{$('drReleaseStatus').textContent='';});
 function render(){
  document.querySelectorAll('.dr-tabs [data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('drExplore').hidden=mode!=='explore';$('drJourney').hidden=mode!=='journey';$('drWrite').hidden=mode!=='write';$('drEmotions').hidden=mode!=='emotions';if(mode==='emotions')return;
@@ -167,8 +175,13 @@ function render(){
  renderExplore();
 }
 document.querySelectorAll('.dr-tabs [data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;render();}));document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render();}));window.addEventListener('storage',e=>{if(e.key===key)render();});
-function openGitaHash(){
+function openReflectionHash(){
  const fragment=location.hash.slice(1);
+ if(['emotions','release','write'].includes(fragment)){
+  mode=fragment==='write'?'write':'emotions';
+  render();
+  return true;
+ }
  if(gitaRows.length&&(fragment==='gita'||fragment.startsWith('gita-'))){
   mode='explore';promptCategory='Bhagavad Gītā';
   const target=gitaRows.findIndex(row=>row.id===fragment.slice(5));promptIndex=target<0?0:target;view='panel';
@@ -177,6 +190,6 @@ function openGitaHash(){
  }
  return false;
 }
-window.addEventListener('hashchange',openGitaHash);
-if(!openGitaHash())render();
+window.addEventListener('hashchange',openReflectionHash);
+if(!openReflectionHash())render();
 })();
