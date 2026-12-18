@@ -149,13 +149,102 @@ function renderExplore(){
  }else{$('drCards').dataset.view=view;$('drCards').replaceChildren(...candidates.map(item=>promptReader(item)));}
 }
 
+
+/* Nourishing every part of myself — shared source data, native reflection cards. */
+const nourishData=window.INNERDIVINE_NOURISH||{dimensions:[],practices:[]};
+const nourishCards=nourishData.dimensions.flatMap(d=>d.cards);
+const nourishPaths=[
+ {id:'awareness',name:'Awareness',sanskrit:'Sākṣī Bhāva',title:'Return to myself',description:'Witness, connect and be.',count:nourishData.practices.length+' guided practices'},
+ ...nourishData.dimensions.map(d=>({...d,count:d.cards.length+' wisdom reflections'})),
+ {id:'wisdom',name:'Wisdom',sanskrit:'Prajñā',title:'Discover and live wisdom',description:'Explore the teachings of the Bhagavad Gītā.',count:gitaRows.length+' Gītā reflections'}
+];
+let nourishPath='',nourishTopic='',nourishCardId='',nourishPractice='',nourishStep=0;
+function nourishHash(){
+ const value=nourishPath?'nourish-'+nourishPath+(nourishPath==='awareness'?(nourishPractice?'/'+nourishPractice:''):(nourishTopic?'/'+nourishTopic+(nourishCardId?'/'+nourishCardId:''):'')):'nourish';
+ history.replaceState(null,'',location.pathname+location.search+'#'+value);
+}
+function setNourishPath(id,topic='',cardId=''){
+ if(id==='wisdom'){location.hash='gita';return;}
+ nourishPath=nourishPaths.some(p=>p.id===id)?id:'';nourishTopic=topic;nourishCardId=cardId;nourishPractice=nourishPath==='awareness'&&nourishData.practices.some(p=>p[0]===topic)?topic:'';nourishStep=0;
+ renderNourish();nourishHash();
+}
+function renderNourish(){
+ const home=$('nourishHome'),detail=$('nourishDetail'),grid=$('nourishPaths');
+ home.hidden=!!nourishPath;detail.hidden=!nourishPath;
+ if(!nourishData.dimensions.length){grid.replaceChildren(node('p','','The wisdom collection is currently unavailable. Please refresh the page.'));return;}
+ if(!nourishPath){
+  grid.replaceChildren();
+  for(const p of nourishPaths){
+   const b=node('button','nourish-path');b.type='button';b.dataset.path=p.id;
+   const title=node('span','nourish-name',p.name),sanskrit=node('span','nourish-sanskrit',p.sanskrit),label=node('strong','nourish-path-title',p.title),description=node('span','nourish-path-description',p.description),count=node('span','nourish-count',p.count);
+   b.append(title,sanskrit,label,description,count);b.addEventListener('click',()=>{setNourishPath(p.id);if(p.id!=='wisdom')revealNourish('nourishDetail');});grid.append(b);
+  }
+  return;
+ }
+ const p=nourishPaths.find(d=>d.id===nourishPath);if(!p){nourishPath='';renderNourish();return;}
+ $('nourishDimension').value=nourishPath;$('nourishTitle').textContent=p.name+' · '+p.sanskrit;$('nourishDescription').textContent=p.description;
+ $('nourishTopics').hidden=p.id==='awareness';$('nourishWorkspace').hidden=p.id==='awareness';$('nourishPractices').hidden=p.id!=='awareness';
+ if(p.id==='awareness'){renderNourishPractices();return;}
+ if(!p.topics.some(t=>t.id===nourishTopic))nourishTopic=p.topics[0].id;
+ const topic=p.topics.find(t=>t.id===nourishTopic),cards=p.cards.filter(c=>c.topic===nourishTopic);let i=cards.findIndex(c=>c.id===nourishCardId);if(i<0)i=0;
+ const item=cards[i];nourishCardId=item.id;
+ const tabs=$('nourishTopics');tabs.replaceChildren();
+ p.topics.forEach(t=>{const b=button(t.title,()=>{nourishTopic=t.id;nourishCardId='';renderNourish();nourishHash();if(innerWidth<761)revealNourish('nourishWorkspace');});b.setAttribute('aria-pressed',String(t.id===nourishTopic));tabs.append(b);});
+ const rail=$('nourishQuestions'),select=$('nourishQuestionSelect');rail.replaceChildren(node('p','nourish-rail-topic',topic.title));select.replaceChildren();
+ function selectCard(id){nourishCardId=id;renderNourish();nourishHash();if(innerWidth<761)revealNourish('nourishReader');}
+ cards.forEach(c=>{const b=button(c.question,()=>selectCard(c.id));b.className='dr-title';b.setAttribute('aria-current',String(c.id===item.id));rail.append(b);const option=node('option','',c.question);option.value=c.id;select.append(option);});
+ select.value=item.id;select.onchange=()=>selectCard(select.value);
+ const panel=nourishWisdomCard(item);
+ const toolbar=node('div','nourish-reader-nav'),previous=button('← Previous',()=>selectCard(cards[i-1].id)),next=button('Next →',()=>selectCard(cards[i+1].id));
+ previous.disabled=i===0;next.disabled=i===cards.length-1;toolbar.append(previous,node('span','','Reflection '+(i+1)+' of '+cards.length),next);panel.append(toolbar);
+ $('nourishReader').replaceChildren(panel);
+}
+function revealNourish(id){const target=$(id);if(target)target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function nourishWisdomCard(item){
+ const panel=card(item,false);panel.classList.add('nourish-wisdom-card');
+ panel.querySelector('h2').before(node('p','dr-card-tag',item.dimension+' · '+item.sanskrit));
+ const wisdom=node('div','nourish-body'),source=node('section','nourish-source');
+ const src=node('p','nourish-source-ref');
+ if(item.sourceUrl&&/^https?:\/\//i.test(item.sourceUrl)){const a=node('a','',item.source);a.href=item.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';src.append(a);}else src.textContent=item.source;
+ source.append(node('h3','','Wisdom from the texts'),src);
+ if(item.verse?.length){const verse=node('p','nourish-verse',item.verse.join('\n'));verse.lang='sa';source.append(verse);}
+ if(item.iast?.length){const roman=node('p','nourish-iast',item.iast.join('\n'));source.append(roman);}
+ if(item.meaning)source.append(node('h4','','Meaning'),node('p','',item.meaning));
+ const understand=node('section','nourish-block');understand.append(node('h3','','Understanding in daily life'),node('p','',item.wisdom));
+ const deepen=node('section','nourish-block');deepen.append(node('h3','','Make it personal'));const list=node('ul','nourish-list');item.deep.forEach(q=>list.append(node('li','',q)));deepen.append(list);
+ wisdom.append(source,understand,deepen);
+ if(item.affirmation){const affirm=node('section','nourish-insight');affirm.append(node('h3','','Affirm'),node('p','',item.affirmation));wisdom.append(affirm);}
+ const live=node('section','nourish-insight');live.append(node('h3','','Live it'),node('p','',item.live));wisdom.append(live);
+ panel.querySelector('.dr-intention').replaceWith(wisdom);
+ return panel;
+}
+function renderNourishPractices(){
+ const host=$('nourishPractices');host.replaceChildren();
+ const practice=nourishData.practices.find(p=>p[0]===nourishPractice);
+ if(!practice){
+  const grid=node('div','nourish-practice-grid');
+  for(const p of nourishData.practices){const b=node('button','nourish-path');b.type='button';b.append(node('strong','nourish-path-title',p[1]),node('span','nourish-path-description',p[2]));b.addEventListener('click',()=>{nourishPractice=p[0];nourishStep=0;renderNourishPractices();nourishHash();revealNourish('nourishPractices');});grid.append(b);}host.append(grid);return;
+ }
+ const steps=practice[3],step=steps[nourishStep],panel=node('article','dr-card nourish-guided');
+ panel.append(button('← All practices',()=>{nourishPractice='';nourishStep=0;renderNourishPractices();nourishHash();}),node('p','dr-card-tag',practice[1]),node('h2','',step[0]),node('p','dr-question',step[1]));
+ const nav=node('div','nourish-reader-nav'),prev=button('← Previous',()=>{nourishStep--;renderNourishPractices();}),next=button(nourishStep===steps.length-1?'Finish':'Continue →',()=>{if(nourishStep===steps.length-1){nourishPractice='';nourishStep=0;nourishHash();}else nourishStep++;renderNourishPractices();},true);
+ prev.disabled=nourishStep===0;nav.append(prev,node('span','','Step '+(nourishStep+1)+' of '+steps.length),next);panel.append(nav,node('p','nourish-note','Move at your own pace. Stop whenever you wish.'));host.append(panel);
+}
+$('nourishBack').addEventListener('click',()=>{setNourishPath('');revealNourish('nourishHome');});
+for(const path of nourishPaths){const option=node('option','',path.name);option.value=path.id;$('nourishDimension').append(option);}
+$('nourishDimension').addEventListener('change',()=>setNourishPath($('nourishDimension').value));
+
 function renderWrite(){
  const saved=$('drSavedEntries');
  saved.replaceChildren();
  try {
   const ids=new Set(read().filter(n=>n.kind!=='reflection-prompt').map(n=>n.affirmationId));
-  for(const item of [...allExploreItems(),...customItems()]){
-   if(ids.delete(item.id))saved.append(card(item,true));
+  for(const item of [...allExploreItems(),...customItems(),...nourishCards]){
+   if(ids.delete(item.id)){
+    const reflection=card(item,true);
+    if(nourishCards.includes(item)){const d=nourishData.dimensions.find(d=>d.cards.includes(item));const link=node('a','gita-reflection-link','Open wisdom reflection');link.href='#nourish-'+d.id+'/'+item.topic+'/'+item.id;reflection.querySelector('h2').after(link);}
+    saved.append(reflection);
+   }
   }
  }catch(e){saved.append(node('p','','Could not read saved reflections.'));}
  $('drSaved').hidden=!saved.childElementCount;
@@ -170,15 +259,19 @@ $('drRelease').addEventListener('click',()=>{
 $('drFreeWriting').addEventListener('input',()=>{$('drReleaseStatus').textContent='';});
 function render(){
  document.querySelectorAll('.dr-tabs [data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
- $('drExplore').hidden=mode!=='explore';$('drJourney').hidden=mode!=='journey';$('drWrite').hidden=mode!=='write';$('drEmotions').hidden=mode!=='emotions';if(mode==='emotions')return;
+ $('drExplore').hidden=mode!=='explore';$('drJourney').hidden=mode!=='journey';$('drWrite').hidden=mode!=='write';$('drEmotions').hidden=mode!=='emotions';$('drNourish').hidden=mode!=='nourish';if(mode==='emotions')return;
+ if(mode==='nourish'){renderNourish();return;}
  if(mode==='journey'){renderJourney();return;}if(mode==='write'){renderWrite();return;}
  renderExplore();
 }
-document.querySelectorAll('.dr-tabs [data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;render();}));document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render();}));window.addEventListener('storage',e=>{if(e.key===key)render();});
+document.querySelectorAll('.dr-tabs [data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;if(mode==='nourish'){nourishPath='';nourishTopic='';nourishCardId='';nourishPractice='';}history.replaceState(null,'',location.pathname+location.search+'#'+mode);render();}));document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render();}));window.addEventListener('storage',e=>{if(e.key===key)render();});
 function openReflectionHash(){
  const fragment=location.hash.slice(1);
- if(['emotions','release','write'].includes(fragment)){
-  mode=fragment==='write'?'write':'emotions';
+ if(fragment==='nourish'||fragment.startsWith('nourish-')){
+  mode='nourish';const [path,topic,id]=fragment.slice(8).split('/');nourishPath='';render();setNourishPath(path||'',topic||'',id||'');return true;
+ }
+ if(['journey','explore','emotions','release','write'].includes(fragment)){
+  mode=fragment==='release'?'emotions':fragment;
   render();
   return true;
  }

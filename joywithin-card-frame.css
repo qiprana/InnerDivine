@@ -1,0 +1,33 @@
+/* JoyWithin — shared card identity for the affirmation and reflection workspaces. */
+body #dailyReflections .dr-card,
+body #journeySection #journeyReader,
+body #exploreSection #exploreReader,
+body #journeyCollection .trial-affirmation-card,
+body #exploreTrialCards .trial-affirmation-card,
+body #personalWorkspace .personalized-item{
+  background:#fffefa!important;border:1px solid #c6d9c5!important;border-top:4px solid #91b18e!important;
+  border-radius:18px!important;box-shadow:0 5px 18px #294e380a!important;
+}
+body #dailyReflections .dr-card::before,body #dailyReflections .dr-card::after,
+body #journeySection #journeyReader::before,body #journeySection #journeyReader::after,
+body #exploreSection #exploreReader::before,body #exploreSection #exploreReader::after,
+body #journeyCollection .trial-affirmation-card::before,body #journeyCollection .trial-affirmation-card::after,
+body #exploreTrialCards .trial-affirmation-card::before,body #exploreTrialCards .trial-affirmation-card::after{
+ content:none!important;display:none!important;
+}
+body #dailyReflections .dr-question,
+body #journeySection #journeyReader .affirmation-words,
+body #exploreSection #exploreReader .affirmation-words,
+body #journeyCollection .trial-words,body #exploreTrialCards .trial-words{
+ background:#f1f7ed!important;border:1px solid #d5e4d0!important;border-radius:12px!important;color:#294e38!important;
+}
+body #dailyReflections .dr-title[aria-current=true]{background:#e5f3df!important;color:#294e38!important;border:1px solid #94b491!important;box-shadow:none!important}
+body #dailyReflections .dr-title:hover{background:#f0f7ec}
+body #dailyReflections .dr-action{background:#fffefa;color:#31583a;border-color:#b8d0b3}
+body #dailyReflections .dr-action.dr-primary{background:#31583a!important;color:#fff!important;border-color:#31583a!important}
+body nav.dr-tabs>button{color:#41654b}
+body nav.dr-tabs>button[aria-pressed=true]{color:#294e38;border-bottom-color:#31583a}
+body #dailyReflections .dr-card-tag{color:#41654b}
+body #dailyReflections .dr-editor{border-color:#d5e4d0}
+body #dailyReflections .dr-entry{background:#f8fbf5;border-color:#d5e4d0}
+body #dailyReflections .em-lesson-part{background:#f8fbf5;border-color:#d5e4d0}

@@ -261,5 +261,55 @@ class DailyPractice(unittest.TestCase):
         self.assert_journey()
 
 
+    def test_08_nourishing_wisdom_paths(self):
+        self.page.goto(self.base + "/reflections.html#nourish", wait_until="domcontentloaded")
+        expect(self.page.locator("#nourishPaths .nourish-path")).to_have_count(8)
+        self.assertEqual(129, self.page.evaluate("window.INNERDIVINE_NOURISH.dimensions.reduce((n,d)=>n+d.cards.length,0)"))
+        for path in ("body", "breath", "emotions", "mind", "intellect", "self"):
+            self.page.locator('#nourishPaths [data-path="' + path + '"]').click()
+            reader = self.page.locator("#nourishReader")
+            expect(reader.locator(".nourish-verse")).to_be_visible()
+            expect(reader.locator(".nourish-iast")).not_to_have_text("")
+            expect(reader.locator(".nourish-list li").first).to_be_visible()
+            self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), path + " must fit viewport")
+            if path == "body":
+                self.page.get_by_role("button", name="Ayurvedic awareness", exact=True).click()
+                expect(reader.locator(".dr-question")).not_to_have_text("")
+                direct = self.page.url
+                self.page.reload(wait_until="domcontentloaded")
+                expect(reader.locator(".nourish-source")).to_be_visible()
+                self.assertEqual(direct, self.page.url)
+                reader.get_by_role("button", name="My Reflection", exact=True).click()
+                reader.locator("textarea").fill("Synthetic wisdom reflection.")
+                reader.get_by_role("button", name="Save reflection", exact=True).click()
+                expect(reader).to_contain_text("Synthetic wisdom reflection.")
+            self.page.locator("#nourishBack").click()
+        self.page.locator('#nourishPaths [data-path="wisdom"]').click()
+        expect(self.page.locator("#drExploreCount")).to_have_text("18 reflection prompts")
+        expect(self.page.locator("#drReader .gita-verse")).to_be_visible()
+        self.page.locator('[data-mode="write"]').click()
+        expect(self.page.locator("#drFreeWriting")).to_be_visible()
+        self.page.locator("#drSaved summary").click()
+        expect(self.page.locator("#drSavedEntries")).to_contain_text("Synthetic wisdom reflection.")
+
+    def test_09_nourishing_reconnect_and_new_frame(self):
+        self.page.goto(self.base + "/reflections.html#nourish", wait_until="domcontentloaded")
+        self.page.locator('#nourishPaths [data-path="awareness"]').click()
+        expect(self.page.locator("#nourishPractices .nourish-path")).to_have_count(14)
+        self.page.locator("#nourishPractices .nourish-path").first.click()
+        expect(self.page.locator("#nourishPractices")).to_contain_text("Step 1 of 3")
+        self.page.get_by_role("button", name="Continue →", exact=True).click()
+        expect(self.page.locator("#nourishPractices")).to_contain_text("Step 2 of 3")
+        self.page.get_by_role("button", name="Continue →", exact=True).click()
+        self.page.get_by_role("button", name="Finish", exact=True).click()
+        expect(self.page.locator("#nourishPractices .nourish-path")).to_have_count(14)
+        self.page.locator('[data-mode="journey"]').click()
+        expect(self.page.locator("#drJourney")).to_be_visible()
+        self.assertEqual("4px", self.page.locator("#drJourneyReader .dr-card").evaluate("(el) => getComputedStyle(el).borderTopWidth"))
+        self.open("#journey")
+        expect(self.page.locator("#journeyReader")).to_be_visible()
+        self.assertEqual("4px", self.page.locator("#journeyReader").evaluate("(el) => getComputedStyle(el).borderTopWidth"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
