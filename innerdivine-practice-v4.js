@@ -1181,5 +1181,5 @@ function setupContemplations(){
 setupContemplations();
 const originalHash=location.hash.slice(1);
 renderJourney();renderTopics();renderFavoriteFilters();renderExploreList();
-switchView(originalHash||'journey',false,Boolean(originalHash));
+switchView(originalHash||'explore',false,Boolean(originalHash));
 })();

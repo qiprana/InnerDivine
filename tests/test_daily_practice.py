@@ -78,7 +78,7 @@ class DailyPractice(unittest.TestCase):
                     pass
             self.context.close()
 
-    def open(self, fragment=""):
+    def open(self, fragment="#journey"):
         self.page.goto(self.base + "/affirmations.html" + fragment, wait_until="domcontentloaded")
 
     def stored(self, key):
@@ -216,7 +216,7 @@ class DailyPractice(unittest.TestCase):
         self.page.locator("#journeyReflect").click()
         expect(self.page.locator("#journeyNotesPanel")).to_contain_text("A synthetic regression reflection.")
         self.assertEqual(1, len(self.stored(NOTES)))
-        self.select_tab("Universal Affirmations", "#exploreSection")
+        self.select_tab("Explore Affirmations", "#exploreSection")
         self.page.locator("#exploreFavoritesButton").click()
         expect(self.page.locator("#exploreResults .explore-result").first).to_be_visible()
         self.page.locator("#exploreListsButton").click()
@@ -226,7 +226,7 @@ class DailyPractice(unittest.TestCase):
     def test_05_create_save_edit_and_legacy_link(self):
         self.open()
         self.assert_journey()
-        self.select_tab("Create Personalized Affirmations", "#createSection")
+        self.select_tab("Write Your Own", "#createSection")
         expect(self.page.locator("#personalizedKeyIdea")).to_be_visible()
         self.assertTrue(self.page.evaluate("""() =>
           document.querySelector('#personalizedKeyIdea').compareDocumentPosition(
@@ -254,12 +254,27 @@ class DailyPractice(unittest.TestCase):
 
     def test_06_home_entry_points(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
-        expect(self.page.locator("header.hero h1")).to_have_text("Affirmations")
+        expect(self.page.locator("header.hero h1")).to_have_text("JoyWithin")
         for fragment in ("journey", "explore", "write"):
             self.assertGreater(self.page.locator('a[href="affirmations.html#' + fragment + '"]').count(), 0)
         self.open("#journey")
         self.assert_journey()
 
+
+    def test_10_reorganized_navigation(self):
+        for path in ("index.html", "affirmations.html", "reflections.html", "about.html", "why-affirmations.html", "acknowledgements.html"):
+            self.page.goto(self.base + "/" + path, wait_until="domcontentloaded")
+            links = self.page.locator(".jw-primary-nav > a:not(.brand)")
+            expect(links).to_have_count(3)
+            self.assertEqual(["Home", "Affirm & Embody", "Explore Within"], links.all_text_contents())
+            expect(self.page.locator(".jw-footer-nav a")).to_have_count(4)
+            self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), path + " must fit viewport")
+            if path == "affirmations.html":
+                expect(self.page.locator("#exploreSection")).to_be_visible()
+                expect(self.page.locator("header.hero h1")).to_have_text("Affirm & Embody")
+            if path == "reflections.html":
+                expect(self.page.locator("#nourishPaths .nourish-path")).to_have_count(8)
+                expect(self.page.locator("header.hero h1")).to_have_text("Explore Within")
 
     def test_08_nourishing_wisdom_paths(self):
         self.page.goto(self.base + "/reflections.html#nourish", wait_until="domcontentloaded")
