@@ -254,8 +254,7 @@ class DailyPractice(unittest.TestCase):
     def test_06_home_entry_points(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
         expect(self.page.locator("header.hero h1")).to_have_text("JoyWithin")
-        self.assertGreater(self.page.locator('a[href="affirmations.html#explore"]').count(), 0)
-        for fragment in ("start", "journal", "release", "nourish", "explore"):
+        for fragment in ("start", "journal", "understand", "nourishing", "express"):
             self.assertGreater(self.page.locator('a[href="reflections.html#' + fragment + '"]').count(), 0)
         self.open("#journey")
         self.assert_journey()
@@ -278,7 +277,7 @@ class DailyPractice(unittest.TestCase):
 
     def test_11_reconnect_and_journal(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
-        self.page.get_by_role("link", name="Begin with myself").click()
+        self.page.locator(".jw-four-needs [data-need=reconnect]").click()
         expect(self.page.locator("#drStart")).to_be_visible()
         self.page.locator("[data-jw-journal]").click()
         expect(self.page.locator("#drJournal")).to_be_visible()
@@ -299,6 +298,27 @@ class DailyPractice(unittest.TestCase):
         expect(self.page.locator("#drFreeWriting")).to_have_value("")
         self.page.locator("[data-jw-journal]").click()
         expect(self.page.locator("#drSavedEntries")).not_to_contain_text("Release only.")
+
+    def test_12_four_needs_and_inner_parts(self):
+        self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
+        expect(self.page.locator(".jw-four-needs .jw-path-link")).to_have_count(4)
+        self.page.locator(".jw-four-needs [data-need=understand]").click()
+        expect(self.page.locator("#drUnderstand")).to_be_visible()
+        expect(self.page.locator('.jw-need-tabs [data-area=understand]')).to_have_attribute("aria-current", "page")
+        self.page.locator("#drUnderstand a[href='#parts']").click()
+        expect(self.page.locator("#jwPartsReader textarea")).to_be_visible()
+        expect(self.page.locator("#jwPartsReader textarea")).to_have_count(1)
+        self.page.locator("#jwPartsReader textarea").fill("A synthetic example of noticing an inner part.")
+        self.page.locator("#jwPartsReader").get_by_role("button", name="Save reflection", exact=True).click()
+        self.page.locator("#jwPartsReader").get_by_role("link", name="View my journal").click()
+        expect(self.page.locator("#drSavedEntries")).to_contain_text("A synthetic example of noticing an inner part.")
+        self.page.locator('.jw-need-tabs [data-area=nourishing]').click()
+        expect(self.page.locator("#drNourishing")).to_be_visible()
+        self.page.locator('#drNourishing a[href="#nourish"]').click()
+        expect(self.page.locator("#nourishPaths .nourish-path")).to_have_count(8)
+        self.page.locator('.jw-need-tabs [data-area=express]').click()
+        expect(self.page.locator("#drExpress")).to_be_visible()
+        expect(self.page.locator('#drExpress a[href="#write"]')).to_be_visible()
 
     def test_08_nourishing_wisdom_paths(self):
         self.page.goto(self.base + "/reflections.html#nourish", wait_until="domcontentloaded")
@@ -325,7 +345,7 @@ class DailyPractice(unittest.TestCase):
         self.page.locator('#nourishPaths [data-path="wisdom"]').click()
         expect(self.page.locator("#drExploreCount")).to_have_text("18 reflection prompts")
         expect(self.page.locator("#drReader .gita-verse")).to_be_visible()
-        self.page.locator('[data-mode="write"]').click()
+        self.page.goto(self.base + "/reflections.html#write", wait_until="domcontentloaded")
         expect(self.page.locator("#drFreeWriting")).to_be_visible()
         self.page.locator("[data-jw-journal]").click()
         expect(self.page.locator("#drSavedEntries")).to_contain_text("Synthetic wisdom reflection.")
