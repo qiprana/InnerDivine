@@ -180,7 +180,7 @@ function renderNotesPanel(host,item){
  textarea.setAttribute('aria-label','Write a personal reflection on '+item.title);
  const row=$node('div','reflection-editor-actions'),save=$node('button','reflection-save','Save reflection'),cancel=$node('button','reflection-cancel','Cancel edit'),feedback=$node('span','reflection-feedback');
  cancel.type='button';cancel.hidden=true;save.type='button';
- row.append(save,cancel,feedback);host.append(textarea,row);
+ const journalLink=$node('a','reflection-cancel','View my journal');journalLink.href='reflections.html#journal';row.append(save,cancel,journalLink,feedback);host.append(textarea,row);
  const privacy=$node('p','reflection-subtitle','Saved in this browser, not in the cloud. Anyone using this browser profile may see it. ');const privacyLink=$node('a','','Data and Privacy');privacyLink.href='#backup';privacyLink.addEventListener('click',event=>{event.preventDefault();$('siteBackupOpen').click();});privacy.append(privacyLink);host.append(privacy);
  const entries=$node('div','reflection-list');host.append(entries);
  function redraw(){
@@ -202,7 +202,7 @@ function renderNotesPanel(host,item){
   const time=new Date().toISOString();
   if(editingId){
    const entry=notes.find(n=>n.id===editingId);if(entry){entry.text=value;entry.updatedAt=time;}
-  }else notes.push({id:uid(),affirmationId:item.id,text:value,createdAt:time,updatedAt:time});
+  }else notes.push({id:uid(),affirmationId:item.id,title:item.title,source:'Affirmation reflection',text:value,createdAt:time,updatedAt:time});
   if(!saveNotes())return;
   editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='Saved in this browser.';setTimeout(()=>{if(feedback.textContent==='Saved in this browser.')feedback.textContent='';},4500);redraw();refreshAffirmationButtons();renderHistory();
  });

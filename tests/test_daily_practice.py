@@ -34,7 +34,7 @@ class DailyPractice(unittest.TestCase):
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.base = "http://127.0.0.1:" + str(cls.server.server_port)
         cls.pw = sync_playwright().start()
-        cls.browser = getattr(cls.pw, BROWSER).launch(headless=True)
+        cls.browser = getattr(cls.pw, BROWSER).launch(headless=True, **({"executable_path": os.environ["INNERDIVINE_BROWSER_PATH"]} if os.getenv("INNERDIVINE_BROWSER_PATH") else {}))
 
     @classmethod
     def tearDownClass(cls):
@@ -266,15 +266,39 @@ class DailyPractice(unittest.TestCase):
             self.page.goto(self.base + "/" + path, wait_until="domcontentloaded")
             links = self.page.locator(".jw-primary-nav > a:not(.brand)")
             expect(links).to_have_count(3)
-            self.assertEqual(["Home", "Affirm & Embody", "Explore Within"], links.all_text_contents())
+            self.assertEqual(["Reconnect", "Explore Within", "My Journal"], links.all_text_contents())
             expect(self.page.locator(".jw-footer-nav a")).to_have_count(4)
             self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), path + " must fit viewport")
             if path == "affirmations.html":
                 expect(self.page.locator("#exploreSection")).to_be_visible()
                 expect(self.page.locator("header.hero h1")).to_have_text("Affirm & Embody")
             if path == "reflections.html":
-                expect(self.page.locator("#nourishPaths .nourish-path")).to_have_count(8)
+                expect(self.page.locator("#drStart")).to_be_visible()
                 expect(self.page.locator("header.hero h1")).to_have_text("Explore Within")
+
+    def test_11_reconnect_and_journal(self):
+        self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
+        self.page.get_by_role("link", name="Begin with myself").click()
+        expect(self.page.locator("#drStart")).to_be_visible()
+        self.page.locator("[data-jw-journal]").click()
+        expect(self.page.locator("#drJournal")).to_be_visible()
+        self.page.locator("#jwJournalTitle").fill("Test journal entry")
+        self.page.locator("#jwJournalText").fill("A moment to myself.")
+        self.page.locator("#jwJournalSave").click()
+        expect(self.page.locator("#drSavedEntries")).to_contain_text("A moment to myself.")
+        self.page.reload(wait_until="domcontentloaded")
+        expect(self.page.locator("#drSavedEntries")).to_contain_text("Test journal entry")
+        self.page.goto(self.base + "/reflections.html#explore", wait_until="domcontentloaded")
+        self.page.locator("#drReader textarea").fill("A guided insight.")
+        self.page.locator("#drReader").get_by_role("button", name="Save reflection", exact=True).click()
+        self.page.locator("[data-jw-journal]").click()
+        expect(self.page.locator("#drSavedEntries")).to_contain_text("A guided insight.")
+        self.page.goto(self.base + "/reflections.html#write", wait_until="domcontentloaded")
+        self.page.locator("#drFreeWriting").fill("Release only.")
+        self.page.locator("#drRelease").click()
+        expect(self.page.locator("#drFreeWriting")).to_have_value("")
+        self.page.locator("[data-jw-journal]").click()
+        expect(self.page.locator("#drSavedEntries")).not_to_contain_text("Release only.")
 
     def test_08_nourishing_wisdom_paths(self):
         self.page.goto(self.base + "/reflections.html#nourish", wait_until="domcontentloaded")
@@ -294,7 +318,6 @@ class DailyPractice(unittest.TestCase):
                 self.page.reload(wait_until="domcontentloaded")
                 expect(reader.locator(".nourish-source")).to_be_visible()
                 self.assertEqual(direct, self.page.url)
-                reader.get_by_role("button", name="My Reflection", exact=True).click()
                 reader.locator("textarea").fill("Synthetic wisdom reflection.")
                 reader.get_by_role("button", name="Save reflection", exact=True).click()
                 expect(reader).to_contain_text("Synthetic wisdom reflection.")
@@ -304,7 +327,7 @@ class DailyPractice(unittest.TestCase):
         expect(self.page.locator("#drReader .gita-verse")).to_be_visible()
         self.page.locator('[data-mode="write"]').click()
         expect(self.page.locator("#drFreeWriting")).to_be_visible()
-        self.page.locator("#drSaved summary").click()
+        self.page.locator("[data-jw-journal]").click()
         expect(self.page.locator("#drSavedEntries")).to_contain_text("Synthetic wisdom reflection.")
 
     def test_09_nourishing_reconnect_and_new_frame(self):
@@ -318,7 +341,7 @@ class DailyPractice(unittest.TestCase):
         self.page.get_by_role("button", name="Continue →", exact=True).click()
         self.page.get_by_role("button", name="Finish", exact=True).click()
         expect(self.page.locator("#nourishPractices .nourish-path")).to_have_count(14)
-        self.page.locator('[data-mode="journey"]').click()
+        self.page.goto(self.base + "/reflections.html#journey", wait_until="domcontentloaded")
         expect(self.page.locator("#drJourney")).to_be_visible()
         self.assertEqual("4px", self.page.locator("#drJourneyReader .dr-card").evaluate("(el) => getComputedStyle(el).borderTopWidth"))
         self.open("#journey")
