@@ -137,7 +137,8 @@ class DailyPractice(unittest.TestCase):
         self.page.locator('[data-topic="self"]').click()
         expect(self.page.locator("#universalFeature")).to_be_hidden()
         self.page.locator('[data-topic="universal"]').click()
-        expect(self.page.locator("#universalFeature")).to_be_visible()
+        expect(self.page.locator("#universalFeature")).to_be_hidden()
+        expect(self.page.locator("#exploreMatchCount")).not_to_have_text("0 affirmations")
         self.page.locator("#exploreSearch").fill("core")
         expect(self.page.locator("#exploreMatchCount")).not_to_have_text("0 affirmations")
         self.page.locator("#exploreSearch").fill("Divine Alignment")
@@ -232,11 +233,9 @@ class DailyPractice(unittest.TestCase):
           document.querySelector('#personalizedKeyIdea').compareDocumentPosition(
             document.querySelector('#personalized-library')) & Node.DOCUMENT_POSITION_FOLLOWING
         """))
-        self.page.locator("#pa-helper-situation").fill("A challenging conversation")
-        self.page.locator("#pa-helper-quality").fill("Patience")
-        self.page.locator("#pa-helper-action").fill("Listen before responding")
-        self.page.locator("#pa-helper-continue").click()
-        expect(self.page.locator("#personalized-intention")).to_have_value("Patience")
+        self.page.locator("#personalized-situation").fill("A challenging conversation")
+        self.page.locator("#personalized-intention").fill("Patience; listen before responding")
+        expect(self.page.locator("#personalized-intention")).to_have_value("Patience; listen before responding")
         self.page.locator("#personalized-title").fill("Regression affirmation")
         self.page.locator("#personalized-text").fill("I am grateful for the patience to listen.")
         self.page.locator("[data-pa-save]").click()
@@ -255,8 +254,9 @@ class DailyPractice(unittest.TestCase):
     def test_06_home_entry_points(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
         expect(self.page.locator("header.hero h1")).to_have_text("JoyWithin")
-        for fragment in ("journey", "explore", "write"):
-            self.assertGreater(self.page.locator('a[href="affirmations.html#' + fragment + '"]').count(), 0)
+        self.assertGreater(self.page.locator('a[href="affirmations.html#explore"]').count(), 0)
+        for fragment in ("start", "journal", "release", "nourish", "explore"):
+            self.assertGreater(self.page.locator('a[href="reflections.html#' + fragment + '"]').count(), 0)
         self.open("#journey")
         self.assert_journey()
 
